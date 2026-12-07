@@ -192,7 +192,7 @@ export default function ChefProfiles() {
                     <p style={{ fontFamily:"-apple-system,system-ui", fontSize:"13px", fontWeight:700, color:"rgba(250,248,244,0.88)", margin:0 }}>
                       Profile preview
                     </p>
-                    <p style={{ fontFamily:"-apple-system,system-ui", fontSize:"10px", color:"rgba(250,248,244,0.3)", margin:0 }}>example design</p>
+                    <p style={{ fontFamily:"-apple-system,system-ui", fontSize:"10px", color:"rgba(250,248,244,0.62)", margin:0 }}>example design</p>
                   </div>
                 </div>
 

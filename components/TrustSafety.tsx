@@ -57,7 +57,7 @@ export default function TrustSafety() {
             Your money is safe.<br />
             <span className="text-ember-gradient italic">Your chefs are real.</span>
           </h2>
-          <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light">
+          <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light">
             We built Tip a Chef on infrastructure that handles billions in payments. Trust isn't a feature — it's the foundation.
           </p>
         </div>
@@ -74,7 +74,7 @@ export default function TrustSafety() {
               </div>
               <div>
                 <p className="font-sans text-ivory font-semibold text-sm mb-1.5">{p.title}</p>
-                <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light">{p.body}</p>
+                <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light">{p.body}</p>
               </div>
             </div>
           ))}
@@ -84,10 +84,10 @@ export default function TrustSafety() {
         <div className="flex items-center justify-center gap-3">
           <div className="h-px w-12 bg-white/10" />
           <div className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/[0.08] bg-white/[0.03]">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ivory/30">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-ivory/60">
               <rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
             </svg>
-            <span className="font-sans text-ivory/30 text-xs">Payments secured by Stripe</span>
+            <span className="font-sans text-ivory/60 text-xs">Payments secured by Stripe</span>
           </div>
           <div className="h-px w-12 bg-white/10" />
         </div>

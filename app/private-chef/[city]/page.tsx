@@ -40,13 +40,15 @@ export async function generateMetadata(
   const country  = loc?.country ?? ac?.country ?? wc?.country ?? "";
   const suffix   = country ? `, ${country}` : "";
 
-  const title = `Private Chef in ${cityName} | Hire a Personal Chef | Tip a Chef`;
+  const title = `Private Chef in ${cityName}: Hire a Personal Chef | Tip a Chef`;
   const desc  = `Find and hire a top private chef in ${cityName}${suffix}. Dinner parties, meal prep, events, and cooking classes. Tips go directly to your chef. Browse profiles and book today.`;
 
   // Tiered indexing: big cities + curated index; the long-tail towns render
   // noindex,follow so they stay live and link-equity flows, without flooding
   // Google's index with thin pages. Unknown slugs default to noindex,follow.
-  const robots = ac ? robotsForCity(ac, !!loc) : "noindex,follow";
+  // Curated cities (locations.ts, world-cities.ts) are always indexed; they
+  // are in the sitemap and a noindex there contradicts it.
+  const robots = loc || wc ? "index,follow" : ac ? robotsForCity(ac, false) : "noindex,follow";
 
   return {
     title,
@@ -95,12 +97,13 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
   const region      = loc?.region ?? ac?.region ?? "";
   const flag        = countryFlag(countryCode);
   const priceFrom   = wc?.priceFrom ?? ac?.priceFrom ?? 60;
-  const currencySymbol = ac?.currencySymbol ?? "$";
+  // priceFrom is in US dollars for every city, so derived figures say so.
+  const currencySymbol = "US$";
 
   // Richer pricing from locations.ts when available, else derived from priceFrom
-  const eventCost    = loc?.eventCost    ?? `$${priceFrom * 8}–$${priceFrom * 18}`;
-  const mealPrepCost = loc?.mealPrepCost ?? `$${priceFrom * 2}–$${priceFrom * 5}/day`;
-  const fullTimeCost = loc?.fullTimeCost ?? `$${(priceFrom * 700).toLocaleString()}–$${(priceFrom * 1500).toLocaleString()}/yr`;
+  const eventCost    = loc?.eventCost    ?? `US$${priceFrom * 8} to US$${priceFrom * 18}`;
+  const mealPrepCost = loc?.mealPrepCost ?? `US$${priceFrom * 2} to US$${priceFrom * 5}/day`;
+  const fullTimeCost = loc?.fullTimeCost ?? `US$${(priceFrom * 700).toLocaleString()} to US$${(priceFrom * 1500).toLocaleString()}/yr`;
   // Internal linking: curated nearby first, else other large cities in same country
   const nearby       = loc
     ? getNearbyLocations(citySlug, 8)
@@ -175,18 +178,6 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
     answer: `A private chef in ${cityName} typically costs ${eventCost} for a dinner event covering shopping, cooking, and clean-up. Weekly meal prep runs ${mealPrepCost}, and a full-time private chef earns ${fullTimeCost}. Tipping is customary at 10–20%, and with Tip a Chef that tip goes directly to the chef.`,
   };
 
-  // Airbnb-style quick category pills (link to existing intent routes).
-  const categories = [
-    { label: "Dinner party",   href: `/private-chef-for-dinner-party/${citySlug}` },
-    { label: "Birthday",       href: `/private-chef-for-birthday/${citySlug}` },
-    { label: "Date night",     href: `/private-chef-for-two/${citySlug}` },
-    { label: "Weekly meal prep", href: "#chefs" },
-    { label: "On a budget",    href: `/cheap-private-chef/${citySlug}` },
-    { label: "Personal chef",  href: `/personal-chef/${citySlug}` },
-    { label: "Cooking class",  href: "#chefs" },
-    { label: "Corporate event", href: "#chefs" },
-  ];
-
   // Airbnb-style destination grid: same-country cities first, then major world
   // cities. Dedup by slug. Powers a beautiful multi-column internal-link block.
   const gridMap = new Map<string, string>();
@@ -245,7 +236,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         .pc-card { box-shadow: 0 1px 2px rgba(168,130,58,0.05); transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
         .pc-card:hover { box-shadow: 0 18px 44px rgba(168,130,58,0.16); transform: translateY(-3px); border-color: #e3d2a8; }
         .pc-chip { transition: border-color .15s ease, color .15s ease, background .15s ease, box-shadow .15s ease; }
-        .pc-chip:hover { border-color: #C9A96E; color: #8a6a2f; background: #fff9ee; box-shadow: 0 4px 14px rgba(201,169,110,0.16); }
+        .pc-chip:hover { border-color: #8A6A2E; color: #8a6a2f; background: #fff9ee; box-shadow: 0 4px 14px rgba(201,169,110,0.16); }
         .pc-pill { transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
         .pc-pill:hover { transform: translateY(-2px); filter: brightness(1.04); }
         .gold-text { background: linear-gradient(135deg,#D4B878 0%,#C9A96E 45%,#A8823C 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #B8934A; }
@@ -263,12 +254,12 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
 
         {/* ── Breadcrumb ── */}
         <div style={{ padding: "112px 20px 0", maxWidth: "1100px", margin: "0 auto" }}>
-          <nav style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#9a9a9a" }}>
-            <Link href="/" style={{ color: "#9a9a9a", textDecoration: "none" }}>Home</Link>
-            <span style={{ margin: "0 8px", color: "#cccccc" }}>/</span>
-            <Link href="/private-chef" style={{ color: "#9a9a9a", textDecoration: "none" }}>Private Chef</Link>
-            <span style={{ margin: "0 8px", color: "#cccccc" }}>/</span>
-            <span style={{ color: "#C9A96E", fontWeight: 600 }}>{cityName}</span>
+          <nav style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#6b6b6b" }}>
+            <Link href="/" style={{ color: "#6b6b6b", textDecoration: "none" }}>Home</Link>
+            <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
+            <Link href="/private-chef" style={{ color: "#6b6b6b", textDecoration: "none" }}>Private Chef</Link>
+            <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
+            <span style={{ color: "#8A6A2E", fontWeight: 600 }}>{cityName}</span>
           </nav>
         </div>
 
@@ -331,17 +322,6 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
           </div>
         </section>
 
-        {/* ── Category pills (Airbnb-style quick filters) ── */}
-        <section style={{ padding: "22px 20px 0" }}>
-          <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", gap: "10px", flexWrap: "wrap" }}>
-            {categories.map((c) => (
-              <Link key={c.label} href={c.href} className="pc-chip" style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "#ffffff", border: "1px solid #e6e6e6", borderRadius: "100px", padding: "9px 18px", textDecoration: "none", fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 500, color: "#444444" }}>
-                {c.label}
-              </Link>
-            ))}
-          </div>
-        </section>
-
         {/* ── Byline (E-E-A-T) + Direct Answer (AI Overview hook) ── */}
         <section style={{ padding: "24px 20px 0" }}>
           <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
@@ -354,7 +334,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         <section style={{ padding: "44px 20px 8px" }}>
           <div className="pc-calc" style={{ maxWidth: "1100px", margin: "0 auto" }}>
             <div>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "14px" }}>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "14px" }}>
                 Cost calculator
               </p>
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.9rem, 4vw, 3rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", lineHeight: 1.05, margin: "0 0 16px" }}>
@@ -366,7 +346,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "8px" }}>
                 {["Chef-owned profiles", "Book direct, no agency cut", "Chef keeps 95%"].map((t) => (
                   <p key={t} style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#444", margin: 0, display: "flex", gap: "10px", alignItems: "center" }}>
-                    <span style={{ color: "#C9A96E", fontWeight: 700 }}>✓</span> {t}
+                    <span style={{ color: "#8A6A2E", fontWeight: 700 }}>✓</span> {t}
                   </p>
                 ))}
               </div>
@@ -378,7 +358,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         {/* ── Comparison: private chef vs alternatives (Wise-style "vs banks") ── */}
         <section style={{ padding: "56px 20px 0" }}>
           <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>
               Why a private chef
             </p>
             <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: "0 0 28px" }}>
@@ -388,10 +368,10 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
               <table style={{ width: "100%", minWidth: "640px", borderCollapse: "collapse", background: "#ffffff", fontFamily: "-apple-system, system-ui" }}>
                 <thead>
                   <tr>
-                    <th style={{ textAlign: "left", padding: "16px 20px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#aaa", background: "#fafafa", borderBottom: "1px solid #ececec" }}></th>
+                    <th style={{ textAlign: "left", padding: "16px 20px", fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "#6b6b6b", background: "#fafafa", borderBottom: "1px solid #ececec" }}><span className="sr-only">Compare</span></th>
                     <th style={{ textAlign: "left", padding: "16px 20px", fontSize: "13.5px", fontWeight: 700, color: "#1a1208", background: "linear-gradient(135deg,#fdf6e6,#faf0d8)", borderBottom: "2px solid #C9A96E" }}>Private chef</th>
-                    <th style={{ textAlign: "left", padding: "16px 20px", fontSize: "13px", fontWeight: 600, color: "#888", background: "#fafafa", borderBottom: "1px solid #ececec" }}>Eating out</th>
-                    <th style={{ textAlign: "left", padding: "16px 20px", fontSize: "13px", fontWeight: 600, color: "#888", background: "#fafafa", borderBottom: "1px solid #ececec" }}>Catering company</th>
+                    <th style={{ textAlign: "left", padding: "16px 20px", fontSize: "13px", fontWeight: 600, color: "#6b6b6b", background: "#fafafa", borderBottom: "1px solid #ececec" }}>Eating out</th>
+                    <th style={{ textAlign: "left", padding: "16px 20px", fontSize: "13px", fontWeight: 600, color: "#6b6b6b", background: "#fafafa", borderBottom: "1px solid #ececec" }}>Catering company</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -404,12 +384,12 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
                     { f: "Booking", a: "Direct with the chef", b: "Reservation", c: "Via a sales team" },
                   ].map((r, i, arr) => (
                     <tr key={r.f}>
-                      <td style={{ padding: "14px 20px", fontSize: "13px", fontWeight: 600, color: "#444", borderBottom: i < arr.length - 1 ? "1px solid #f2f2f2" : "none" }}>{r.f}</td>
+                      <th scope="row" style={{ textAlign: "left", padding: "14px 20px", fontSize: "13px", fontWeight: 600, color: "#444", borderBottom: i < arr.length - 1 ? "1px solid #f2f2f2" : "none" }}>{r.f}</th>
                       <td style={{ padding: "14px 20px", fontSize: "13.5px", fontWeight: 600, color: "#1a1208", background: "rgba(201,169,110,0.06)", borderBottom: i < arr.length - 1 ? "1px solid #f0e8d4" : "none" }}>
-                        <span style={{ color: "#C9A96E", marginRight: "6px" }}>✓</span>{r.a}
+                        <span style={{ color: "#8A6A2E", marginRight: "6px" }}>✓</span>{r.a}
                       </td>
-                      <td style={{ padding: "14px 20px", fontSize: "13px", color: "#888", borderBottom: i < arr.length - 1 ? "1px solid #f2f2f2" : "none" }}>{r.b}</td>
-                      <td style={{ padding: "14px 20px", fontSize: "13px", color: "#888", borderBottom: i < arr.length - 1 ? "1px solid #f2f2f2" : "none" }}>{r.c}</td>
+                      <td style={{ padding: "14px 20px", fontSize: "13px", color: "#6b6b6b", borderBottom: i < arr.length - 1 ? "1px solid #f2f2f2" : "none" }}>{r.b}</td>
+                      <td style={{ padding: "14px 20px", fontSize: "13px", color: "#6b6b6b", borderBottom: i < arr.length - 1 ? "1px solid #f2f2f2" : "none" }}>{r.c}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -422,7 +402,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         <div style={{ borderTop: "1px solid #f0f0f0", borderBottom: "1px solid #f0f0f0", padding: "18px 20px", marginTop: "40px", background: "#F7F3EA" }}>
           <div style={{ maxWidth: "1100px", margin: "0 auto", display: "flex", gap: "28px", flexWrap: "wrap", justifyContent: "center" }}>
             {["✓ Direct-to-chef payment routing", "✓ Stripe-secured payments", "✓ Free to join", "✓ No app needed", "✓ Chef-owned profiles"].map((t) => (
-              <span key={t} style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#7a7a7a", fontWeight: 500 }}>{t}</span>
+              <span key={t} style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#6b6b6b", fontWeight: 500 }}>{t}</span>
             ))}
           </div>
         </div>
@@ -438,10 +418,10 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
               boxShadow: "0 1px 2px rgba(17,17,17,0.03)",
             }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "12px", marginBottom: "20px" }}>
-                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", margin: 0 }}>
+                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", margin: 0 }}>
                   Planning guide for {cityName}
                 </p>
-                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", color: "#aaaaaa", margin: 0 }}>
+                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", color: "#6b6b6b", margin: 0 }}>
                   Editorial estimate · reviewed {contentReviewedISO}
                 </p>
               </div>
@@ -454,11 +434,11 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
                 ].map((s) => (
                   <div key={s.l}>
                     <p className="gold-text" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.9rem", fontWeight: 500, margin: "0 0 4px" }}>{s.v}</p>
-                    <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11.5px", color: "#8a8a8a", margin: 0, lineHeight: 1.4 }}>{s.l}</p>
+                    <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11.5px", color: "#6b6b6b", margin: 0, lineHeight: 1.4 }}>{s.l}</p>
                   </div>
                 ))}
               </div>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#888888", lineHeight: 1.7, margin: "22px 0 0", maxWidth: "760px" }}>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#6b6b6b", lineHeight: 1.7, margin: "22px 0 0", maxWidth: "760px" }}>
                 These are editorial planning estimates, not live marketplace activity. Your chef sets the final price based on the menu, guest count, travel, ingredients, and service required.
               </p>
             </div>
@@ -470,14 +450,14 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
           <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
             <div style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", flexWrap: "wrap", gap: "12px", marginBottom: "40px" }}>
               <div>
-                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "8px" }}>
+                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "8px" }}>
                   {hasChefs ? `${chefs.length} chef${chefs.length !== 1 ? "s" : ""} listed` : "Be the first"}
                 </p>
                 <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: 0 }}>
                   Private Chefs in {cityName}
                 </h2>
               </div>
-              <Link href="/signup" className="pc-chip" style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 600, color: "#B8934A", textDecoration: "none", border: "1px solid #e6d8b8", borderRadius: "100px", padding: "9px 20px" }}>
+              <Link href="/signup" className="pc-chip" style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 600, color: "#8A6A2E", textDecoration: "none", border: "1px solid #e6d8b8", borderRadius: "100px", padding: "9px 20px" }}>
                 + List your services
               </Link>
             </div>
@@ -501,11 +481,11 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
                         </div>
                         <div style={{ padding: "16px 18px 18px" }}>
                           <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 700, color: "#111111", margin: "0 0 4px" }}>{chef.name ?? chef.slug}</p>
-                          {chef.role && <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#B8934A", margin: "0 0 6px", fontWeight: 500 }}>{chef.role}</p>}
-                          {chef.bio && <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#888888", margin: "0 0 12px", lineHeight: 1.5, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" } as React.CSSProperties}>{chef.bio}</p>}
+                          {chef.role && <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#8A6A2E", margin: "0 0 6px", fontWeight: 500 }}>{chef.role}</p>}
+                          {chef.bio && <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#6b6b6b", margin: "0 0 12px", lineHeight: 1.5, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" } as React.CSSProperties}>{chef.bio}</p>}
                           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", borderTop: "1px solid #f2f2f2", paddingTop: "12px" }}>
-                            <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "#aaaaaa" }}>Tips direct to chef</span>
-                            <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", fontWeight: 700, color: "#B8934A" }}>Tip now →</span>
+                            <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "#6b6b6b" }}>Tips direct to chef</span>
+                            <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", fontWeight: 700, color: "#8A6A2E" }}>Tip now →</span>
                           </div>
                         </div>
                       </div>
@@ -520,7 +500,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
                 <h3 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.7rem", fontWeight: 400, color: "#111111", margin: "0 0 8px" }}>
                   Be the first private chef in {cityName}
                 </h3>
-                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#777777", margin: "0 0 24px", maxWidth: "400px", marginLeft: "auto", marginRight: "auto", lineHeight: 1.6 }}>
+                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#6b6b6b", margin: "0 0 24px", maxWidth: "400px", marginLeft: "auto", marginRight: "auto", lineHeight: 1.6 }}>
                   Create your free page, share your QR code, and start receiving direct tips from diners in {cityName}.
                 </p>
                 <Link href="/signup" className="pc-pill" style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: "linear-gradient(135deg,#D4B878 0%,#C9A96E 55%,#B8934A 100%)", color: "#1a1208", borderRadius: "100px", padding: "13px 30px", textDecoration: "none", fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 700, boxShadow: "0 6px 20px rgba(201,169,110,0.3)" }}>
@@ -535,7 +515,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         <section style={{ padding: "72px 20px", background: "#F7F3EA", borderTop: "1px solid #f0f0f0", borderBottom: "1px solid #f0f0f0" }}>
           <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>What you can book</p>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>What you can book</p>
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: 0 }}>
                 Private chef services in {cityName}
               </h2>
@@ -545,7 +525,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
                 <div key={s.title} className="pc-card" style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "18px", padding: "22px 24px" }}>
                   <div style={{ fontSize: "1.8rem", marginBottom: "12px" }}>{s.icon}</div>
                   <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 700, color: "#222222", margin: "0 0 6px" }}>{s.title}</p>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#777777", margin: 0, lineHeight: 1.6 }}>{s.desc}</p>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#6b6b6b", margin: 0, lineHeight: 1.6 }}>{s.desc}</p>
                 </div>
               ))}
             </div>
@@ -556,11 +536,11 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         <section style={{ padding: "72px 20px" }}>
           <div style={{ maxWidth: "860px", margin: "0 auto" }}>
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>Pricing</p>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>Pricing</p>
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", marginBottom: "12px" }}>
                 How much does a private chef cost in {cityName}?
               </h2>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#888888", maxWidth: "480px", margin: "0 auto", lineHeight: 1.7 }}>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#6b6b6b", maxWidth: "480px", margin: "0 auto", lineHeight: 1.7 }}>
                 Costs vary based on menu complexity, guest count, and service type. Here is a general guide for {cityName}.
               </p>
             </div>
@@ -573,9 +553,9 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
               ].map((p) => (
                 <div key={p.label} className="pc-card" style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "20px", padding: "24px" }}>
                   <div style={{ fontSize: "1.6rem", marginBottom: "12px" }}>{p.icon}</div>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "10px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#aaaaaa", margin: "0 0 4px" }}>{p.label}</p>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "10px", fontWeight: 600, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b6b6b", margin: "0 0 4px" }}>{p.label}</p>
                   <p className="gold-text" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.3rem", fontWeight: 500, margin: "0 0 8px" }}>{p.price}</p>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#888888", margin: 0, lineHeight: 1.6 }}>{p.desc}</p>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#6b6b6b", margin: 0, lineHeight: 1.6 }}>{p.desc}</p>
                 </div>
               ))}
             </div>
@@ -586,35 +566,35 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         <section style={{ padding: "72px 20px", background: "#F7F3EA", borderTop: "1px solid #f0f0f0", borderBottom: "1px solid #f0f0f0" }}>
           <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>How it works</p>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>How it works</p>
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: 0 }}>Simple for diners. Powerful for chefs.</h2>
             </div>
             <div className="pc-2col">
               <div style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "24px", padding: "32px" }}>
-                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "20px" }}>For Diners</p>
+                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "20px" }}>For Diners</p>
                 {[
                   { n: "01", t: "Find your chef",    d: `Browse verified private chefs in ${cityName} by cuisine and availability.` },
                   { n: "02", t: "View their story",  d: "See their full profile, specialties, menus, and kitchen secrets." },
                   { n: "03", t: "Tip directly",      d: "Scan their QR code, pay with any card. The tip goes straight to them." },
                 ].map((s) => (
                   <div key={s.n} style={{ display: "flex", gap: "16px", marginBottom: "20px" }}>
-                    <span style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.4rem", color: "#d8c294", flexShrink: 0, minWidth: "28px", lineHeight: 1.2 }}>{s.n}</span>
+                    <span style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.4rem", color: "#8A6A2E", flexShrink: 0, minWidth: "28px", lineHeight: 1.2 }}>{s.n}</span>
                     <div>
                       <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 700, color: "#222222", margin: "0 0 3px" }}>{s.t}</p>
-                      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#888888", margin: 0, lineHeight: 1.5 }}>{s.d}</p>
+                      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#6b6b6b", margin: 0, lineHeight: 1.5 }}>{s.d}</p>
                     </div>
                   </div>
                 ))}
               </div>
               <div style={{ background: "linear-gradient(160deg,#fdfaf3,#faf5ea)", border: "1px solid #ecdfc2", borderRadius: "24px", padding: "32px" }}>
-                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#B8934A", marginBottom: "20px" }}>For Chefs in {cityName}</p>
+                <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "20px" }}>For Chefs in {cityName}</p>
                 {[
                   { n: "01", t: "Create your free page", d: "Sign up in 60 seconds. Add your photo, story, and specialties." },
                   { n: "02", t: "Connect Stripe",         d: "Link your bank in 2 minutes. Tips go directly to your account." },
                   { n: "03", t: "Share your QR code",     d: "Print it on menus or receipts. Diners scan and tip in seconds." },
                 ].map((s) => (
                   <div key={s.n} style={{ display: "flex", gap: "16px", marginBottom: "20px" }}>
-                    <span style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.4rem", color: "#C9A96E", flexShrink: 0, minWidth: "28px", lineHeight: 1.2 }}>{s.n}</span>
+                    <span style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.4rem", color: "#8A6A2E", flexShrink: 0, minWidth: "28px", lineHeight: 1.2 }}>{s.n}</span>
                     <div>
                       <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 700, color: "#222222", margin: "0 0 3px" }}>{s.t}</p>
                       <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#7a7058", margin: 0, lineHeight: 1.5 }}>{s.d}</p>
@@ -633,7 +613,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         <section style={{ padding: "72px 20px" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
             <div style={{ textAlign: "center", marginBottom: "48px" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>FAQ</p>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>FAQ</p>
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: 0 }}>
                 Private chef questions for {cityName}
               </h2>
@@ -642,7 +622,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
               {faqs.map((f) => (
                 <div key={f.q} style={{ background: "#F7F3EA", border: "1px solid #efefef", borderRadius: "16px", padding: "20px 22px" }}>
                   <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 700, color: "#222222", margin: "0 0 8px" }}>{f.q}</p>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#777777", margin: 0, lineHeight: 1.65 }}>{f.a}</p>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#6b6b6b", margin: 0, lineHeight: 1.65 }}>{f.a}</p>
                 </div>
               ))}
             </div>
@@ -653,7 +633,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
         {nearby.length > 0 && (
           <section style={{ padding: "56px 20px", background: "#F7F3EA", borderTop: "1px solid #f0f0f0" }}>
             <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "16px" }}>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "16px" }}>
                 Nearby locations
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
@@ -667,32 +647,10 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
           </section>
         )}
 
-        {/* ── Cross-link: cheap / birthday / dinner party (cream) ── */}
-        <section style={{ padding: "0 20px 56px", background: "#F7F3EA" }}>
-          <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#bbbbbb", marginBottom: "16px" }}>
-              Also see
-            </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>
-              {[
-                { href: `/cheap-private-chef/${citySlug}`,             label: `Cheap private chef in ${cityName}` },
-                { href: `/private-chef-for-birthday/${citySlug}`,      label: `Private chef for birthday in ${cityName}` },
-                { href: `/private-chef-for-dinner-party/${citySlug}`,  label: `Private chef for dinner party in ${cityName}` },
-                { href: `/private-chef-for-two/${citySlug}`,           label: `Private chef for two in ${cityName}` },
-                { href: `/personal-chef/${citySlug}`,                  label: `Personal chef in ${cityName}` },
-              ].map((l) => (
-                <Link key={l.href} href={l.href} className="pc-chip" style={{ display: "inline-block", background: "#ffffff", border: "1px solid #ededed", borderRadius: "100px", padding: "8px 16px", textDecoration: "none", fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#888888" }}>
-                  {l.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-
         {/* ── Destination grid (Airbnb-style internal-link block) ── */}
         <section style={{ padding: "72px 20px", borderTop: "1px solid #f0f0f0" }}>
           <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "10px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "10px" }}>
               Explore more
             </p>
             <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.7rem, 3.5vw, 2.6rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: "0 0 32px" }}>

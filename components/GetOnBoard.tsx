@@ -102,7 +102,7 @@ export default function GetOnBoard() {
           <span style={{
             fontFamily: "-apple-system,system-ui",
             fontSize: "15px",
-            color: "rgba(250,248,244,0.3)",
+            color: "rgba(250,248,244,0.62)",
             whiteSpace: "nowrap",
             flexShrink: 0,
           }}>
@@ -209,7 +209,7 @@ export default function GetOnBoard() {
 
               {/* URL label */}
               <div style={{ textAlign: "center" }}>
-                <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "rgba(250,248,244,0.22)", margin: "0 0 2px" }}>
+                <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "rgba(250,248,244,0.62)", margin: "0 0 2px" }}>
                   tipachef.com/
                 </p>
                 <p style={{ fontFamily: "Georgia,serif", fontStyle: "italic", fontSize: "16px", color: "#C9A96E", margin: 0, fontWeight: 500, transition: "opacity 0.3s" }}>
@@ -231,7 +231,7 @@ export default function GetOnBoard() {
                   boxShadow: "0 0 6px rgba(74,222,128,0.7)",
                   animation: "gob-pulse 2s infinite",
                 }} />
-                <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(255,255,255,0.3)", letterSpacing: "0.04em" }}>
+                <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(255,255,255,0.62)", letterSpacing: "0.04em" }}>
                   Scan · No app needed
                 </span>
               </div>
@@ -245,7 +245,7 @@ export default function GetOnBoard() {
                   background: "#4ade80", boxShadow: "0 0 7px rgba(74,222,128,0.7)",
                   animation: "gob-pulse 2s infinite",
                 }} />
-                <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "rgba(250,248,244,0.38)", letterSpacing: "0.04em" }}>
+                <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "rgba(250,248,244,0.62)", letterSpacing: "0.04em" }}>
                   Your QR is ready to print
                 </span>
               </div>

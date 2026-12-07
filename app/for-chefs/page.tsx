@@ -71,7 +71,7 @@ export default function ForChefsPage() {
                 to give you
               </em>
             </h1>
-            <p style={{ color: "rgba(250,248,244,0.55)", fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto 2.5rem", lineHeight: 1.8 }}>
+            <p style={{ color: "rgba(250,248,244,0.62)", fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto 2.5rem", lineHeight: 1.8 }}>
               Diners want to tip the chef. The current system makes it impossible. Tip a Chef fixes that with a QR code, a phone, and thirty seconds.
             </p>
             <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
@@ -92,7 +92,7 @@ export default function ForChefsPage() {
               <p className="font-display text-ivory" style={{ fontSize: "1.2rem", fontWeight: 400, fontStyle: "italic", marginBottom: "1rem", lineHeight: 1.5 }}>
                 The server gets the tip. You cooked the meal.
               </p>
-              <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.5)", margin: 0, lineHeight: 1.8 }}>
+              <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.8 }}>
                 In most restaurants, tips go to front-of-house. If a diner loves their meal and wants to thank the chef directly, they have no way to do it. Tip a Chef is that way. A QR code on your pass, at the table, or on a card. One scan. One direct payment. Yours.
               </p>
             </div>
@@ -106,14 +106,14 @@ export default function ForChefsPage() {
             <div style={{ display: "grid", gap: "14px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
               {EARNINGS.map((e) => (
                 <div key={e.scenario} style={{ background: "rgba(255,255,255,0.03)", border: "1.5px solid rgba(201,169,110,0.15)", borderRadius: "20px", padding: "1.75rem" }}>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", fontWeight: 700, color: "rgba(250,248,244,0.35)", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 10px" }}>{e.scenario}</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", fontWeight: 700, color: "rgba(250,248,244,0.62)", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 10px" }}>{e.scenario}</p>
                   <p style={{ fontFamily: "Georgia,serif", fontSize: "2.2rem", fontStyle: "italic", color: "#C9A96E", margin: "0 0 6px", fontWeight: 400 }}>{e.total}</p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.4)", margin: "0 0 12px" }}>{e.covers} covers · avg {e.tip}/person</p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.55)", margin: 0, lineHeight: 1.6 }}>{e.note}</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: "0 0 12px" }}>{e.covers} covers · avg {e.tip}/person</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.6 }}>{e.note}</p>
                 </div>
               ))}
             </div>
-            <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.25)", textAlign: "center", marginTop: "1.25rem" }}>Illustrative scenarios. Actual tips vary by venue, cuisine, and diner.</p>
+            <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", textAlign: "center", marginTop: "1.25rem" }}>Illustrative scenarios. Actual tips vary by venue, cuisine, and diner.</p>
           </div>
         </section>
 
@@ -129,7 +129,7 @@ export default function ForChefsPage() {
                   </div>
                   <div>
                     <p style={{ fontFamily: "Georgia,serif", fontSize: "1rem", color: "rgba(250,248,244,0.9)", margin: "0 0 6px", fontWeight: 500 }}>{step.title}</p>
-                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.45)", margin: 0, lineHeight: 1.75 }}>{step.body}</p>
+                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.75 }}>{step.body}</p>
                   </div>
                 </div>
               ))}
@@ -153,7 +153,7 @@ export default function ForChefsPage() {
                 <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1.5px solid rgba(255,255,255,0.06)", borderRadius: "18px", padding: "1.5rem" }}>
                   <p style={{ fontSize: "1.6rem", marginBottom: "0.6rem" }}>{item.icon}</p>
                   <p style={{ fontFamily: "Georgia,serif", fontSize: "0.95rem", color: "rgba(250,248,244,0.88)", margin: "0 0 8px", fontWeight: 500 }}>{item.title}</p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.85rem", color: "rgba(250,248,244,0.4)", margin: 0, lineHeight: 1.7 }}>{item.body}</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.85rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.7 }}>{item.body}</p>
                 </div>
               ))}
             </div>
@@ -168,7 +168,7 @@ export default function ForChefsPage() {
               {FAQS.map((faq, i) => (
                 <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1.5px solid rgba(255,255,255,0.06)", borderRadius: "16px", padding: "1.5rem" }}>
                   <p style={{ fontFamily: "Georgia,serif", fontSize: "1rem", color: "rgba(250,248,244,0.9)", margin: "0 0 10px", fontWeight: 500 }}>{faq.q}</p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.5)", margin: 0, lineHeight: 1.75 }}>{faq.a}</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.75 }}>{faq.a}</p>
                 </div>
               ))}
             </div>

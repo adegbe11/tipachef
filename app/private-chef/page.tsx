@@ -60,7 +60,7 @@ function LocationCard({ loc }: { loc: Location }) {
         <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 700, color: "#111111", margin: "0 0 3px" }}>
           {loc.name}
         </p>
-        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", color: "#9a9a9a", margin: "0 0 10px" }}>
+        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", color: "#6b6b6b", margin: "0 0 10px" }}>
           {loc.country}{loc.region ? ` · ${loc.region}` : ""}
         </p>
         <p className="gold-text" style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", margin: 0, fontWeight: 600 }}>
@@ -219,7 +219,7 @@ export default function PrivateChefHubPage() {
                   <p style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.2rem", fontWeight: 500, color: "#111111", margin: "0 0 8px" }}>
                     {item.q}
                   </p>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#777777", margin: 0, lineHeight: 1.65 }}>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#6b6b6b", margin: 0, lineHeight: 1.65 }}>
                     {item.a}
                   </p>
                 </div>
@@ -261,7 +261,7 @@ export default function PrivateChefHubPage() {
                     <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 600, color: "#444444", marginBottom: "16px", display: "flex", alignItems: "center", gap: "8px" }}>
                       <span>{continentEmoji[continent]}</span>
                       {continent}
-                      <span style={{ color: "#bbbbbb", fontWeight: 400, fontSize: "12px" }}>· {locs.length} cities</span>
+                      <span style={{ color: "#6b6b6b", fontWeight: 400, fontSize: "12px" }}>· {locs.length} cities</span>
                     </p>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
                       {locs.map((loc) => (

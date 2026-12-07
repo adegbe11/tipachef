@@ -48,7 +48,7 @@ export default function ForChefs() {
             Built for the people<br />
             <span className="text-ember-gradient italic">behind every great meal.</span>
           </h2>
-          <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light">
+          <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light">
             You put everything into the food. It's time the recognition caught up.
           </p>
         </div>
@@ -65,7 +65,7 @@ export default function ForChefs() {
               </div>
               <div>
                 <p className="font-sans text-ivory font-semibold text-sm mb-2">{b.title}</p>
-                <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light">{b.body}</p>
+                <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light">{b.body}</p>
               </div>
             </div>
           ))}
@@ -82,7 +82,7 @@ export default function ForChefs() {
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </Link>
-          <p className="font-sans text-ivory/25 text-xs mt-4">Free to join. No card required.</p>
+          <p className="font-sans text-ivory/60 text-xs mt-4">Free to join. No card required.</p>
         </div>
 
       </div>

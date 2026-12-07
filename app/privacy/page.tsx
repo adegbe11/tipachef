@@ -50,7 +50,7 @@ export default function PrivacyPage() {
   return (
     <div className="bg-white min-h-screen">
       <style>{`
-        .toc-link { color: #aaaaaa; font-size: 0.78rem; display: block; padding: 4px 0; transition: color 0.15s; text-decoration: none; }
+        .toc-link { color: #6b6b6b; font-size: 0.78rem; display: block; padding: 4px 0; transition: color 0.15s; text-decoration: none; }
         .toc-link:hover { color: #C9A96E; }
       `}</style>
       <LightNavbar />
@@ -75,7 +75,7 @@ export default function PrivacyPage() {
             </h1>
             <p
               className="font-sans font-light"
-              style={{ fontSize: "0.85rem", color: "#aaaaaa" }}
+              style={{ fontSize: "0.85rem", color: "#6b6b6b" }}
             >
               Last updated: 1 May 2026 · Written in plain English.
               {" "}Questions?{" "}
@@ -100,7 +100,7 @@ export default function PrivacyPage() {
               <nav className="hidden md:block sticky top-24">
                 <p
                   className="font-sans uppercase tracking-widest mb-4"
-                  style={{ fontSize: "0.65rem", color: "#cccccc" }}
+                  style={{ fontSize: "0.65rem", color: "#6b6b6b" }}
                 >
                   Contents
                 </p>
@@ -238,7 +238,7 @@ export default function PrivacyPage() {
                 <Section id="contact" title="Contact us">
                   <p>Privacy requests: <a href="mailto:privacy@tipachef.com" style={{ color: "#C9A96E" }}>privacy@tipachef.com</a></p>
                   <p>Legal notices: <a href="mailto:legal@tipachef.com" style={{ color: "#C9A96E" }}>legal@tipachef.com</a></p>
-                  <p style={{ color: "#aaaaaa" }}>Tip a Chef Ltd · Registered in England & Wales</p>
+                  <p style={{ color: "#6b6b6b" }}>Tip a Chef Ltd · Registered in England & Wales</p>
                 </Section>
 
               </article>

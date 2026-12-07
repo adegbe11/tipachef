@@ -24,7 +24,7 @@ export default function DirectAnswer({ question, answer }: Props) {
         marginBottom: 8,
       }}
     >
-      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#C9A96E", margin: "0 0 8px" }}>
+      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: 11, fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#8A6A2E", margin: "0 0 8px" }}>
         Quick answer
       </p>
       <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(20px, 2.6vw, 28px)", fontWeight: 500, letterSpacing: "-0.01em", color: "#111111", margin: "0 0 10px", lineHeight: 1.2 }}>

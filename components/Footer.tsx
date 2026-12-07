@@ -114,7 +114,7 @@ export default function Footer() {
                     <Link
                       href={l.href}
                       className="hover:text-ember transition-colors duration-200"
-                      style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "rgba(250,248,244,0.45)", textDecoration: "none", lineHeight: 1.4 }}
+                      style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "rgba(250,248,244,0.62)", textDecoration: "none", lineHeight: 1.4 }}
                     >
                       {l.label}
                     </Link>
@@ -150,7 +150,7 @@ export default function Footer() {
               </p>
               <p
                 className="font-sans"
-                style={{ fontSize: "12px", color: "rgba(250,248,244,0.35)", margin: "3px 0 0", lineHeight: 1.5 }}
+                style={{ fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: "3px 0 0", lineHeight: 1.5 }}
               >
                 {t.detail}
               </p>
@@ -167,7 +167,7 @@ export default function Footer() {
             <a
               href="mailto:support@tipachef.com"
               className="font-sans hover:text-ember transition-colors duration-200"
-              style={{ fontSize: "12px", color: "rgba(250,248,244,0.45)", textDecoration: "none", display: "block", marginTop: "3px" }}
+              style={{ fontSize: "12px", color: "rgba(250,248,244,0.62)", textDecoration: "none", display: "block", marginTop: "3px" }}
             >
               support@tipachef.com
             </a>
@@ -191,9 +191,9 @@ export default function Footer() {
           >
             TIP A CHEF
           </p>
-          <p
+          <div
             aria-hidden
-            className="font-sans font-black text-center whitespace-nowrap absolute inset-0 flex items-center justify-center"
+            className="footer-ghost font-sans font-black text-center whitespace-nowrap absolute inset-0 flex items-center justify-center"
             style={{
               fontSize: "18.5vw",
               lineHeight: 0.85,
@@ -202,9 +202,7 @@ export default function Footer() {
               opacity: 0.18,
               paddingTop: "1.5rem",
             }}
-          >
-            TIP A CHEF
-          </p>
+          />
         </div>
       </div>
 
@@ -216,12 +214,12 @@ export default function Footer() {
           <Link
             key={l.label}
             href={l.href}
-            className="font-sans text-ivory/30 text-xs hover:text-ember transition-colors duration-200 whitespace-nowrap tracking-wide"
+            className="font-sans text-ivory/60 text-xs hover:text-ember transition-colors duration-200 whitespace-nowrap tracking-wide"
           >
             {l.label}
           </Link>
         ))}
-        <span className="font-sans text-ivory/20 text-xs whitespace-nowrap">
+        <span className="font-sans text-ivory/60 text-xs whitespace-nowrap">
           © {new Date().getFullYear()} Tip a Chef Ltd. All rights reserved.
         </span>
       </div>

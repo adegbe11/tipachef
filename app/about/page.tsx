@@ -213,7 +213,7 @@ export default function AboutPage() {
               <div className="founder-sig mb-3">Collins Asein</div>
               <p
                 className="font-sans font-light"
-                style={{ fontSize: "0.8rem", color: "#aaaaaa", letterSpacing: "0.02em" }}
+                style={{ fontSize: "0.8rem", color: "#6b6b6b", letterSpacing: "0.02em" }}
               >
                 Founder, Tip a Chef
               </p>
@@ -233,7 +233,7 @@ export default function AboutPage() {
             </p>
             <p
               className="font-sans uppercase tracking-widest"
-              style={{ fontSize: "0.7rem", color: "#999999" }}
+              style={{ fontSize: "0.7rem", color: "#6b6b6b" }}
             >
               Dimitri K. · Head Chef, Athens
             </p>
@@ -312,7 +312,7 @@ export default function AboutPage() {
                   </p>
                   <p
                     className="font-sans font-light"
-                    style={{ fontSize: "0.8rem", color: "#999999" }}
+                    style={{ fontSize: "0.8rem", color: "#6b6b6b" }}
                   >
                     {s.label}
                   </p>

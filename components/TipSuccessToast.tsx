@@ -64,11 +64,11 @@ export default function TipSuccessToast({ reward }: TipSuccessToastProps) {
                 </div>
                 <div>
                   <p className="text-white font-semibold text-sm">Unlocked for you</p>
-                  <p className="text-white/40 text-xs">A thank-you from the chef</p>
+                  <p className="text-white/60 text-xs">A thank-you from the chef</p>
                 </div>
                 <button
                   onClick={() => { setShowSecret(false); setVisible(false); }}
-                  className="ml-auto text-white/30 hover:text-white/70 transition-colors"
+                  className="ml-auto text-white/60 hover:text-white/70 transition-colors"
                 >
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                     <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -108,12 +108,12 @@ export default function TipSuccessToast({ reward }: TipSuccessToastProps) {
                 </button>
               )}
               {!reward && (
-                <p className="text-white/40 text-xs">The chef will be thrilled.</p>
+                <p className="text-white/60 text-xs">The chef will be thrilled.</p>
               )}
             </div>
             <button
               onClick={() => setVisible(false)}
-              className="text-white/25 hover:text-white/60 transition-colors ml-1"
+              className="text-white/60 hover:text-white/60 transition-colors ml-1"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>

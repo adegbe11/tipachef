@@ -39,7 +39,7 @@ export default function TermsPage() {
         <h1 className="font-sans font-semibold text-graphite mb-2" style={{ fontSize: "2rem", letterSpacing: "-0.02em" }}>
           Terms of Service
         </h1>
-        <p className="font-sans text-sm mb-12" style={{ color: "#999" }}>
+        <p className="font-sans text-sm mb-12" style={{ color: "#6b6b6b" }}>
           Last updated: 1 May 2026
         </p>
 
@@ -148,7 +148,7 @@ export default function TermsPage() {
         </Section>
 
         <div className="pt-8">
-          <p className="font-sans text-sm" style={{ color: "#999" }}>
+          <p className="font-sans text-sm" style={{ color: "#6b6b6b" }}>
             Questions about these terms? Email us at{" "}
             <a href="mailto:hello@tipachef.com" className="underline hover:text-graphite transition-colors">
               hello@tipachef.com

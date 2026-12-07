@@ -79,7 +79,7 @@ export default function CuisinePage({ params }: { params: { type: string } }) {
                 {data.name} Chefs
               </em>
             </h1>
-            <p style={{ color: "rgba(250,248,244,0.55)", fontSize: "1.05rem", maxWidth: "580px", margin: "0 auto", lineHeight: 1.8 }}>
+            <p style={{ color: "rgba(250,248,244,0.62)", fontSize: "1.05rem", maxWidth: "580px", margin: "0 auto", lineHeight: 1.8 }}>
               {data.intro}
             </p>
           </div>
@@ -114,7 +114,7 @@ export default function CuisinePage({ params }: { params: { type: string } }) {
                         </div>
                         <div>
                           <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "13px", fontWeight: 700, color: "rgba(250,248,244,0.88)", margin: 0 }}>{chef.tips}+ tips</p>
-                          <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(250,248,244,0.3)", margin: 0 }}>received</p>
+                          <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(250,248,244,0.62)", margin: 0 }}>received</p>
                         </div>
                       </div>
                       <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", fontWeight: 600, color: "#C9A96E", letterSpacing: "0.02em" }}>Tip now →</span>

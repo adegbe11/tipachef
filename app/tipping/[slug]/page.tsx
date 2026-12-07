@@ -91,11 +91,11 @@ export default function TippingGuidePage({ params }: { params: { slug: string } 
 
         {/* Breadcrumb */}
         <div style={{ padding: "112px 20px 0", maxWidth: "820px", margin: "0 auto" }}>
-          <nav style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#9a9a9a" }}>
-            <Link href="/" style={{ color: "#9a9a9a", textDecoration: "none" }}>Home</Link>
-            <span style={{ margin: "0 8px", color: "#cccccc" }}>/</span>
-            <Link href="/tipping" style={{ color: "#9a9a9a", textDecoration: "none" }}>Tipping Guides</Link>
-            <span style={{ margin: "0 8px", color: "#cccccc" }}>/</span>
+          <nav style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#6b6b6b" }}>
+            <Link href="/" style={{ color: "#6b6b6b", textDecoration: "none" }}>Home</Link>
+            <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
+            <Link href="/tipping" style={{ color: "#6b6b6b", textDecoration: "none" }}>Tipping Guides</Link>
+            <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
             <span style={{ color: "#C9A96E", fontWeight: 600 }}>{g.category}</span>
           </nav>
         </div>

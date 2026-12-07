@@ -99,14 +99,14 @@ export default function ContactPage() {
                     </h2>
                     <p
                       className="font-sans font-light leading-relaxed mb-8"
-                      style={{ color: "#888888", fontSize: "0.9rem" }}
+                      style={{ color: "#6b6b6b", fontSize: "0.9rem" }}
                     >
                       We'll get back to you within one business day.
                     </p>
                     <button
                       onClick={() => setSent(false)}
                       className="font-sans text-xs transition-colors"
-                      style={{ color: "#999999", textDecoration: "underline", textUnderlineOffset: "3px" }}
+                      style={{ color: "#6b6b6b", textDecoration: "underline", textUnderlineOffset: "3px" }}
                     >
                       Send another message
                     </button>
@@ -124,7 +124,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           className="block font-sans text-xs mb-2 uppercase tracking-widest"
-                          style={{ color: "#999999" }}
+                          style={{ color: "#6b6b6b" }}
                         >
                           Your name
                         </label>
@@ -146,7 +146,7 @@ export default function ContactPage() {
                       <div>
                         <label
                           className="block font-sans text-xs mb-2 uppercase tracking-widest"
-                          style={{ color: "#999999" }}
+                          style={{ color: "#6b6b6b" }}
                         >
                           Email
                         </label>
@@ -171,7 +171,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         className="block font-sans text-xs mb-2 uppercase tracking-widest"
-                        style={{ color: "#999999" }}
+                        style={{ color: "#6b6b6b" }}
                       >
                         Topic
                       </label>
@@ -197,7 +197,7 @@ export default function ContactPage() {
                     <div>
                       <label
                         className="block font-sans text-xs mb-2 uppercase tracking-widest"
-                        style={{ color: "#999999" }}
+                        style={{ color: "#6b6b6b" }}
                       >
                         Message
                       </label>
@@ -298,7 +298,7 @@ export default function ContactPage() {
                     </a>
                     <p
                       className="font-sans font-light mt-1.5 leading-relaxed"
-                      style={{ fontSize: "0.78rem", color: "#aaaaaa" }}
+                      style={{ fontSize: "0.78rem", color: "#6b6b6b" }}
                     >
                       {c.sub}
                     </p>

@@ -153,7 +153,7 @@ export default async function CityPage({ params }: { params: { city: string } })
               </em>{" "}
               Chefs
             </h1>
-            <p style={{ color: "rgba(250,248,244,0.55)", fontSize: "1.05rem", maxWidth: "580px", margin: "0 auto", lineHeight: 1.8 }}>
+            <p style={{ color: "rgba(250,248,244,0.62)", fontSize: "1.05rem", maxWidth: "580px", margin: "0 auto", lineHeight: 1.8 }}>
               {intro}
             </p>
           </div>
@@ -194,7 +194,7 @@ export default async function CityPage({ params }: { params: { city: string } })
                         </div>
                         <div>
                           <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "13px", fontWeight: 700, color: "rgba(250,248,244,0.88)", margin: 0 }}>{chef.tips}+ tips</p>
-                          <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(250,248,244,0.3)", margin: 0 }}>received</p>
+                          <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(250,248,244,0.62)", margin: 0 }}>received</p>
                         </div>
                       </div>
                       <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", fontWeight: 600, color: "#C9A96E", letterSpacing: "0.02em" }}>Tip now →</span>
@@ -239,7 +239,7 @@ export default async function CityPage({ params }: { params: { city: string } })
                   </div>
                   <div>
                     <p style={{ fontFamily: "Georgia,'Times New Roman',serif", fontSize: "1rem", color: "rgba(250,248,244,0.9)", margin: "0 0 6px", fontWeight: 500 }}>{step.title}</p>
-                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.45)", margin: 0, lineHeight: 1.7 }}>{step.body}</p>
+                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.7 }}>{step.body}</p>
                   </div>
                 </div>
               ))}
@@ -250,7 +250,7 @@ export default async function CityPage({ params }: { params: { city: string } })
         {/* Bottom CTA */}
         <section style={{ paddingBottom: "6rem" }}>
           <div className="content-container text-center">
-            <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.95rem", color: "rgba(250,248,244,0.4)", marginBottom: "1.25rem" }}>
+            <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.95rem", color: "rgba(250,248,244,0.62)", marginBottom: "1.25rem" }}>
               Chef in {cityName}? Get your free profile.
             </p>
             <Link

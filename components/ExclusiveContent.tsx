@@ -120,7 +120,7 @@ export default function ExclusiveContent() {
             {(["all", "free", "members"] as const).map((f) => (
               <button key={f} onClick={() => setFilter(f)}
                 className={`press text-xs font-sans font-medium px-4 py-2 rounded-full transition-all duration-200 capitalize tracking-wide ${
-                  filter === f ? "bg-ember text-graphite" : "glass text-ivory/50 hover:text-ivory"
+                  filter === f ? "bg-ember text-graphite" : "glass text-ivory/60 hover:text-ivory"
                 }`}>
                 {f === "members" ? "Members only" : f === "free" ? "Free" : "All posts"}
               </button>
@@ -143,10 +143,10 @@ export default function ExclusiveContent() {
                     <span className="text-lg">{post.emoji}</span>
                     <div>
                       <p className="font-sans text-ivory text-xs font-medium">{post.chef}</p>
-                      <p className="font-sans text-ivory/30 text-xs">{post.time}</p>
+                      <p className="font-sans text-ivory/60 text-xs">{post.time}</p>
                     </div>
                   </div>
-                  <span className={`text-xs font-sans font-medium px-2.5 py-1 rounded-full border ${TYPE_COLORS[post.type] || "text-ivory/40 bg-white/5 border-white/10"}`}>
+                  <span className={`text-xs font-sans font-medium px-2.5 py-1 rounded-full border ${TYPE_COLORS[post.type] || "text-ivory/60 bg-white/5 border-white/10"}`}>
                     {post.type}
                   </span>
                 </div>
@@ -159,7 +159,7 @@ export default function ExclusiveContent() {
 
               {/* Preview with lock overlay */}
               <div className="relative px-5 pb-5">
-                <p className={`font-sans text-ivory/45 text-xs leading-relaxed ${post.locked ? "line-clamp-2" : "line-clamp-3"}`}>
+                <p className={`font-sans text-ivory/60 text-xs leading-relaxed ${post.locked ? "line-clamp-2" : "line-clamp-3"}`}>
                   {post.preview}
                 </p>
 
@@ -173,7 +173,7 @@ export default function ExclusiveContent() {
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-sans text-ivory/70 text-xs font-medium">Members only</p>
-                      <p className="font-sans text-ivory/35 text-xs">Tip {post.tier} to unlock</p>
+                      <p className="font-sans text-ivory/60 text-xs">Tip {post.tier} to unlock</p>
                     </div>
                     <button className="press text-xs font-sans font-semibold text-ember hover:text-ember-light transition-colors whitespace-nowrap">
                       Unlock →
@@ -183,7 +183,7 @@ export default function ExclusiveContent() {
 
                 {!post.locked && (
                   <div className="mt-4 flex items-center justify-between">
-                    <div className="flex items-center gap-1 text-ivory/30">
+                    <div className="flex items-center gap-1 text-ivory/60">
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                       </svg>

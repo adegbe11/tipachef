@@ -114,7 +114,7 @@ export default function TipGuidePage({ params }: { params: { location: string } 
               >
                 Ready to tip a chef directly?
               </p>
-              <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.5)", marginBottom: "1.75rem", lineHeight: 1.7 }}>
+              <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.62)", marginBottom: "1.75rem", lineHeight: 1.7 }}>
                 Find a chef with a Tip a Chef profile or scan a QR code at your next restaurant in {data.name}.
               </p>
               <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>

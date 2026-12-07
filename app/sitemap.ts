@@ -37,8 +37,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   // ── Private-chef city pages.
-  // Only INDEXABLE cities go in the sitemap: curated rich cities + Tier S/A
-  // (population >= 100K) from the 33,747-city dataset. The long-tail towns
+  // Only INDEXABLE cities go in the sitemap: curated rich cities + Tier S
+  // (population >= 1M) from the 33,747-city dataset. The long-tail towns
   // render noindex,follow and are deliberately excluded so we don't spend
   // crawl budget on thin pages — they stay reachable via nearby-city links.
   const richSlugs = new Set<string>(
@@ -107,45 +107,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.75,
   }));
 
-  // Programmatic cheap-private-chef city pages
-  const cheapChefPages: MetadataRoute.Sitemap = WORLD_CITIES.map((city) => ({
-    url: `${base}/cheap-private-chef/${city.slug}`,
-    lastModified: PSEO_PUBLISHED,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  // Programmatic birthday pages
-  const birthdayChefPages: MetadataRoute.Sitemap = WORLD_CITIES.map((city) => ({
-    url: `${base}/private-chef-for-birthday/${city.slug}`,
-    lastModified: PSEO_PUBLISHED,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  // Programmatic dinner party pages
-  const dinnerPartyPages: MetadataRoute.Sitemap = WORLD_CITIES.map((city) => ({
-    url: `${base}/private-chef-for-dinner-party/${city.slug}`,
-    lastModified: PSEO_PUBLISHED,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  // Programmatic personal-chef pages
-  const personalChefPages: MetadataRoute.Sitemap = WORLD_CITIES.map((city) => ({
-    url: `${base}/personal-chef/${city.slug}`,
-    lastModified: PSEO_PUBLISHED,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
-
-  // Programmatic private-chef-for-two pages
-  const chefForTwoPages: MetadataRoute.Sitemap = WORLD_CITIES.map((city) => ({
-    url: `${base}/private-chef-for-two/${city.slug}`,
-    lastModified: PSEO_PUBLISHED,
-    changeFrequency: "monthly" as const,
-    priority: 0.8,
-  }));
+  // The cheap, birthday, dinner party, personal and for-two city variants
+  // now redirect to /private-chef/<city> (next.config redirects).
 
   // Tipping-guide cluster (do you tip / how much to tip a [type] chef)
   const tippingPages: MetadataRoute.Sitemap = getAllTippingSlugs().map((slug) => ({
@@ -164,11 +127,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...cuisinePages,
     ...tipGuidePages,
     ...privateChefCityPages,
-    ...cheapChefPages,
-    ...birthdayChefPages,
-    ...dinnerPartyPages,
-    ...personalChefPages,
-    ...chefForTwoPages,
   ];
 
   // Hard safety cap. Google drops sitemaps over 50,000 URLs silently; we want

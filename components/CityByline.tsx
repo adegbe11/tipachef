@@ -29,11 +29,11 @@ export default function CityByline({ author, reviewedISO, coversLabel }: Props) 
       <Avatar name={author.name} size={44} />
       <div>
         <p style={{ fontFamily: "-apple-system, system-ui", fontSize: 14, fontWeight: 500, color: "#1d1d1f", margin: 0, lineHeight: 1.3 }}>
-          <span style={{ color: "#8a8a8a" }}>By the</span>{" "}
+          <span style={{ color: "#6b6b6b" }}>By the</span>{" "}
           <Link href="/team" style={{ color: "#111111", fontWeight: 700, textDecoration: "none" }}>{author.name}</Link>{" "}
-          <span style={{ color: "#8a8a8a" }}>· {author.role}</span>
+          <span style={{ color: "#6b6b6b" }}>· {author.role}</span>
         </p>
-        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: 12, color: "#9a9a9a", margin: "4px 0 0", lineHeight: 1.3 }}>
+        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: 12, color: "#6b6b6b", margin: "4px 0 0", lineHeight: 1.3 }}>
           Reviewed <time dateTime={reviewedISO}>{reviewed}</time> · Covers {coversLabel}
         </p>
       </div>

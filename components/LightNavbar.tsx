@@ -28,7 +28,7 @@ export default function LightNavbar() {
           <div className="relative w-8 h-8 flex-shrink-0">
             <Image
               src="/tipchef-logo.png"
-              alt="Tip a Chef"
+              alt=""
               width={32}
               height={32}
               className="rounded-xl group-hover:scale-105 transition-transform duration-300"
@@ -70,7 +70,7 @@ export default function LightNavbar() {
           </Link>
           <Link
             href="/signup"
-            className="press inline-flex text-sm font-sans font-semibold px-6 py-2.5 rounded-full bg-ember text-white hover:bg-ember-light transition-all duration-200 tracking-wide shadow-md shadow-ember/20"
+            className="press inline-flex text-sm font-sans font-semibold px-6 py-2.5 rounded-full bg-ember text-graphite hover:bg-ember-light transition-all duration-200 tracking-wide shadow-md shadow-ember/20"
           >
             Sign up
           </Link>

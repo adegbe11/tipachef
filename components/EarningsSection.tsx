@@ -86,7 +86,7 @@ export default function EarningsSection() {
             Routed<br />
             <span className="text-ember-gradient italic">directly.</span>
           </h2>
-          <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light mb-10 max-w-sm">
+          <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light mb-10 max-w-sm">
             Payments are routed to your connected Stripe account, not a restaurant
             pool. Stripe controls settlement and payout timing for your account.
           </p>
@@ -149,7 +149,7 @@ export default function EarningsSection() {
                     animation: "pulse 2s infinite",
                   }}
                 />
-                <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "9px", color: "rgba(255,255,255,0.28)", letterSpacing: "0.04em" }}>PREVIEW</span>
+                <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "9px", color: "rgba(255,255,255,0.62)", letterSpacing: "0.04em" }}>PREVIEW</span>
               </div>
             </div>
 
@@ -191,7 +191,7 @@ export default function EarningsSection() {
                     style={{
                       fontFamily: "-apple-system,system-ui",
                       fontSize: "10.5px",
-                      color: "rgba(250,248,244,0.3)",
+                      color: "rgba(250,248,244,0.62)",
                       margin: 0,
                     }}
                   >
@@ -243,7 +243,7 @@ export default function EarningsSection() {
                         fontFamily: "Georgia,'Times New Roman',serif",
                         fontStyle: "italic",
                         fontSize: "11px",
-                        color: "rgba(250,248,244,0.32)",
+                        color: "rgba(250,248,244,0.62)",
                         margin: 0,
                       }}
                     >
@@ -282,7 +282,7 @@ export default function EarningsSection() {
                 style={{
                   fontFamily: "-apple-system,system-ui",
                   fontSize: "9.5px",
-                  color: "rgba(255,255,255,0.18)",
+                  color: "rgba(255,255,255,0.62)",
                   letterSpacing: "0.03em",
                 }}
               >

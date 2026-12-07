@@ -41,7 +41,7 @@ export default function HowItWorks() {
               </span>
               <div>
                 <p className="font-sans text-ivory font-semibold text-base mb-2">{s.head}</p>
-                <p className="font-sans text-ivory/45 text-sm leading-relaxed">{s.body}</p>
+                <p className="font-sans text-ivory/60 text-sm leading-relaxed">{s.body}</p>
               </div>
             </div>
           ))}

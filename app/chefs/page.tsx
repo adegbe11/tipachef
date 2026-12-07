@@ -32,7 +32,7 @@ export default function ChefsHubPage() {
                 Tip them directly.
               </em>
             </h1>
-            <p style={{ color: "rgba(250,248,244,0.55)", fontSize: "1.05rem", maxWidth: "560px", margin: "0 auto", lineHeight: 1.75 }}>
+            <p style={{ color: "rgba(250,248,244,0.62)", fontSize: "1.05rem", maxWidth: "560px", margin: "0 auto", lineHeight: 1.75 }}>
               Browse chefs by city or cuisine. Every profile connects you directly to the person who made your meal.
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function ChefsHubPage() {
                     <p style={{ fontFamily: "Georgia,'Times New Roman',serif", fontSize: "16px", fontWeight: 500, color: "#C9A96E", margin: "0 0 2px", fontStyle: "italic" }}>
                       {city.name}
                     </p>
-                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "rgba(250,248,244,0.35)", margin: 0 }}>
+                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "rgba(250,248,244,0.62)", margin: 0 }}>
                       {city.country}
                     </p>
                   </div>
@@ -112,7 +112,7 @@ export default function ChefsHubPage() {
         {/* CTA */}
         <section style={{ paddingBottom: "6rem" }}>
           <div className="content-container text-center">
-            <p style={{ color: "rgba(250,248,244,0.45)", fontSize: "0.95rem", marginBottom: "1.5rem", fontFamily: "-apple-system,system-ui" }}>
+            <p style={{ color: "rgba(250,248,244,0.62)", fontSize: "0.95rem", marginBottom: "1.5rem", fontFamily: "-apple-system,system-ui" }}>
               Are you a chef? Get your own profile.
             </p>
             <Link

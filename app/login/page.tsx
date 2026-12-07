@@ -94,14 +94,14 @@ export default function Login() {
             ].map((s) => (
               <div key={s.label} className="glass rounded-xl px-4 py-3">
                 <p className="font-display text-ember text-xl font-light mb-0.5">{s.value}</p>
-                <p className="font-sans text-ivory/40 text-xs">{s.label}</p>
+                <p className="font-sans text-ivory/60 text-xs">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className="relative z-10">
-          <p className="font-sans text-ivory/25 text-xs">© 2026 Tip a Chef Ltd.</p>
+          <p className="font-sans text-ivory/60 text-xs">© 2026 Tip a Chef Ltd.</p>
         </div>
       </div>
 

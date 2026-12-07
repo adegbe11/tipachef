@@ -70,7 +70,7 @@ export default function ActivityFeed() {
             ].map((stat) => (
               <div key={stat.label} className="glass rounded-xl p-4">
                 <p className="font-display text-ember text-2xl font-light mb-1">{stat.value}</p>
-                <p className="font-sans text-ivory/40 text-xs">{stat.label}</p>
+                <p className="font-sans text-ivory/60 text-xs">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -93,13 +93,13 @@ export default function ActivityFeed() {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between mb-1">
                     <p className="font-sans text-ivory text-sm font-medium truncate">
-                      {item.tipper} <span className="text-ivory/40 font-light">tipped</span> {item.chef}
+                      {item.tipper} <span className="text-ivory/60 font-light">tipped</span> {item.chef}
                     </p>
-                    <span className={`text-xs font-sans flex-shrink-0 ml-2 ${i === 0 ? "text-ember font-semibold" : "text-ivory/30"}`}>
+                    <span className={`text-xs font-sans flex-shrink-0 ml-2 ${i === 0 ? "text-ember font-semibold" : "text-ivory/60"}`}>
                       {i === 0 ? "● " : ""}{item.time}
                     </span>
                   </div>
-                  <p className="font-sans text-ivory/50 text-xs italic truncate">&ldquo;{item.msg}&rdquo;</p>
+                  <p className="font-sans text-ivory/60 text-xs italic truncate">&ldquo;{item.msg}&rdquo;</p>
                 </div>
                 <div className="flex-shrink-0 glass rounded-lg px-2.5 py-1.5">
                   <span className={`text-sm font-sans font-semibold ${i === 0 ? "text-ember" : "text-ivory"}`}>{item.amount}</span>

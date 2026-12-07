@@ -6,6 +6,7 @@ const CYCLING_WORDS = ["cooking", "craft", "passion", "art"];
 
 export default function Hero() {
   const imgRef = useRef<HTMLDivElement>(null);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [wordIdx, setWordIdx] = useState(0);
   const [wordVisible, setWordVisible] = useState(true);
 
@@ -19,6 +20,27 @@ export default function Hero() {
       }, 380);
     }, 2800);
     return () => clearInterval(id);
+  }, []);
+
+  // The video is decoration. Start it only once the page has loaded, and
+  // never on data saver or for people who asked for less motion; the poster
+  // stands in until then (and for good on those devices).
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const start = () => {
+      v.src = "/tipchefhero-sm.mp4";
+      v.play().catch(() => {});
+    };
+    if (document.readyState === "complete") {
+      const t = setTimeout(start, 1200);
+      return () => clearTimeout(t);
+    }
+    const onLoad = () => setTimeout(start, 1200);
+    window.addEventListener("load", onLoad, { once: true });
+    return () => window.removeEventListener("load", onLoad);
   }, []);
 
   // Parallax scroll on the background image
@@ -40,14 +62,15 @@ export default function Hero() {
         {/* Parallax video */}
         <div ref={imgRef} className="absolute inset-0 scale-110 will-change-transform">
           <video
-            autoPlay
+            ref={videoRef}
             muted
             loop
             playsInline
+            preload="none"
+            poster="/tipchefhero-poster.webp"
+            aria-hidden="true"
             className="absolute inset-0 w-full h-full object-cover object-center"
-          >
-            <source src="/tipchefhero.mp4" type="video/mp4" />
-          </video>
+          />
         </div>
 
         {/* Centered radial vignette — keeps subject visible, darkens edges (Apple-style) */}
@@ -87,12 +110,10 @@ export default function Hero() {
       {/* ── Middle: headline + subtitle + CTAs ────────────────── */}
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-6 max-w-4xl mx-auto py-10">
         <h1
-          className="font-display leading-none mb-8 opacity-0 animate-fade-up"
+          className="font-display leading-none mb-8"
           style={{
             fontSize: "clamp(2.8rem, 9vw, 7rem)",
             fontWeight: 300,
-            animationDelay: "0.35s",
-            animationFillMode: "forwards",
           }}
         >
           {/* Visually hidden prefix — gives Google "Tip a Chef" in the H1 */}
@@ -115,11 +136,9 @@ export default function Hero() {
         </h1>
 
         <p
-          className="font-sans text-ivory/75 max-w-xl mx-auto mb-10 leading-relaxed font-light opacity-0 animate-fade-up"
+          className="font-sans text-ivory/75 max-w-xl mx-auto mb-10 leading-relaxed font-light"
           style={{
             fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)",
-            animationDelay: "0.55s",
-            animationFillMode: "forwards",
           }}
         >
           A direct way for diners to support the chef behind the meal. Create your page, share your QR code, and keep 95% of every tip.
