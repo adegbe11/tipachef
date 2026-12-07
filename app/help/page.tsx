@@ -4,12 +4,12 @@ import LightNavbar from "@/components/LightNavbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Help Center — Tip a Chef",
+  title: "Help Center, Tip a Chef",
   description:
     "Find answers about your chef profile, tips, payouts, account security, and more. Browse our help articles or contact the Tip a Chef support team.",
   keywords: ["tip a chef help", "tipachef support", "chef profile help", "tip a chef faq"],
   openGraph: {
-    title: "Help Center — Tip a Chef",
+    title: "Help Center, Tip a Chef",
     description: "Browse help articles or get in touch with our support team.",
     url: "https://tipachef.com/help",
     type: "website",
@@ -109,12 +109,12 @@ const CATEGORIES = [
 ];
 
 const POPULAR = [
-  { q: "How do I create my chef profile?",          href: "/contact" },
-  { q: "When do I get paid?",                        href: "/contact" },
-  { q: "How does a supporter send a tip?",           href: "/contact" },
-  { q: "How do I download my QR code?",             href: "/contact" },
-  { q: "Is Tip a Chef free for chefs?",              href: "/contact" },
-  { q: "What percentage does Tip a Chef take?",      href: "/contact" },
+  { q: "How do I create my chef profile?",         href: "/contact" },
+  { q: "When do I get paid?",                       href: "/contact" },
+  { q: "How does a supporter send a tip?",          href: "/contact" },
+  { q: "How do I download my QR code?",            href: "/contact" },
+  { q: "Is Tip a Chef free for chefs?",             href: "/contact" },
+  { q: "What percentage does Tip a Chef take?",     href: "/contact" },
 ];
 
 export default function HelpPage() {
@@ -132,7 +132,7 @@ export default function HelpPage() {
           <div className="content-container max-w-2xl text-center">
             <p
               className="font-sans text-xs font-medium uppercase tracking-widest mb-6"
-              style={{ color: "#C9A96E" }}
+              style={{ color: "#8A6A2E" }}
             >
               Help Center
             </p>
@@ -192,7 +192,7 @@ export default function HelpPage() {
                 >
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center mb-4 transition-colors duration-200 group-hover:bg-amber-50"
-                    style={{ background: "rgba(201,169,110,0.07)", border: "1px solid rgba(201,169,110,0.12)", color: "#C9A96E" }}
+                    style={{ background: "rgba(201,169,110,0.07)", border: "1px solid rgba(201,169,110,0.12)", color: "#8A6A2E" }}
                   >
                     {cat.icon}
                   </div>
@@ -209,7 +209,7 @@ export default function HelpPage() {
                   </p>
                   <p
                     className="font-sans text-xs"
-                    style={{ color: "#C9A96E" }}
+                    style={{ color: "#8A6A2E" }}
                   >
                     {cat.count} articles
                   </p>

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-// GET /api/posts?chef_id=xxx — public posts for a chef
+// GET /api/posts?chef_id=xxx, public posts for a chef
 export async function GET(req: NextRequest) {
   const chefId = req.nextUrl.searchParams.get("chef_id");
   if (!chefId) return NextResponse.json({ posts: [] });
@@ -21,7 +21,7 @@ export async function GET(req: NextRequest) {
   return NextResponse.json({ posts: data ?? [] });
 }
 
-// POST /api/posts — create a post (authenticated)
+// POST /api/posts, create a post (authenticated)
 export async function POST(req: NextRequest) {
   try {
     const supabase = await createClient();

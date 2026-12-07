@@ -1,4 +1,4 @@
-// Local initials avatar — no third-party image dependency. Deterministic gold
+// Local initials avatar, no third-party image dependency. Deterministic gold
 // tint per name so each editor has a stable, recognizable disc. Avoids the
 // CLS, latency, and blocked-host risk of external avatar services.
 

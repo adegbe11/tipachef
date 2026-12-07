@@ -25,12 +25,12 @@ export const metadata: Metadata = {
 };
 
 const STEPS = [
-  { n: "01", title: "Create your free account",     desc: "Sign up at tipachef.com in under 60 seconds. No credit card needed." },
-  { n: "02", title: "Build your chef profile",      desc: "Add your name, photo, role, restaurant, and your personal story. The more detail, the more tips you receive." },
-  { n: "03", title: "Connect Stripe",               desc: "Link your bank account via Stripe. It takes 2 minutes. Tips go directly to your account — no waiting, no middleman." },
-  { n: "04", title: "Share your QR code",           desc: "Download your QR code and ask your restaurant to print it on menus, receipts, or table cards. Diners scan and tip in seconds." },
-  { n: "05", title: "Post recipes & updates",       desc: "Share kitchen secrets, recipes, and behind-the-scenes updates. Your supporters see everything you post." },
-  { n: "06", title: "Get tipped directly",          desc: "Every tip goes straight to your Stripe account. You keep 95%. No app needed for the diner — just a phone camera." },
+  { n: "01", title: "Create your free account",    desc: "Sign up at tipachef.com in under 60 seconds. No credit card needed." },
+  { n: "02", title: "Build your chef profile",     desc: "Add your name, photo, role, restaurant, and your personal story. The more detail, the more tips you receive." },
+  { n: "03", title: "Connect Stripe",              desc: "Link your bank account via Stripe. It takes 2 minutes. Tips go directly to your account, no waiting, no middleman." },
+  { n: "04", title: "Share your QR code",          desc: "Download your QR code and ask your restaurant to print it on menus, receipts, or table cards. Diners scan and tip in seconds." },
+  { n: "05", title: "Post recipes & updates",      desc: "Share kitchen secrets, recipes, and behind-the-scenes updates. Your supporters see everything you post." },
+  { n: "06", title: "Get tipped directly",         desc: "Every tip goes straight to your Stripe account. You keep 95%. No app needed for the diner, just a phone camera." },
 ];
 
 export default function TutorialPage() {
@@ -77,7 +77,7 @@ export default function TutorialPage() {
               maxWidth: "520px",
               margin: "0 auto 36px",
             }}>
-              Watch this step-by-step video tutorial. From signup to your first tip — the full setup takes under 10 minutes.
+              Watch this step-by-step video tutorial. From signup to your first tip, the full setup takes under 10 minutes.
             </p>
 
             <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
@@ -218,11 +218,11 @@ export default function TutorialPage() {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
               {[
-                { q: "Is it free to join?",                   a: "Yes. Creating your chef profile is completely free. Tip a Chef takes 5% of each tip received. You keep 95%." },
-                { q: "Do diners need to create an account?",  a: "No. Diners scan the QR code, choose an amount, and pay with any card via Stripe. No app, no signup, no friction." },
-                { q: "How quickly do I receive my tips?",     a: "Tips go directly to your connected Stripe account. Stripe pays out to your bank account on the schedule you choose — daily, weekly, or monthly." },
-                { q: "Can I use this outside my restaurant?", a: "Yes. Your profile link works anywhere — Instagram bio, WhatsApp, receipts, table cards, your restaurant website. Anyone with the link can tip you." },
-                { q: "What is the Kitchen Secret?",           a: "A personal message, recipe, or technique that tippers see the moment their payment completes. It makes the tip feel special and gives something back." },
+                { q: "Is it free to join?",                  a: "Yes. Creating your chef profile is completely free. Tip a Chef takes 5% of each tip received. You keep 95%." },
+                { q: "Do diners need to create an account?", a: "No. Diners scan the QR code, choose an amount, and pay with any card via Stripe. No app, no signup, no friction." },
+                { q: "How quickly do I receive my tips?",    a: "Tips go directly to your connected Stripe account. Stripe pays out to your bank account on the schedule you choose, daily, weekly, or monthly." },
+                { q: "Can I use this outside my restaurant?", a: "Yes. Your profile link works anywhere, Instagram bio, WhatsApp, receipts, table cards, your restaurant website. Anyone with the link can tip you." },
+                { q: "What is the Kitchen Secret?",          a: "A personal message, recipe, or technique that tippers see the moment their payment completes. It makes the tip feel special and gives something back." },
               ].map((f) => (
                 <div
                   key={f.q}

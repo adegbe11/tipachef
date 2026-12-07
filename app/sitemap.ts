@@ -6,41 +6,45 @@ import { WORLD_CITIES } from "@/lib/world-cities";
 import { getAllLocationSlugs } from "@/lib/locations";
 import { ALL_CITIES } from "@/lib/all-cities";
 import { getIndexableCitySlugs } from "@/lib/city-seo";
-import { getAllTippingSlugs } from "@/lib/tipping-guides";
+import { getAllTippingSlugs, getTippingGuide } from "@/lib/tipping-guides";
 
-// Fixed dates per content type — prevents Google ignoring lastModified
+// Fixed dates per content type, prevents Google ignoring lastModified
 // when it sees every page stamped "today" on every deploy.
 const LAUNCH          = new Date("2026-04-01"); // site launched
 const PSEO_PUBLISHED  = new Date("2026-04-15"); // programmatic pages went live
 const TERMS_UPDATED   = new Date("2026-05-01"); // last legal update
+const GUIDES_UPDATED  = new Date("2026-12-07"); // cost, personal chef, dinner party guides
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://tipachef.com";
 
-  // Static pages — use real meaningful dates, not new Date()
+  // Static pages, use real meaningful dates, not new Date()
   const staticPages: MetadataRoute.Sitemap = [
-    { url: base,                     lastModified: LAUNCH,         changeFrequency: "weekly",  priority: 1.0 },
-    { url: `${base}/private-chef`,   lastModified: PSEO_PUBLISHED, changeFrequency: "weekly",  priority: 0.95 },
-    { url: `${base}/tipping`,        lastModified: PSEO_PUBLISHED, changeFrequency: "weekly",  priority: 0.9 },
+    { url: base,                    lastModified: LAUNCH,        changeFrequency: "weekly", priority: 1.0 },
+    { url: `${base}/private-chef`,  lastModified: PSEO_PUBLISHED, changeFrequency: "weekly", priority: 0.95 },
+    { url: `${base}/tipping`,       lastModified: PSEO_PUBLISHED, changeFrequency: "weekly", priority: 0.9 },
     { url: `${base}/private-chef-for-wedding`, lastModified: PSEO_PUBLISHED, changeFrequency: "weekly", priority: 0.85 },
-    { url: `${base}/team`,           lastModified: LAUNCH,         changeFrequency: "monthly", priority: 0.5 },
-    { url: `${base}/for-chefs`,      lastModified: LAUNCH,         changeFrequency: "monthly", priority: 0.9 },
-    { url: `${base}/search`,         lastModified: LAUNCH,         changeFrequency: "daily",   priority: 0.9 },
-    { url: `${base}/blog`,           lastModified: LAUNCH,         changeFrequency: "weekly",  priority: 0.9 },
-    { url: `${base}/chefs`,          lastModified: LAUNCH,         changeFrequency: "weekly",  priority: 0.9 },
-    { url: `${base}/tutorial`,       lastModified: LAUNCH,         changeFrequency: "monthly", priority: 0.85 },
-    { url: `${base}/about`,          lastModified: LAUNCH,         changeFrequency: "monthly", priority: 0.8 },
-    { url: `${base}/contact`,        lastModified: LAUNCH,         changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/help`,           lastModified: LAUNCH,         changeFrequency: "monthly", priority: 0.6 },
-    { url: `${base}/terms`,          lastModified: TERMS_UPDATED,  changeFrequency: "yearly",  priority: 0.3 },
-    { url: `${base}/privacy`,        lastModified: TERMS_UPDATED,  changeFrequency: "yearly",  priority: 0.3 },
+    { url: `${base}/private-chef-cost`, lastModified: GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/personal-chef`, lastModified: GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/private-chef-for-dinner-party`, lastModified: GUIDES_UPDATED, changeFrequency: "monthly", priority: 0.85 },
+    { url: `${base}/team`,          lastModified: LAUNCH,        changeFrequency: "monthly", priority: 0.5 },
+    { url: `${base}/for-chefs`,     lastModified: LAUNCH,        changeFrequency: "monthly", priority: 0.9 },
+    { url: `${base}/search`,        lastModified: LAUNCH,        changeFrequency: "daily",  priority: 0.9 },
+    { url: `${base}/blog`,          lastModified: LAUNCH,        changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/chefs`,         lastModified: LAUNCH,        changeFrequency: "weekly", priority: 0.9 },
+    { url: `${base}/tutorial`,      lastModified: LAUNCH,        changeFrequency: "monthly", priority: 0.85 },
+    { url: `${base}/about`,         lastModified: LAUNCH,        changeFrequency: "monthly", priority: 0.8 },
+    { url: `${base}/contact`,       lastModified: LAUNCH,        changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/help`,          lastModified: LAUNCH,        changeFrequency: "monthly", priority: 0.6 },
+    { url: `${base}/terms`,         lastModified: TERMS_UPDATED, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${base}/privacy`,       lastModified: TERMS_UPDATED, changeFrequency: "yearly", priority: 0.3 },
   ];
 
   // ── Private-chef city pages.
-  // Only INDEXABLE cities go in the sitemap: curated rich cities + Tier S
-  // (population >= 1M) from the 33,747-city dataset. The long-tail towns
+  // Only INDEXABLE cities go in the sitemap: curated rich cities, Tier S
+  // (population >= 1M) and cities with Search Console demand. The long-tail towns
   // render noindex,follow and are deliberately excluded so we don't spend
-  // crawl budget on thin pages — they stay reachable via nearby-city links.
+  // crawl budget on thin pages, they stay reachable via nearby-city links.
   const richSlugs = new Set<string>(
     getAllLocationSlugs().concat(WORLD_CITIES.map((c) => c.slug)),
   );
@@ -54,7 +58,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: richSlugs.has(slug) ? 0.88 : 0.7,
   }));
 
-  // Blog post pages — use actual post date (already correct)
+  // Blog post pages, use actual post date (already correct)
   const blogPages: MetadataRoute.Sitemap = ALL_POSTS.map((post) => ({
     url: `${base}/blog/${post.slug}`,
     lastModified: new Date(post.date),
@@ -62,7 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // Dynamic chef profile pages — use real DB updated_at
+  // Dynamic chef profile pages, use real DB updated_at
   let chefPages: MetadataRoute.Sitemap = [];
   try {
     const supabase = createServerClient();
@@ -83,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // If DB is unavailable during build, skip chef pages
   }
 
-  // Programmatic city pages — content is static, fixed date
+  // Programmatic city pages, content is static, fixed date
   const cityPages: MetadataRoute.Sitemap = Object.values(CITIES).map((city) => ({
     url: `${base}/chefs/${city.slug}`,
     lastModified: PSEO_PUBLISHED,
@@ -113,7 +117,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Tipping-guide cluster (do you tip / how much to tip a [type] chef)
   const tippingPages: MetadataRoute.Sitemap = getAllTippingSlugs().map((slug) => ({
     url: `${base}/tipping/${slug}`,
-    lastModified: PSEO_PUBLISHED,
+    lastModified: getTippingGuide(slug)?.updated ? new Date(getTippingGuide(slug)!.updated!) : PSEO_PUBLISHED,
     changeFrequency: "monthly" as const,
     priority: 0.75,
   }));

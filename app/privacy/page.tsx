@@ -3,12 +3,12 @@ import LightNavbar from "@/components/LightNavbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy & Terms of Service — Tip a Chef",
+  title: "Privacy Policy & Terms of Service, Tip a Chef",
   description:
     "Read how Tip a Chef collects, uses, and protects your data. Our privacy policy and terms of service, written in plain English.",
   keywords: ["tip a chef privacy policy", "tip a chef terms of service", "tipachef data policy"],
   openGraph: {
-    title: "Privacy & Terms — Tip a Chef",
+    title: "Privacy & Terms, Tip a Chef",
     description: "How we handle your data, your rights, and the rules for using Tip a Chef.",
     url: "https://tipachef.com/privacy",
     type: "website",
@@ -31,19 +31,19 @@ function Section({ id, title, children }: { id: string; title: string; children:
 }
 
 const TOC = [
-  { id: "intro",     label: "Introduction" },
-  { id: "data",      label: "Data we collect" },
-  { id: "use",       label: "How we use it" },
-  { id: "sharing",   label: "Sharing your data" },
+  { id: "intro",    label: "Introduction" },
+  { id: "data",     label: "Data we collect" },
+  { id: "use",      label: "How we use it" },
+  { id: "sharing",  label: "Sharing your data" },
   { id: "retention", label: "Data retention" },
-  { id: "rights",    label: "Your rights" },
-  { id: "cookies",   label: "Cookies" },
-  { id: "payments",  label: "Payments" },
-  { id: "terms",     label: "Terms of service" },
-  { id: "conduct",   label: "User conduct" },
+  { id: "rights",   label: "Your rights" },
+  { id: "cookies",  label: "Cookies" },
+  { id: "payments", label: "Payments" },
+  { id: "terms",    label: "Terms of service" },
+  { id: "conduct",  label: "User conduct" },
   { id: "liability", label: "Liability" },
-  { id: "changes",   label: "Changes" },
-  { id: "contact",   label: "Contact us" },
+  { id: "changes",  label: "Changes" },
+  { id: "contact",  label: "Contact us" },
 ];
 
 export default function PrivacyPage() {
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
           <div className="content-container max-w-3xl">
             <p
               className="font-sans text-xs font-medium uppercase tracking-widest mb-8"
-              style={{ color: "#C9A96E" }}
+              style={{ color: "#8A6A2E" }}
             >
               Legal
             </p>
@@ -71,7 +71,7 @@ export default function PrivacyPage() {
               style={{ fontSize: "clamp(2rem, 4vw, 3.2rem)", fontWeight: 300 }}
             >
               Privacy Policy &{" "}
-              <span style={{ color: "#C9A96E", fontStyle: "italic" }}>Terms of Service</span>
+              <span style={{ color: "#8A6A2E", fontStyle: "italic" }}>Terms of Service</span>
             </h1>
             <p
               className="font-sans font-light"
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
             >
               Last updated: 1 May 2026 · Written in plain English.
               {" "}Questions?{" "}
-              <a href="mailto:legal@tipachef.com" style={{ color: "#C9A96E" }}>
+              <a href="mailto:legal@tipachef.com" style={{ color: "#8A6A2E" }}>
                 legal@tipachef.com
               </a>
             </p>
@@ -130,20 +130,20 @@ export default function PrivacyPage() {
                   <ul className="list-disc pl-5 space-y-1">
                     <li>Name, email address, and profile photo</li>
                     <li>Restaurant or venue name and location</li>
-                    <li>Bank account details (collected and stored by Stripe — we never see your raw account numbers)</li>
+                    <li>Bank account details (collected and stored by Stripe, we never see your raw account numbers)</li>
                     <li>Profile content: bio, photos, story, menu items</li>
                     <li>Usage data: page views, tip events, payout history</li>
                   </ul>
                   <p className="mt-3"><strong style={{ color: "#333333", fontWeight: 600 }}>Supporters (tippers)</strong></p>
                   <ul className="list-disc pl-5 space-y-1">
-                    <li>Payment information (processed by Stripe — we never store card numbers)</li>
+                    <li>Payment information (processed by Stripe, we never store card numbers)</li>
                     <li>Optional: name and message left with a tip</li>
                     <li>IP address and browser type for fraud prevention</li>
                   </ul>
                   <p className="mt-3"><strong style={{ color: "#333333", fontWeight: 600 }}>All visitors</strong></p>
                   <ul className="list-disc pl-5 space-y-1">
                     <li>Anonymised analytics (pages visited, time on site, device type)</li>
-                    <li>Cookies — see the Cookies section below</li>
+                    <li>Cookies, see the Cookies section below</li>
                   </ul>
                 </Section>
 
@@ -161,10 +161,10 @@ export default function PrivacyPage() {
                 <Section id="sharing" title="Sharing your data">
                   <p>We share data only with the following trusted third parties, only to the extent necessary:</p>
                   <ul className="list-disc pl-5 space-y-1">
-                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Stripe</strong> — payment processing and identity verification</li>
-                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Supabase</strong> — secure database hosting</li>
-                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Vercel</strong> — website hosting</li>
-                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Resend</strong> — transactional email delivery</li>
+                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Stripe</strong>, payment processing and identity verification</li>
+                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Supabase</strong>, secure database hosting</li>
+                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Vercel</strong>, website hosting</li>
+                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Resend</strong>, transactional email delivery</li>
                   </ul>
                   <p>We may disclose data if required by law or to protect the rights and safety of users.</p>
                 </Section>
@@ -184,7 +184,7 @@ export default function PrivacyPage() {
                   </ul>
                   <p>
                     Email{" "}
-                    <a href="mailto:privacy@tipachef.com" style={{ color: "#C9A96E" }}>privacy@tipachef.com</a>
+                    <a href="mailto:privacy@tipachef.com" style={{ color: "#8A6A2E" }}>privacy@tipachef.com</a>
                     {" "}to exercise any of these rights. We respond within 30 days.
                   </p>
                 </Section>
@@ -192,15 +192,15 @@ export default function PrivacyPage() {
                 <Section id="cookies" title="Cookies">
                   <p>We use a minimal set of cookies:</p>
                   <ul className="list-disc pl-5 space-y-1">
-                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Session cookie</strong> — keeps you logged in (essential)</li>
-                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Analytics cookie</strong> — anonymised, first-party only, no cross-site tracking</li>
+                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Session cookie</strong>, keeps you logged in (essential)</li>
+                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Analytics cookie</strong>, anonymised, first-party only, no cross-site tracking</li>
                   </ul>
                   <p>We do not use third-party advertising cookies. You can disable cookies in your browser settings.</p>
                 </Section>
 
                 <Section id="payments" title="Payments">
                   <p>All payments are processed by Stripe, Inc. Tip a Chef never stores or accesses your raw card or bank account numbers. By using the payment features you also agree to{" "}
-                    <a href="https://stripe.com/legal/consumer" target="_blank" rel="noopener noreferrer" style={{ color: "#C9A96E" }}>
+                    <a href="https://stripe.com/legal/consumer" target="_blank" rel="noopener noreferrer" style={{ color: "#8A6A2E" }}>
                       Stripe's Consumer Terms
                     </a>.
                   </p>
@@ -236,8 +236,8 @@ export default function PrivacyPage() {
                 </Section>
 
                 <Section id="contact" title="Contact us">
-                  <p>Privacy requests: <a href="mailto:privacy@tipachef.com" style={{ color: "#C9A96E" }}>privacy@tipachef.com</a></p>
-                  <p>Legal notices: <a href="mailto:legal@tipachef.com" style={{ color: "#C9A96E" }}>legal@tipachef.com</a></p>
+                  <p>Privacy requests: <a href="mailto:privacy@tipachef.com" style={{ color: "#8A6A2E" }}>privacy@tipachef.com</a></p>
+                  <p>Legal notices: <a href="mailto:legal@tipachef.com" style={{ color: "#8A6A2E" }}>legal@tipachef.com</a></p>
                   <p style={{ color: "#6b6b6b" }}>Tip a Chef Ltd · Registered in England & Wales</p>
                 </Section>
 

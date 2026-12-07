@@ -9,7 +9,7 @@ export default function DownloadCTA() {
 
         <div className="grid md:grid-cols-2 gap-5">
 
-          {/* Tile 1 — Supporters */}
+          {/* Tile 1, Supporters */}
           <div
             className="neo-glass flex flex-col justify-between rounded-2xl p-10 min-h-[300px]"
           >
@@ -37,7 +37,7 @@ export default function DownloadCTA() {
             </Link>
           </div>
 
-          {/* Tile 2 — Chefs (stronger ember treatment) */}
+          {/* Tile 2, Chefs (stronger ember treatment) */}
           <div
             className="brutal-card flex flex-col justify-between rounded-2xl p-10 min-h-[300px]"
             style={{

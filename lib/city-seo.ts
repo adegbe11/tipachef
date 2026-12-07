@@ -3,6 +3,7 @@
 // editorial demand justifies promotion.
 
 import type { AllCity } from "./all-cities";
+import { DEMAND_CITY_SLUGS } from "./demand-cities";
 
 export type CityTier = "S" | "A" | "B";
 
@@ -26,8 +27,12 @@ export function cityTier(population: number): CityTier {
 // December 2026: Tier A (100K to 1M) moved to noindex. GSC showed 15K pages
 // "Crawled, currently not indexed" and indexed city pages stuck at position
 // 70 to 90; thousands of near-identical pages were diluting the strong ones.
+// Later the same month: Search Console showed 375 smaller city pages that
+// Google was already showing to searchers, so cities with proven demand
+// (lib/demand-cities.ts) stay indexed too.
 export function shouldIndexCity(city: AllCity, curated: boolean): boolean {
   if (curated) return true;
+  if (DEMAND_CITY_SLUGS.has(city.slug)) return true;
   return cityTier(city.population) === "S";
 }
 
@@ -35,7 +40,7 @@ export function robotsForCity(city: AllCity, curated: boolean): string {
   return shouldIndexCity(city, curated) ? "index,follow" : "noindex,follow";
 }
 
-// Cities the sitemap should list: indexable only (curated + Tier S/A). The
+// Cities the sitemap should list: indexable only (curated, Tier S, demand). The
 // noindex long tail is excluded so crawl budget is spent on pages that can
 // rank now; those towns stay reachable via the nearby-city internal links.
 export function getIndexableCitySlugs(cities: AllCity[]): string[] {

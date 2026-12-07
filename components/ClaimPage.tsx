@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 
 export default function ClaimPage() {
-  const [handle,  setHandle]  = useState("");
-  const [qrSlug,  setQrSlug]  = useState("");
+  const [handle, setHandle]  = useState("");
+  const [qrSlug, setQrSlug]  = useState("");
   const [qrReady, setQrReady] = useState(false);
   const router      = useRouter();
   const sectionRef  = useRef<HTMLDivElement>(null);
@@ -169,7 +169,7 @@ export default function ClaimPage() {
         </form>
 
 
-        {/* ── QR card — slides down when handle typed ── */}
+        {/* ── QR card, slides down when handle typed ── */}
         <div style={{ display: "flex", justifyContent: "center", minHeight: "240px" }}>
           <div style={{
             opacity: qrSlug ? 1 : 0,

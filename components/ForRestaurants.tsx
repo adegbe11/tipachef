@@ -8,7 +8,7 @@ const BENEFITS = [
       </svg>
     ),
     title: "Support independent chefs",
-    body:  "Your tip reaches the exact person who made your meal — not a tip pool, not a manager.",
+    body:  "Your tip reaches the exact person who made your meal, not a tip pool, not a manager.",
   },
   {
     icon: (

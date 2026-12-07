@@ -1,5 +1,5 @@
 // Editorial attribution. Every guide page is attributed to the Tip a Chef
-// editorial team — the Organization entity in JSON-LD — rather than to
+// editorial team, the Organization entity in JSON-LD, rather than to
 // individual personas. schema.org fully supports Organization as an author,
 // and Google explicitly accepts organizational authorship for informational
 // content. When real, credited writers join the team, add them here with

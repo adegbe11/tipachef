@@ -1,6 +1,6 @@
 import Stripe from "stripe";
 
-// Lazy singleton — only instantiated on first actual call (at runtime),
+// Lazy singleton, only instantiated on first actual call (at runtime),
 // not at module import time (which happens during the build).
 let _stripe: Stripe | null = null;
 

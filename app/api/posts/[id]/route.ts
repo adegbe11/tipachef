@@ -4,7 +4,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-// DELETE /api/posts/[id] — delete a post (must own it)
+// DELETE /api/posts/[id], delete a post (must own it)
 export async function DELETE(
   _req: NextRequest,
   { params }: { params: { id: string } }

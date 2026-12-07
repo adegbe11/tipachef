@@ -24,7 +24,7 @@ export default function AdminPage() {
   const router  = useRouter();
   const [loading, setLoading] = useState(true);
   const [allowed, setAllowed] = useState(false);
-  const [tips,    setTips]    = useState<TipRow[]>([]);
+  const [tips,   setTips]    = useState<TipRow[]>([]);
   const [chefCount, setChefCount] = useState(0);
 
   useEffect(() => {
@@ -50,10 +50,10 @@ export default function AdminPage() {
   const todayVolume       = todayTips.reduce((s, t) => s + t.amount_cents, 0);
 
   const stats: Stat[] = [
-    { label: "Total tip volume",   value: `£${(totalVolumePence / 100).toFixed(2)}`,  sub: `${tips.length} tips` },
+    { label: "Total tip volume",  value: `£${(totalVolumePence / 100).toFixed(2)}`, sub: `${tips.length} tips` },
     { label: "Platform earned (5%)", value: `£${(platformEarned / 100).toFixed(2)}`, sub: "in your Stripe balance" },
-    { label: "Registered chefs",   value: String(chefCount),                          sub: "profiles created" },
-    { label: "Today volume",       value: `£${(todayVolume / 100).toFixed(2)}`,       sub: `${todayTips.length} tips today` },
+    { label: "Registered chefs",  value: String(chefCount),                         sub: "profiles created" },
+    { label: "Today volume",      value: `£${(todayVolume / 100).toFixed(2)}`,      sub: `${todayTips.length} tips today` },
   ];
 
   if (loading || !allowed) {
@@ -94,7 +94,7 @@ export default function AdminPage() {
           <p className="font-semibold text-amber-900 text-sm mb-2">💡 How your 5% gets paid to you</p>
           <div className="text-amber-800 text-xs leading-relaxed space-y-1">
             <p>Every tip sent to a connected chef automatically splits: <strong>95% → chef&apos;s Stripe account</strong>, <strong>5% → your Stripe account</strong> (the account whose API key is in your env vars).</p>
-            <p>This is handled by Stripe Connect <code className="bg-amber-100 px-1 rounded">application_fee_amount</code>. You do not need to do anything — Stripe transfers your cut automatically on each payment.</p>
+            <p>This is handled by Stripe Connect <code className="bg-amber-100 px-1 rounded">application_fee_amount</code>. You do not need to do anything, Stripe transfers your cut automatically on each payment.</p>
             <p>To withdraw your balance: go to your Stripe dashboard → Balance → Payouts → Add your bank account → funds arrive in 2 business days.</p>
             <p className="text-amber-600 font-medium">Tips cannot be accepted until a chef completes Stripe onboarding, preventing funds from being stranded in the platform account.</p>
           </div>

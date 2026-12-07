@@ -73,7 +73,7 @@ export default function Hero() {
           />
         </div>
 
-        {/* Centered radial vignette — keeps subject visible, darkens edges (Apple-style) */}
+        {/* Centered radial vignette, keeps subject visible, darkens edges (Apple-style) */}
         <div
           className="absolute inset-0"
           style={{
@@ -116,7 +116,7 @@ export default function Hero() {
             fontWeight: 300,
           }}
         >
-          {/* Visually hidden prefix — gives Google "Tip a Chef" in the H1 */}
+          {/* Visually hidden prefix, gives Google "Tip a Chef" in the H1 */}
           <span className="sr-only">Tip a Chef. </span>
           Earn what your{" "}
           <span

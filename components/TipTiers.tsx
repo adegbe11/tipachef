@@ -66,7 +66,7 @@ export default function TipTiers() {
           <span className="text-ember-gradient italic">tip more.</span>
         </h2>
         <p className="font-sans text-ivory/60 text-base mb-12 max-w-xl">
-          Set custom perks for each tip level. A recipe PDF, a cook-along invite, a personal shoutout — turn a one-time tip into a real relationship.
+          Set custom perks for each tip level. A recipe PDF, a cook-along invite, a personal shoutout, turn a one-time tip into a real relationship.
         </p>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">

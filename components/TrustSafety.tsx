@@ -7,7 +7,7 @@ const PILLARS = [
       </svg>
     ),
     title: "Secure payments",
-    body:  "Every transaction runs through Stripe — the same infrastructure trusted by Apple, Amazon, and millions of businesses worldwide.",
+    body:  "Every transaction runs through Stripe, the same infrastructure trusted by Apple, Amazon, and millions of businesses worldwide.",
   },
   {
     icon: (
@@ -38,7 +38,7 @@ const PILLARS = [
       </svg>
     ),
     title: "You control your tips",
-    body:  "Choose the amount, add a message, tip who you want — when you want. No subscription, no commitment.",
+    body:  "Choose the amount, add a message, tip who you want, when you want. No subscription, no commitment.",
   },
 ];
 
@@ -58,7 +58,7 @@ export default function TrustSafety() {
             <span className="text-ember-gradient italic">Your chefs are real.</span>
           </h2>
           <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light">
-            We built Tip a Chef on infrastructure that handles billions in payments. Trust isn't a feature — it's the foundation.
+            We built Tip a Chef on infrastructure that handles billions in payments. Trust isn't a feature, it's the foundation.
           </p>
         </div>
 

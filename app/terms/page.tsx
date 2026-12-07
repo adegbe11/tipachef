@@ -3,12 +3,12 @@ import LightNavbar from "@/components/LightNavbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Terms of Service — Tip a Chef",
+  title: "Terms of Service, Tip a Chef",
   description:
     "Read the Tip a Chef Terms of Service. These terms govern your use of tipachef.com, chef profiles, and the tipping platform.",
   keywords: ["tip a chef terms", "tipachef terms of service", "chef tipping platform terms"],
   openGraph: {
-    title: "Terms of Service — Tip a Chef",
+    title: "Terms of Service, Tip a Chef",
     description: "The rules for using Tip a Chef, written in plain English.",
     url: "https://tipachef.com/terms",
     type: "website",
@@ -33,7 +33,7 @@ export default function TermsPage() {
       <LightNavbar />
 
       <main className="content-container max-w-3xl pt-36 pb-24 md:pt-48">
-        <p className="font-sans text-xs font-medium uppercase tracking-widest mb-6" style={{ color: "#C9A96E" }}>
+        <p className="font-sans text-xs font-medium uppercase tracking-widest mb-6" style={{ color: "#8A6A2E" }}>
           Legal
         </p>
         <h1 className="font-sans font-semibold text-graphite mb-2" style={{ fontSize: "2rem", letterSpacing: "-0.02em" }}>
@@ -55,7 +55,7 @@ export default function TermsPage() {
           <p>
             Tip a Chef provides a platform that allows diners to send direct tips to chefs via a public
             profile page and QR code. We facilitate payments through Stripe Connect. We are not a payment
-            institution — Stripe processes and holds funds.
+            institution, Stripe processes and holds funds.
           </p>
           <p>
             Tips sent through Tip a Chef are voluntary and non-refundable. They do not form part of any

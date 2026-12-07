@@ -7,7 +7,7 @@ const STEPS = [
   {
     n:    "02",
     head: "Display your QR code",
-    body: "Put it on the table, share it on social, hand it out at events. Diners scan — no app on their end.",
+    body: "Put it on the table, share it on social, hand it out at events. Diners scan, no app on their end.",
   },
   {
     n:    "03",

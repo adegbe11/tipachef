@@ -23,13 +23,14 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const g = getTippingGuide(params.slug);
   if (!g) return {};
-  const title = `${g.question} | Tip a Chef`;
+  const title = g.seoTitle ?? `${g.question} | Tip a Chef`;
+  const description = g.metaDescription ?? g.shortAnswer.slice(0, 155);
   return {
     title,
-    description: g.shortAnswer.slice(0, 155),
+    description,
     keywords: [g.question.toLowerCase().replace(/\?$/, ""), "tip a chef", "chef tipping", "how much to tip a chef"],
-    openGraph: { title, description: g.shortAnswer.slice(0, 155), url: `https://tipachef.com/tipping/${g.slug}`, type: "article" },
-    twitter: { card: "summary_large_image", title, description: g.shortAnswer.slice(0, 155) },
+    openGraph: { title, description, url: `https://tipachef.com/tipping/${g.slug}`, type: "article" },
+    twitter: { card: "summary_large_image", title, description },
     alternates: { canonical: `https://tipachef.com/tipping/${g.slug}` },
   };
 }
@@ -39,7 +40,7 @@ export default function TippingGuidePage({ params }: { params: { slug: string } 
   if (!g) notFound();
 
   const author = assignAuthor(g.slug);
-  const reviewedISO = "2026-07-18";
+  const reviewedISO = g.updated ?? "2026-07-18";
   const related = g.related.map((s) => TIPPING_GUIDE_BY_SLUG[s]).filter(Boolean);
 
   const jsonLd = {
@@ -96,7 +97,7 @@ export default function TippingGuidePage({ params }: { params: { slug: string } 
             <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
             <Link href="/tipping" style={{ color: "#6b6b6b", textDecoration: "none" }}>Tipping Guides</Link>
             <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
-            <span style={{ color: "#C9A96E", fontWeight: 600 }}>{g.category}</span>
+            <span style={{ color: "#8A6A2E", fontWeight: 600 }}>{g.category}</span>
           </nav>
         </div>
 
@@ -155,6 +156,49 @@ export default function TippingGuidePage({ params }: { params: { slug: string } 
           </div>
         </section>
 
+        {g.table && (
+          <section style={{ padding: "8px 20px 8px" }}>
+            <div style={{ maxWidth: "820px", margin: "0 auto", overflowX: "auto" }}>
+              <table style={{ width: "100%", borderCollapse: "collapse", fontFamily: "-apple-system, system-ui", fontSize: "15px", color: "#333333", background: "#ffffff", border: "1px solid #ececec", borderRadius: "16px" }}>
+                <caption style={{ textAlign: "left", fontWeight: 700, fontSize: "15px", color: "#222222", padding: "0 0 12px" }}>{g.table.caption}</caption>
+                <thead>
+                  <tr>
+                    {g.table.head.map((h) => (
+                      <th key={h} scope="col" style={{ textAlign: "left", padding: "12px 16px", borderBottom: "1px solid #ececec", fontWeight: 700 }}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {g.table.rows.map((r) => (
+                    <tr key={r[0]}>
+                      {r.map((c, i) =>
+                        i === 0
+                          ? <th key={i} scope="row" style={{ textAlign: "left", padding: "12px 16px", borderBottom: "1px solid #f3f3f3", fontWeight: 600 }}>{c}</th>
+                          : <td key={i} style={{ padding: "12px 16px", borderBottom: "1px solid #f3f3f3" }}>{c}</td>
+                      )}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        )}
+
+        {g.sections?.map((sec) => (
+          <section key={sec.h} style={{ padding: "32px 20px 0" }}>
+            <div style={{ maxWidth: "820px", margin: "0 auto" }}>
+              <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.6rem, 3.6vw, 2.2rem)", fontWeight: 500, color: "#111111", letterSpacing: "-0.02em", margin: "0 0 14px" }}>
+                {sec.h}
+              </h2>
+              {sec.p.map((p, i) => (
+                <p key={i} style={{ fontFamily: "-apple-system, system-ui", fontSize: "16.5px", lineHeight: 1.75, color: "#333333", margin: "0 0 18px" }}>
+                  {p}
+                </p>
+              ))}
+            </div>
+          </section>
+        ))}
+
         {/* FAQ */}
         <section style={{ padding: "40px 20px 8px" }}>
           <div style={{ maxWidth: "820px", margin: "0 auto" }}>
@@ -176,7 +220,7 @@ export default function TippingGuidePage({ params }: { params: { slug: string } 
         {related.length > 0 && (
           <section style={{ padding: "40px 20px 8px" }}>
             <div style={{ maxWidth: "820px", margin: "0 auto" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "16px" }}>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "16px" }}>
                 Related tipping guides
               </p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "10px" }}>

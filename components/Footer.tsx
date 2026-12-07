@@ -7,6 +7,9 @@ const LINK_COLUMNS: { heading: string; links: { label: string; href: string }[] 
     heading: "Private chefs",
     links: [
       { label: "Hire a private chef",        href: "/private-chef" },
+      { label: "Private chef cost",           href: "/private-chef-cost" },
+      { label: "Personal chef",               href: "/personal-chef" },
+      { label: "Dinner party chef",           href: "/private-chef-for-dinner-party" },
       { label: "Private chef for a wedding",  href: "/private-chef-for-wedding" },
       { label: "Find a chef to tip",          href: "/search" },
       { label: "How it works",                href: "/tutorial" },

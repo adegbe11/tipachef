@@ -163,7 +163,7 @@ export default function ChefProfiles() {
                 </div>
               </div>
 
-              {/* Stats pill below photo — Ko-fi style */}
+              {/* Stats pill below photo, Ko-fi style */}
               <div
                 style={{
                   marginTop:"12px",

@@ -4,7 +4,7 @@ import LightNavbar from "@/components/LightNavbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "About Tip a Chef — The Story Behind the Mission",
+  title: "About Tip a Chef, The Story Behind the Mission",
   description:
     "I started in kitchens in 2020 as a dishwasher at 19. Over four years across four restaurants I watched chefs with 20+ years of experience earn nothing from tips while front-of-house staff pocketed everything. This is why Tip a Chef exists.",
   keywords: [
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "restaurant tipping app",
   ],
   openGraph: {
-    title: "About Tip a Chef — The Story Behind the Mission",
+    title: "About Tip a Chef, The Story Behind the Mission",
     description:
       "From dishwasher in 2020 to building a QR tipping platform for chefs. Four years in kitchens, one question that wouldn't leave me alone.",
     url: "https://tipachef.com/about",
@@ -58,7 +58,7 @@ export default function AboutPage() {
 
             <p
               className="font-sans text-xs font-medium uppercase tracking-widest mb-8"
-              style={{ color: "#C9A96E" }}
+              style={{ color: "#8A6A2E" }}
             >
               About us
             </p>
@@ -68,7 +68,7 @@ export default function AboutPage() {
               style={{ fontSize: "clamp(2.6rem, 5.5vw, 4.6rem)", fontWeight: 300 }}
             >
               I believe every chef deserves to be{" "}
-              <span style={{ color: "#C9A96E", fontStyle: "italic" }}>
+              <span style={{ color: "#8A6A2E", fontStyle: "italic" }}>
                 seen, thanked, and paid.
               </span>
             </h1>
@@ -95,7 +95,7 @@ export default function AboutPage() {
             {/* Chapter label */}
             <p
               className="font-sans text-xs font-medium uppercase tracking-widest mb-10"
-              style={{ color: "#C9A96E" }}
+              style={{ color: "#8A6A2E" }}
             >
               The Story So Far
             </p>
@@ -246,7 +246,7 @@ export default function AboutPage() {
 
             <p
               className="font-sans text-xs font-medium uppercase tracking-widest mb-10"
-              style={{ color: "#C9A96E" }}
+              style={{ color: "#8A6A2E" }}
             >
               What we stand for
             </p>
@@ -255,7 +255,7 @@ export default function AboutPage() {
               {[
                 {
                   title: "Chefs first, always.",
-                  body: "Every product decision starts with one question: does this make a chef's life better? Tips go directly to them — not a pool, not management, not us.",
+                  body: "Every product decision starts with one question: does this make a chef's life better? Tips go directly to them, not a pool, not management, not us.",
                 },
                 {
                   title: "Radical transparency.",
@@ -299,9 +299,9 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
               {[
                 { value: "Every", label: "Country" },
-                { value: "95%",   label: "To the chef" },
+                { value: "95%",  label: "To the chef" },
                 { value: "2 min", label: "To go live" },
-                { value: "Free",  label: "To join" },
+                { value: "Free", label: "To join" },
               ].map((s) => (
                 <div key={s.label}>
                   <p

@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { QRCodeSVG } from "qrcode.react";
 
 export default function GetOnBoard() {
-  const [handle,  setHandle]  = useState("");
-  const [qrSlug,  setQrSlug]  = useState("");
+  const [handle, setHandle]  = useState("");
+  const [qrSlug, setQrSlug]  = useState("");
   const [qrReady, setQrReady] = useState(false);
   const router      = useRouter();
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -154,7 +154,7 @@ export default function GetOnBoard() {
         </form>
 
 
-        {/* QR card — always visible, updates as you type */}
+        {/* QR card, always visible, updates as you type */}
         <div style={{ display: "flex", justifyContent: "center" }}>
           <div style={{
             opacity: 1,
