@@ -10,14 +10,11 @@ interface TipSuccessToastProps {
 export default function TipSuccessToast({ reward }: TipSuccessToastProps) {
   const searchParams = useSearchParams();
   const [visible,       setVisible]       = useState(false);
-  const [amount,        setAmount]        = useState<number | null>(null);
   const [showSecret,    setShowSecret]    = useState(false);
 
   useEffect(() => {
     const tip   = searchParams.get("tip");
-    const cents = searchParams.get("amount");
     if (tip === "success") {
-      setAmount(cents ? Math.round(parseInt(cents, 10) / 100) : null);
       setVisible(true);
       // Clear the params without reload
       const url = new URL(window.location.href);
@@ -99,7 +96,7 @@ export default function TipSuccessToast({ reward }: TipSuccessToastProps) {
             </div>
             <div className="flex-1">
               <p className="text-white font-semibold text-sm">
-                {amount ? `£${amount} tip sent!` : "Tip sent!"} 🙏
+                Tip sent! 🙏
               </p>
               {reward && (
                 <button

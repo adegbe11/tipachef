@@ -5,13 +5,27 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { QRCodeSVG } from "qrcode.react";
 
-const TIP_AMOUNTS = [
+const BASE_TIP_AMOUNTS = [
   { emoji: "🧂", label: "Sea salt",    amount: 3  },
   { emoji: "🌿", label: "Fresh herbs", amount: 5  },
   { emoji: "🍷", label: "Good wine",   amount: 10 },
   { emoji: "🥩", label: "Wagyu cut",   amount: 25 },
 ];
-const CURRENCY = "£";
+
+// Presets are in pounds/euros/dollars; other markets scale them so the
+// smallest preset is a real tip there and above the server's minimum.
+const PRESET_SCALE: Record<string, number> = { NGN: 400, KES: 100, GHS: 10, ZAR: 10, INR: 50 };
+
+function currencySymbol(code: string): string {
+  try {
+    const part = new Intl.NumberFormat("en", { style: "currency", currency: code })
+      .formatToParts(0)
+      .find((p) => p.type === "currency");
+    return part?.value ?? code;
+  } catch {
+    return code;
+  }
+}
 
 export interface Post {
   id: string;
@@ -54,6 +68,8 @@ export interface ChefViewData {
   goalCurrent?: number;
   tipReward?: string | null;
   posts?: Post[];
+  /** chefs.currency. Tips are charged in this, so every figure shows it. */
+  currency?: string;
 }
 
 function CopyButton({ slug }: { slug: string }) {
@@ -101,6 +117,10 @@ function CopyButton({ slug }: { slug: string }) {
 }
 
 export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
+  const currencyCode = chef.currency ?? "EUR";
+  const CURRENCY = currencySymbol(currencyCode);
+  const scale = PRESET_SCALE[currencyCode] ?? 1;
+  const TIP_AMOUNTS = BASE_TIP_AMOUNTS.map((t) => ({ ...t, amount: t.amount * scale }));
   const [selectedTip, setSelectedTip] = useState<number | null>(2);
   const [customAmount, setCustomAmount] = useState("");
   const [message, setMessage] = useState("");
@@ -610,7 +630,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               color: "rgba(250,248,244,0.16)",
               margin: "10px 0 0",
             }}>
-              🔒 Powered by Stripe · {firstName} receives 95% before Stripe processing fees
+              🔒 Powered by Stripe · {firstName} receives 95%
             </p>
           </div>
 

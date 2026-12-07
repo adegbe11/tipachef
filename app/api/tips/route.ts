@@ -2,10 +2,14 @@ import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { createServiceClient } from "@/lib/supabase/server";
 
+import { TIP_LIMITS, chefCurrency, platformFee } from "@/lib/currency";
+
 // POST /api/tips — create Stripe Checkout session for a tip
 export async function POST(request: NextRequest) {
   try {
-    const { chefSlug, amountCents, message, tipperName } = await request.json();
+    const { chefSlug, amountCents, message, tipperName, from } = await request.json();
+    // The app gets sent back to itself; the website to the chef's page.
+    const fromApp = from === "app";
 
     const normalizedSlug = typeof chefSlug === "string" ? chefSlug.trim().toLowerCase() : "";
     const normalizedAmount = Number(amountCents);
@@ -17,8 +21,7 @@ export async function POST(request: NextRequest) {
     if (
       !/^[a-z0-9](?:[a-z0-9-]{0,48}[a-z0-9])?$/.test(normalizedSlug) ||
       !Number.isInteger(normalizedAmount) ||
-      normalizedAmount < 100 ||
-      normalizedAmount > 100_000
+      normalizedAmount <= 0
     ) {
       return NextResponse.json({ error: "Invalid tip data" }, { status: 400 });
     }
@@ -26,12 +29,20 @@ export async function POST(request: NextRequest) {
     const supabase = await createServiceClient();
     const { data: chef } = await supabase
       .from("chefs")
-      .select("id, name, slug, stripe_account_id")
+      // "*" rather than a column list, so a database where the currency
+      // column has not been added yet still finds the chef.
+      .select("*")
       .eq("slug", normalizedSlug)
       .single();
 
     if (!chef) {
       return NextResponse.json({ error: "Chef not found" }, { status: 404 });
+    }
+
+    const currency = chefCurrency(chef);
+    const limits = TIP_LIMITS[currency];
+    if (normalizedAmount < limits.min || normalizedAmount > limits.max) {
+      return NextResponse.json({ error: "Invalid tip amount" }, { status: 400 });
     }
 
     if (!chef.stripe_account_id) {
@@ -48,7 +59,7 @@ export async function POST(request: NextRequest) {
       line_items: [
         {
           price_data: {
-            currency: "gbp",
+            currency: currency.toLowerCase(),
             product_data: {
               name: `Tip for ${chef.name}`,
               description: normalizedMessage
@@ -61,19 +72,25 @@ export async function POST(request: NextRequest) {
         },
       ],
       mode: "payment",
-      success_url: `${appUrl}/${normalizedSlug}?tip=success&amount=${normalizedAmount}`,
-      cancel_url:  `${appUrl}/${normalizedSlug}`,
+      success_url: fromApp
+        ? `${appUrl}/app-return?to=tip&slug=${normalizedSlug}&session_id={CHECKOUT_SESSION_ID}`
+        : `${appUrl}/${normalizedSlug}?tip=success&session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: fromApp
+        ? `${appUrl}/app-return?to=tip&slug=${normalizedSlug}&status=cancelled`
+        : `${appUrl}/${normalizedSlug}`,
       metadata: {
+        kind:        "tip",
         chef_id:     chef.id,
         chef_slug:   normalizedSlug,
+        currency,
         message:     normalizedMessage,
         tipper_name: normalizedTipperName || "Anonymous",
       },
     };
 
-    // The chef receives 95% before Stripe's processing fees. This is disclosed
+    // The chef receives 95%. Stripe's fee comes out of the platform's 5%. This is disclosed
     // throughout the product and in the checkout copy.
-    const platformFeeCents = Math.round(normalizedAmount * 0.05);
+    const platformFeeCents = platformFee(normalizedAmount);
     sessionParams.payment_intent_data = {
       application_fee_amount: platformFeeCents,
       transfer_data: { destination: chef.stripe_account_id },
