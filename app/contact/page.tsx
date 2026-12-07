@@ -14,11 +14,11 @@ const TOPICS = [
 ];
 
 export default function ContactPage() {
-  const [topic,   setTopic]   = useState("");
-  const [name,    setName]    = useState("");
-  const [email,   setEmail]   = useState("");
+  const [topic,  setTopic]   = useState("");
+  const [name,   setName]    = useState("");
+  const [email,  setEmail]   = useState("");
   const [message, setMessage] = useState("");
-  const [sent,    setSent]    = useState(false);
+  const [sent,   setSent]    = useState(false);
   const [loading, setLoading] = useState(false);
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -44,7 +44,7 @@ export default function ContactPage() {
           <div className="content-container max-w-3xl">
             <p
               className="font-sans text-xs font-medium uppercase tracking-widest mb-8"
-              style={{ color: "#C9A96E" }}
+              style={{ color: "#8A6A2E" }}
             >
               Contact
             </p>
@@ -53,7 +53,7 @@ export default function ContactPage() {
               style={{ fontSize: "clamp(2.4rem, 5vw, 4rem)", fontWeight: 300 }}
             >
               We actually{" "}
-              <span style={{ color: "#C9A96E", fontStyle: "italic" }}>
+              <span style={{ color: "#8A6A2E", fontStyle: "italic" }}>
                 read every message.
               </span>
             </h1>
@@ -248,7 +248,7 @@ export default function ContactPage() {
                     label: "Email",
                     value: "hello@tipachef.com",
                     href: "mailto:hello@tipachef.com",
-                    sub: "Mon–Fri, replies within 1 business day",
+                    sub: "Mon-Fri, replies within 1 business day",
                   },
                   {
                     icon: (
@@ -292,7 +292,7 @@ export default function ContactPage() {
                       target={c.href.startsWith("http") ? "_blank" : undefined}
                       rel={c.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       className="font-sans text-sm transition-colors"
-                      style={{ color: "#C9A96E" }}
+                      style={{ color: "#8A6A2E" }}
                     >
                       {c.value}
                     </a>

@@ -12,7 +12,7 @@ export default function QRSection() {
 
   useEffect(() => {
     [
-      { el: leftRef.current,  dir: "translateX(-40px)" },
+      { el: leftRef.current, dir: "translateX(-40px)" },
       { el: rightRef.current, dir: "translateX(40px)"  },
     ].forEach(({ el, dir }) => {
       if (!el) return;
@@ -53,7 +53,7 @@ export default function QRSection() {
               }}
             />
 
-            {/* Menu card — neo-glass brutal */}
+            {/* Menu card, neo-glass brutal */}
             <div
               style={{
                 position: "relative",

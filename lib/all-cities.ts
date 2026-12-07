@@ -1,4 +1,4 @@
-// AUTO-GENERATED — do not edit by hand.
+// AUTO-GENERATED, do not edit by hand.
 // Source: GeoNames cities15000 (top 40000 by population) + countryInfo + admin1.
 // Powers programmatic SEO at /private-chef/[city] for 33747 cities worldwide.
 // Regenerate via .tmp/generate.mjs
@@ -1932,7 +1932,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"Iksan","s":"iksan","c":"South Korea","cc":"KR","ct":"Asia","r":"Jeollabuk-do","cur":"KRW","sym":"₩","p":60,"pop":307000},
   {"n":"Firozabad","s":"firozabad","c":"India","cc":"IN","ct":"Asia","r":"Uttar Pradesh","cur":"INR","sym":"₹","p":35,"pop":306409},
   {"n":"Palmas","s":"palmas","c":"Brazil","cc":"BR","ct":"South America","r":"Tocantins","cur":"BRL","sym":"R$","p":45,"pop":306296},
-  {"n":"Vladikavkaz","s":"vladikavkaz","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia–Alania","cur":"RUB","sym":"₽","p":45,"pop":306258},
+  {"n":"Vladikavkaz","s":"vladikavkaz","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia-Alania","cur":"RUB","sym":"₽","p":45,"pop":306258},
   {"n":"Port-de-Paix","s":"port-de-paix","c":"Haiti","cc":"HT","ct":"North America","r":"Nord-Ouest","cur":"HTG","sym":"$","p":50,"pop":306217},
   {"n":"Damietta","s":"damietta","c":"Egypt","cc":"EG","ct":"Africa","r":"Damietta","cur":"EGP","sym":"E£","p":35,"pop":305920},
   {"n":"Posadas","s":"posadas","c":"Argentina","cc":"AR","ct":"South America","r":"Misiones","cur":"ARS","sym":"$","p":45,"pop":305874},
@@ -2770,7 +2770,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"Yamuna Nagar","s":"yamuna-nagar","c":"India","cc":"IN","ct":"Asia","r":"Haryana","cur":"INR","sym":"₹","p":35,"pop":217071},
   {"n":"Cabo de Santo Agostinho","s":"cabo-de-santo-agostinho","c":"Brazil","cc":"BR","ct":"South America","r":"Pernambuco","cur":"BRL","sym":"R$","p":45,"pop":216969},
   {"n":"Arakawa","s":"arakawa","c":"Japan","cc":"JP","ct":"Asia","r":"Tokyo","cur":"JPY","sym":"¥","p":75,"pop":216900},
-  {"n":"Pangkalpinang","s":"pangkalpinang","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka–Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":216893},
+  {"n":"Pangkalpinang","s":"pangkalpinang","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka-Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":216893},
   {"n":"Jamaica","s":"jamaica","c":"United States","cc":"US","ct":"North America","r":"New York","cur":"USD","sym":"$","p":80,"pop":216866},
   {"n":"Buenavista","s":"buenavista","c":"Mexico","cc":"MX","ct":"North America","r":"México","cur":"MXN","sym":"$","p":50,"pop":216776},
   {"n":"Gilgit","s":"gilgit","c":"Pakistan","cc":"PK","ct":"Asia","r":"Gilgit-Baltistan","cur":"PKR","sym":"$","p":50,"pop":216760},
@@ -5894,7 +5894,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"West Bromwich","s":"west-bromwich","c":"United Kingdom","cc":"GB","ct":"Europe","r":"England","cur":"GBP","sym":"£","p":85,"pop":103112},
   {"n":"Itanhaem","s":"itanhaem","c":"Brazil","cc":"BR","ct":"South America","r":"São Paulo","cur":"BRL","sym":"R$","p":45,"pop":103102},
   {"n":"Ghazipur","s":"ghazipur","c":"India","cc":"IN","ct":"Asia","r":"Uttar Pradesh","cur":"INR","sym":"₹","p":35,"pop":103095},
-  {"n":"Tanjung Pandan","s":"tanjung-pandan","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka–Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":103062},
+  {"n":"Tanjung Pandan","s":"tanjung-pandan","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka-Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":103062},
   {"n":"Santo Antonio de Jesus","s":"santo-antonio-de-jesus","c":"Brazil","cc":"BR","ct":"South America","r":"Bahia","cur":"BRL","sym":"R$","p":45,"pop":103055},
   {"n":"Ikere-Ekiti","s":"ikere-ekiti","c":"Nigeria","cc":"NG","ct":"Africa","r":"Ekiti State","cur":"NGN","sym":"₦","p":40,"pop":103054},
   {"n":"Hildesheim","s":"hildesheim","c":"Germany","cc":"DE","ct":"Europe","r":"Lower Saxony","cur":"EUR","sym":"€","p":72,"pop":103052},
@@ -6052,7 +6052,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"El Progreso","s":"el-progreso","c":"Honduras","cc":"HN","ct":"North America","r":"Yoro Department","cur":"HNL","sym":"$","p":50,"pop":100810},
   {"n":"Chirmiri","s":"chirmiri","c":"India","cc":"IN","ct":"Asia","r":"Chhattisgarh","cur":"INR","sym":"₹","p":35,"pop":100800},
   {"n":"Chikusei","s":"chikusei","c":"Japan","cc":"JP","ct":"Asia","r":"Ibaraki","cur":"JPY","sym":"¥","p":75,"pop":100753},
-  {"n":"Sungailiat","s":"sungailiat","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka–Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":100750},
+  {"n":"Sungailiat","s":"sungailiat","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka-Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":100750},
   {"n":"Arezzo","s":"arezzo","c":"Italy","cc":"IT","ct":"Europe","r":"Tuscany","cur":"EUR","sym":"€","p":65,"pop":100734},
   {"n":"Ujpest","s":"ujpest","c":"Hungary","cc":"HU","ct":"Europe","r":"Budapest","cur":"HUF","sym":"Ft","p":42,"pop":100694},
   {"n":"Calasiao","s":"calasiao","c":"Philippines","cc":"PH","ct":"Asia","r":"Ilocos","cur":"PHP","sym":"₱","p":42,"pop":100686},
@@ -14601,7 +14601,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"Tumba","s":"tumba","c":"Sweden","cc":"SE","ct":"Europe","r":"Stockholm","cur":"SEK","sym":"kr","p":72,"pop":40832},
   {"n":"Sants","s":"sants","c":"Spain","cc":"ES","ct":"Europe","r":"Catalonia","cur":"EUR","sym":"€","p":62,"pop":40831},
   {"n":"Anyuan","s":"anyuan","c":"China","cc":"CN","ct":"Asia","r":"Gansu","cur":"CNY","sym":"¥","p":55,"pop":40828},
-  {"n":"Mozdok","s":"mozdok","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia–Alania","cur":"RUB","sym":"₽","p":45,"pop":40823},
+  {"n":"Mozdok","s":"mozdok","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia-Alania","cur":"RUB","sym":"₽","p":45,"pop":40823},
   {"n":"Manurewa","s":"manurewa","c":"New Zealand","cc":"NZ","ct":"Oceania","r":"Auckland","cur":"NZD","sym":"NZ$","p":72,"pop":40820},
   {"n":"Ancud","s":"ancud","c":"Chile","cc":"CL","ct":"South America","r":"Los Lagos Region","cur":"CLP","sym":"$","p":50,"pop":40819},
   {"n":"Turaif","s":"turaif","c":"Saudi Arabia","cc":"SA","ct":"Asia","r":"Northern Borders Region","cur":"SAR","sym":"SAR","p":70,"pop":40819},
@@ -15194,7 +15194,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"Ghosi","s":"ghosi","c":"India","cc":"IN","ct":"Asia","r":"Uttar Pradesh","cur":"INR","sym":"₹","p":35,"pop":39138},
   {"n":"Muravlenko","s":"muravlenko","c":"Russia","cc":"RU","ct":"Europe","r":"Yamalo-Nenets","cur":"RUB","sym":"₽","p":45,"pop":39137},
   {"n":"Siegburg","s":"siegburg","c":"Germany","cc":"DE","ct":"Europe","r":"North Rhine-Westphalia","cur":"EUR","sym":"€","p":72,"pop":39135},
-  {"n":"Manggar","s":"manggar","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka–Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":39135},
+  {"n":"Manggar","s":"manggar","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka-Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":39135},
   {"n":"Nguruka","s":"nguruka","c":"Tanzania","cc":"TZ","ct":"Africa","r":"Kigoma","cur":"TZS","sym":"$","p":40,"pop":39135},
   {"n":"Whampoa","s":"whampoa","c":"Hong Kong","cc":"HK","ct":"Asia","r":"Kowloon City","cur":"HKD","sym":"HK$","p":82,"pop":39134},
   {"n":"Sumerpur","s":"sumerpur","c":"India","cc":"IN","ct":"Asia","r":"Rajasthan","cur":"INR","sym":"₹","p":35,"pop":39132},
@@ -16497,7 +16497,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"Prestea","s":"prestea","c":"Ghana","cc":"GH","ct":"Africa","r":"Western","cur":"GHS","sym":"₵","p":38,"pop":35611},
   {"n":"Medchal","s":"medchal","c":"India","cc":"IN","ct":"Asia","r":"Telangana","cur":"INR","sym":"₹","p":35,"pop":35611},
   {"n":"Kyongsong","s":"kyongsong","c":"North Korea","cc":"KP","ct":"Asia","r":"North Hamgyong","cur":"KPW","sym":"$","p":50,"pop":35604},
-  {"n":"Beslan","s":"beslan","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia–Alania","cur":"RUB","sym":"₽","p":45,"pop":35604},
+  {"n":"Beslan","s":"beslan","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia-Alania","cur":"RUB","sym":"₽","p":45,"pop":35604},
   {"n":"Ganaur","s":"ganaur","c":"India","cc":"IN","ct":"Asia","r":"Haryana","cur":"INR","sym":"₹","p":35,"pop":35603},
   {"n":"Wentzville","s":"wentzville","c":"United States","cc":"US","ct":"North America","r":"Missouri","cur":"USD","sym":"$","p":80,"pop":35603},
   {"n":"Sholinganallur","s":"sholinganallur","c":"India","cc":"IN","ct":"Asia","r":"Tamil Nadu","cur":"INR","sym":"₹","p":35,"pop":35602},
@@ -21279,7 +21279,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"Mananjary","s":"mananjary","c":"Madagascar","cc":"MG","ct":"Africa","r":"Vatovavy Region","cur":"MGA","sym":"$","p":50,"pop":26712},
   {"n":"Apostoles","s":"apostoles","c":"Argentina","cc":"AR","ct":"South America","r":"Misiones","cur":"ARS","sym":"$","p":45,"pop":26710},
   {"n":"Vera Cruz","s":"vera-cruz-rio-grande-do-sul","c":"Brazil","cc":"BR","ct":"South America","r":"Rio Grande do Sul","cur":"BRL","sym":"R$","p":45,"pop":26710},
-  {"n":"Muntok","s":"muntok","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka–Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":26709},
+  {"n":"Muntok","s":"muntok","c":"Indonesia","cc":"ID","ct":"Asia","r":"Bangka-Belitung Islands","cur":"IDR","sym":"Rp","p":45,"pop":26709},
   {"n":"Lemon Grove","s":"lemon-grove","c":"United States","cc":"US","ct":"North America","r":"California","cur":"USD","sym":"$","p":80,"pop":26709},
   {"n":"Bela","s":"bela-bihar","c":"India","cc":"IN","ct":"Asia","r":"Bihar","cur":"INR","sym":"₹","p":35,"pop":26707},
   {"n":"Monfalcone","s":"monfalcone","c":"Italy","cc":"IT","ct":"Europe","r":"Friuli Venezia Giulia","cur":"EUR","sym":"€","p":65,"pop":26706},
@@ -27551,7 +27551,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"Jakobstad","s":"jakobstad","c":"Finland","cc":"FI","ct":"Europe","r":"Ostrobothnia","cur":"EUR","sym":"€","p":72,"pop":19668},
   {"n":"Obudu","s":"obudu","c":"Nigeria","cc":"NG","ct":"Africa","r":"Cross River State","cur":"NGN","sym":"₦","p":40,"pop":19668},
   {"n":"Kingsessing","s":"kingsessing","c":"United States","cc":"US","ct":"North America","r":"Pennsylvania","cur":"USD","sym":"$","p":80,"pop":19668},
-  {"n":"Alagir","s":"alagir","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia–Alania","cur":"RUB","sym":"₽","p":45,"pop":19665},
+  {"n":"Alagir","s":"alagir","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia-Alania","cur":"RUB","sym":"₽","p":45,"pop":19665},
   {"n":"Bexley","s":"bexley-new-south-wales","c":"Australia","cc":"AU","ct":"Oceania","r":"New South Wales","cur":"AUD","sym":"A$","p":78,"pop":19664},
   {"n":"San Cristobal Verapaz","s":"san-cristobal-verapaz","c":"Guatemala","cc":"GT","ct":"North America","r":"Alta Verapaz","cur":"GTQ","sym":"$","p":50,"pop":19664},
   {"n":"Rafael Jambeiro","s":"rafael-jambeiro","c":"Brazil","cc":"BR","ct":"South America","r":"Bahia","cur":"BRL","sym":"R$","p":45,"pop":19662},
@@ -29101,7 +29101,7 @@ const RAW: Array<{n:string;s:string;c:string;cc:string;ct:string;r:string;cur:st
   {"n":"Chennevieres-sur-Marne","s":"chennevieres-sur-marne","c":"France","cc":"FR","ct":"Europe","r":"Île-de-France","cur":"EUR","sym":"€","p":78,"pop":18314},
   {"n":"Riachao do Dantas","s":"riachao-do-dantas","c":"Brazil","cc":"BR","ct":"South America","r":"Sergipe","cur":"BRL","sym":"R$","p":45,"pop":18313},
   {"n":"Maasin","s":"maasin","c":"Philippines","cc":"PH","ct":"Asia","r":"Eastern Visayas","cur":"PHP","sym":"₱","p":42,"pop":18313},
-  {"n":"Ardon","s":"ardon","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia–Alania","cur":"RUB","sym":"₽","p":45,"pop":18313},
+  {"n":"Ardon","s":"ardon","c":"Russia","cc":"RU","ct":"Europe","r":"North Ossetia-Alania","cur":"RUB","sym":"₽","p":45,"pop":18313},
   {"n":"Amesbury","s":"amesbury","c":"United States","cc":"US","ct":"North America","r":"Massachusetts","cur":"USD","sym":"$","p":80,"pop":18313},
   {"n":"Parque Industrial Ciudad Mitras","s":"parque-industrial-ciudad-mitras","c":"Mexico","cc":"MX","ct":"North America","r":"Nuevo León","cur":"MXN","sym":"$","p":50,"pop":18312},
   {"n":"Franklin Park","s":"franklin-park","c":"United States","cc":"US","ct":"North America","r":"Illinois","cur":"USD","sym":"$","p":80,"pop":18312},
@@ -33784,7 +33784,7 @@ export function getAllCitySlugs(): string[] {
   return ALL_CITIES.map((c) => c.slug);
 }
 
-// Top N cities by population — used to bound generateStaticParams so the
+// Top N cities by population, used to bound generateStaticParams so the
 // build stays fast; the long tail renders on-demand via ISR (dynamicParams).
 export function getTopCities(n: number): AllCity[] {
   return ALL_CITIES.slice(0, n);

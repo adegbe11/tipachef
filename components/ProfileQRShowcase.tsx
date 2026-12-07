@@ -23,7 +23,7 @@ export default function ProfileQRShowcase() {
 
   useEffect(() => {
     const items = [
-      { el: leftRef.current,  from: "translateX(-36px)" },
+      { el: leftRef.current, from: "translateX(-36px)" },
       { el: rightRef.current, from: "translateX(36px)"  },
     ];
     items.forEach(({ el, from }) => {
@@ -254,7 +254,7 @@ export default function ProfileQRShowcase() {
                     fgColor="#1a1208"
                     level="M"
                     includeMargin
-                    aria-label="Tip Marco — scan to tip"
+                    aria-label="Tip Marco, scan to tip"
                     style={{ display: "block", borderRadius: "10px" }}
                   />
                 </div>

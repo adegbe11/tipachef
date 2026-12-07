@@ -35,10 +35,10 @@ export const metadata: Metadata = {
   ],
   icons: {
     icon: [
-      { url: "/favicon.ico",        sizes: "any",      type: "image/x-icon" },
-      { url: "/favicon-16x16.png",  sizes: "16x16",    type: "image/png"    },
-      { url: "/favicon-32x32.png",  sizes: "32x32",    type: "image/png"    },
-      { url: "/favicon-48x48.png",  sizes: "48x48",    type: "image/png"    },
+      { url: "/favicon.ico",       sizes: "any",     type: "image/x-icon" },
+      { url: "/favicon-16x16.png", sizes: "16x16",   type: "image/png"    },
+      { url: "/favicon-32x32.png", sizes: "32x32",   type: "image/png"    },
+      { url: "/favicon-48x48.png", sizes: "48x48",   type: "image/png"    },
       { url: "/android-chrome-192x192.png", sizes: "192x192", type: "image/png" },
       { url: "/android-chrome-512x512.png", sizes: "512x512", type: "image/png" },
     ],
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
     description: "Tip and hire chefs directly. Create a free chef page, share a QR code, and receive tips securely through Stripe.",
     url: "https://tipachef.com",
     siteName: "Tip a Chef",
-    images: [{ url: "/og", width: 1200, height: 630, alt: "Tip a Chef — tip and hire a private chef directly" }],
+    images: [{ url: "/og", width: 1200, height: 630, alt: "Tip a Chef, tip and hire a private chef directly" }],
     type: "website",
   },
   twitter: {

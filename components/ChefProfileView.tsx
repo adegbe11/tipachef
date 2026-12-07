@@ -6,10 +6,10 @@ import { useState, useEffect, useRef } from "react";
 import { QRCodeSVG } from "qrcode.react";
 
 const BASE_TIP_AMOUNTS = [
-  { emoji: "🧂", label: "Sea salt",    amount: 3  },
+  { emoji: "🧂", label: "Sea salt",   amount: 3  },
   { emoji: "🌿", label: "Fresh herbs", amount: 5  },
-  { emoji: "🍷", label: "Good wine",   amount: 10 },
-  { emoji: "🥩", label: "Wagyu cut",   amount: 25 },
+  { emoji: "🍷", label: "Good wine",  amount: 10 },
+  { emoji: "🥩", label: "Wagyu cut",  amount: 25 },
 ];
 
 // Presets are in pounds/euros/dollars; other markets scale them so the
@@ -70,6 +70,8 @@ export interface ChefViewData {
   posts?: Post[];
   /** chefs.currency. Tips are charged in this, so every figure shows it. */
   currency?: string;
+  /** chefs.verified. Only set by hand after a real check, so the badge means something. */
+  verified?: boolean;
 }
 
 function CopyButton({ slug }: { slug: string }) {
@@ -308,8 +310,8 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                 {chef.name.charAt(0).toUpperCase()}
               </span>
             )}
-            {/* Verified checkmark */}
-            <div style={{
+            {chef.verified && (
+            <div title="Verified" style={{
               position: "absolute", bottom: "1px", right: "1px",
               width: "20px", height: "20px", borderRadius: "50%",
               background: "linear-gradient(135deg,#C9A96E,#D4B878)",
@@ -321,6 +323,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                 <polyline points="20 6 9 17 4 12"/>
               </svg>
             </div>
+            )}
           </div>
 
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -355,13 +358,13 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
           </div>
         </div>
 
-        {/* Stats row — only show when there is meaningful data */}
+        {/* Stats row, only show when there is meaningful data */}
         {(chef.tips > 0 || chef.supporters > 0 || chef.years > 0) && (
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", marginBottom: "22px" }}>
           {[
             { value: `${CURRENCY}${chef.tips.toLocaleString()}+`, label: "Tips received" },
-            { value: `${chef.supporters}+`,              label: "Supporters"     },
-            { value: `${chef.years} yrs`,                label: "On the line"    },
+            { value: `${chef.supporters}+`,             label: "Supporters"     },
+            { value: `${chef.years} yrs`,               label: "On the line"    },
           ].map((s) => (
             <div key={s.label} style={{
               background: "rgba(255,255,255,0.03)",

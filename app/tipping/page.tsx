@@ -62,7 +62,7 @@ export default function TippingHubPage() {
         <section style={{ paddingTop: "128px", paddingBottom: "56px", textAlign: "center" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto", padding: "0 20px" }}>
             <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#fff7e8", border: "1px solid #f0e2c2", borderRadius: "100px", padding: "6px 16px", marginBottom: "22px" }}>
-              <span style={{ color: "#C9A96E", fontSize: "12px", letterSpacing: "1px" }}>★★★★★</span>
+              <span style={{ color: "#8A6A2E", fontSize: "12px", letterSpacing: "1px" }}>★★★★★</span>
               <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", fontWeight: 600, color: "#8a6a2f" }}>
                 {TIPPING_GUIDES.length} answers, honestly written
               </span>

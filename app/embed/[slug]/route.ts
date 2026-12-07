@@ -3,7 +3,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
-// GET /embed/[slug] — returns a JS snippet that injects a floating "Tip [Chef]" button
+// GET /embed/[slug], returns a JS snippet that injects a floating "Tip [Chef]" button
 // Usage: <script src="https://tipachef.com/embed/marco-rossi" async></script>
 export async function GET(
   _req: NextRequest,

@@ -23,11 +23,11 @@ const DEMO_CHEFS: Record<string, ChefViewData> = {
     years:       14,
     specialties: ["Pasta fresca", "Risotto nero", "Bistecca fiorentina", "Tiramisu"],
     wall: [
-      { name: "Sofia R.",  amount: 25, message: "That carbonara made me cry. Nothing will ever compare.",      time: "2h ago", avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&q=80" },
-      { name: "Table 12",  amount: 15, message: "Every single bite was a memory I will carry forever.",       time: "5h ago" },
-      { name: "Anonymous", amount: 50, message: "Best meal of my life. Thank you Marco.",                     time: "1d ago" },
-      { name: "James W.",  amount: 20, message: "Flew to Rome for this. Worth every euro.",                   time: "2d ago", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&q=80" },
-      { name: "Chiara M.", amount: 10, message: "My kids asked to come back before we left the restaurant.",  time: "3d ago", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&q=80" },
+      { name: "Sofia R.", amount: 25, message: "That carbonara made me cry. Nothing will ever compare.",     time: "2h ago", avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&auto=format&q=80" },
+      { name: "Table 12", amount: 15, message: "Every single bite was a memory I will carry forever.",      time: "5h ago" },
+      { name: "Anonymous", amount: 50, message: "Best meal of my life. Thank you Marco.",                    time: "1d ago" },
+      { name: "James W.", amount: 20, message: "Flew to Rome for this. Worth every euro.",                  time: "2d ago", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&auto=format&q=80" },
+      { name: "Chiara M.", amount: 10, message: "My kids asked to come back before we left the restaurant.", time: "3d ago", avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&q=80" },
     ],
     isDemo: true,
   },
@@ -46,10 +46,10 @@ const DEMO_CHEFS: Record<string, ChefViewData> = {
     years:       11,
     specialties: ["Grilled octopus", "Moussaka", "Fresh mezze", "Loukoumades"],
     wall: [
-      { name: "Andreas K.", amount: 20, message: "Took me straight back to Santorini. Unreal.",                time: "1h ago", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&q=80" },
-      { name: "Maria T.",   amount: 10, message: "The lamb was extraordinary. I dream about it still.",         time: "4h ago", avatar: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100&auto=format&q=80" },
-      { name: "Table 8",    amount: 35, message: "We already booked next week before the dessert arrived.",     time: "1d ago" },
-      { name: "Nikos P.",   amount: 15, message: "Best mezze I have had outside of my yiayia's kitchen.",      time: "2d ago", avatar: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&auto=format&q=80" },
+      { name: "Andreas K.", amount: 20, message: "Took me straight back to Santorini. Unreal.",               time: "1h ago", avatar: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&auto=format&q=80" },
+      { name: "Maria T.",  amount: 10, message: "The lamb was extraordinary. I dream about it still.",        time: "4h ago", avatar: "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?w=100&auto=format&q=80" },
+      { name: "Table 8",   amount: 35, message: "We already booked next week before the dessert arrived.",    time: "1d ago" },
+      { name: "Nikos P.",  amount: 15, message: "Best mezze I have had outside of my yiayia's kitchen.",     time: "2d ago", avatar: "https://images.unsplash.com/photo-1527980965255-d3b416303d12?w=100&auto=format&q=80" },
     ],
     isDemo: true,
   },
@@ -68,9 +68,9 @@ const DEMO_CHEFS: Record<string, ChefViewData> = {
     years:       18,
     specialties: ["Duck confit", "Soufflé au chocolat", "Bouillabaisse", "Crème brûlée"],
     wall: [
-      { name: "Amélie D.",  amount: 30, message: "Pierre, vous êtes un génie. This soufflé is immortal.",       time: "3h ago", avatar: "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=100&auto=format&q=80" },
-      { name: "Table 3",    amount: 20, message: "That soufflé was worth the three-hour flight from London.",   time: "6h ago" },
-      { name: "Anonymous",  amount: 15, message: "Paris will always taste like your food to me.",               time: "1d ago" },
+      { name: "Amélie D.", amount: 30, message: "Pierre, vous êtes un génie. This soufflé is immortal.",      time: "3h ago", avatar: "https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?w=100&auto=format&q=80" },
+      { name: "Table 3",   amount: 20, message: "That soufflé was worth the three-hour flight from London.",  time: "6h ago" },
+      { name: "Anonymous", amount: 15, message: "Paris will always taste like your food to me.",              time: "1d ago" },
       { name: "Laurent B.", amount: 40, message: "Michelin stars are not enough. You deserve a constellation.", time: "3d ago", avatar: "https://images.unsplash.com/photo-1463453091185-61582044d556?w=100&auto=format&q=80" },
     ],
     isDemo: true,
@@ -83,8 +83,8 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const demo = DEMO_CHEFS[params.slug];
   if (demo) {
-    const title = `Tip ${demo.name} — ${demo.role} at ${demo.restaurant} | Tip a Chef`;
-    const description = `Support ${demo.name}'s craft. Send a direct tip to ${demo.role} at ${demo.restaurant} in ${demo.location} — no app, just genuine appreciation.`;
+    const title = `Tip ${demo.name}, ${demo.role} at ${demo.restaurant} | Tip a Chef`;
+    const description = `Support ${demo.name}'s craft. Send a direct tip to ${demo.role} at ${demo.restaurant} in ${demo.location}, no app, just genuine appreciation.`;
     return {
       title,
       description,
@@ -112,14 +112,14 @@ export async function generateMetadata(
     .eq("slug", params.slug.toLowerCase())
     .single();
 
-  if (!data) return { title: "Chef Not Found — Tip a Chef" };
+  if (!data) return { title: "Chef Not Found, Tip a Chef" };
 
   const name       = data.name || params.slug;
   const role       = data.role || "Chef";
   const restaurant = data.bio  || "";
   const venue      = restaurant ? ` at ${restaurant}` : "";
-  const title      = `Tip ${name} — ${role}${venue} | Tip a Chef`;
-  const description = `Send a direct tip to ${name}, ${role}${venue}. No app needed — tip in seconds and leave a personal note on Tip a Chef.`;
+  const title      = `Tip ${name}, ${role}${venue} | Tip a Chef`;
+  const description = `Send a direct tip to ${name}, ${role}${venue}. No app needed, tip in seconds and leave a personal note on Tip a Chef.`;
   const image      = data.image_url || "/og";
 
   return {
@@ -129,7 +129,7 @@ export async function generateMetadata(
       title,
       description,
       url: `https://tipachef.com/${params.slug}`,
-      images: [{ url: image, width: 400, height: 400, alt: `${name} — Tip a Chef` }],
+      images: [{ url: image, width: 400, height: 400, alt: `${name}, Tip a Chef` }],
       type: "profile",
     },
     twitter: { card: "summary", title, description, images: [image] },
@@ -141,6 +141,7 @@ export async function generateMetadata(
 interface ChefRow {
   id: string;
   currency?: string | null;
+  verified?: boolean | null;
   slug: string;
   name: string | null;
   role: string | null;
@@ -216,7 +217,7 @@ function buildPersonSchema(chef: ChefViewData) {
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 export default async function ChefProfile({ params }: { params: { slug: string } }) {
 
-  /* ── Real chef from Supabase — always checked first so real chefs take
+  /* ── Real chef from Supabase, always checked first so real chefs take
         precedence over demo slugs. Demo is fallback only. ── */
   const supabase    = await createClient();
   const adminClient = createServerClient();
@@ -227,7 +228,7 @@ export default async function ChefProfile({ params }: { params: { slug: string }
     .eq("slug", params.slug.toLowerCase())
     .single();
 
-  /* ── Real chef found — render them (takes precedence over demo slugs) ── */
+  /* ── Real chef found, render them (takes precedence over demo slugs) ── */
   if (raw) {
     const row = raw as unknown as ChefRow;
 
@@ -280,8 +281,8 @@ export default async function ChefProfile({ params }: { params: { slug: string }
       location:    cityDisplay,
       flag:        cityDisplay ? "📍" : "",
       hook:        row.hook        ?? "",
-      photo:       row.image_url   || null,   // null means "show initials fallback"
-      cover:       row.cover_url   || null,   // null means "show gradient only"
+      photo:       row.image_url   || null,  // null means "show initials fallback"
+      cover:       row.cover_url   || null,  // null means "show gradient only"
       tips:        row.goal_current ?? 0,
       supporters:  0,
       years:       0,
@@ -294,6 +295,7 @@ export default async function ChefProfile({ params }: { params: { slug: string }
       goalCurrent: row.goal_current,
       tipReward:   row.tip_reward,
       currency:    typeof row.currency === "string" ? row.currency : "EUR",
+      verified:    row.verified === true,
     };
 
     return (

@@ -7,7 +7,7 @@ export async function GET(req: NextRequest) {
 
   const supabase = createServerClient();
 
-  // NB: production schema has no `restaurant` column — the restaurant name is
+  // NB: production schema has no `restaurant` column, the restaurant name is
   // stored in `bio` (see onboarding, which maps bio <-> restaurant).
   let query = supabase
     .from("chefs")

@@ -13,14 +13,14 @@ interface Props {
 }
 
 const CUISINES = [
-  { label: "House menu",   mult: 1 },
-  { label: "Italian",      mult: 1.15 },
-  { label: "Plant-based",  mult: 1.2 },
-  { label: "Fine dining",  mult: 1.35 },
-  { label: "Hibachi",      mult: 1.4 },
+  { label: "House menu",  mult: 1 },
+  { label: "Italian",     mult: 1.15 },
+  { label: "Plant-based", mult: 1.2 },
+  { label: "Fine dining", mult: 1.35 },
+  { label: "Hibachi",     mult: 1.4 },
 ];
 const SERVICES = [
-  { label: "Dinner event",   base: 1 },
+  { label: "Dinner event",  base: 1 },
   { label: "Meal prep / day", base: 0.55 },
   { label: "Special occasion", base: 1.3 },
 ];
@@ -86,7 +86,7 @@ export default function CityChefCalculator({ cityName, currencySymbol, perGuest 
           {fmt(fee)}<span style={{ fontFamily: "-apple-system, system-ui", fontSize: "0.95rem", color: "#bda985", fontWeight: 400 }}> est.</span>
         </p>
         <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#bda985", margin: "4px 0 0" }}>
-          Typical range {fmt(lo)}–{fmt(hi)}
+          Typical range {fmt(lo)} to {fmt(hi)}
         </p>
       </div>
 

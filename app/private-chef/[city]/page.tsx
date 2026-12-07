@@ -13,6 +13,7 @@ import Footer                  from "@/components/Footer";
 import CityByline              from "@/components/CityByline";
 import DirectAnswer            from "@/components/DirectAnswer";
 import CityChefCalculator      from "@/components/CityChefCalculator";
+import ChefGuideLinks          from "@/components/ChefGuideLinks";
 
 export const dynamicParams = true;
 export const revalidate    = 3600;
@@ -122,7 +123,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
 
   const hasChefs = chefs.length > 0;
 
-  // Deterministic per-city stats — unique "information gain" per URL, stable
+  // Deterministic per-city stats, unique "information gain" per URL, stable
   // across builds. Falls back to a synthesized city object for curated-only
   // slugs that are not in the GeoNames set.
   const contentReviewedISO = "2026-07-18";
@@ -146,11 +147,11 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
     },
     {
       q: `Do you tip a private chef in ${cityName}?`,
-      a: `Yes. Tipping a private chef is often appreciated. For events, 10–20% is a common reference point when service is not already included. With Tip a Chef, 95% goes to the chef.`,
+      a: `Yes. Tipping a private chef is often appreciated. For events, 10 to 20% is a common reference point when service is not already included. With Tip a Chef, 95% goes to the chef.`,
     },
     {
       q: `How far in advance should I book a private chef in ${cityName}?`,
-      a: `For events with 10+ guests, 2–4 weeks in advance is recommended. For smaller dinners, 1–2 weeks is usually fine. Many chefs in ${cityName} can accommodate shorter notice for meal prep bookings.`,
+      a: `For events with 10+ guests, 2 to 4 weeks in advance is recommended. For smaller dinners, 1 to 2 weeks is usually fine. Many chefs in ${cityName} can accommodate shorter notice for meal prep bookings.`,
     },
     {
       q: `Do private chefs in ${cityName} come to your home?`,
@@ -158,24 +159,24 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
     },
     {
       q: `How do I find a private chef near me in ${cityName}?`,
-      a: `Browse Tip a Chef profiles above. Each chef in ${cityName} has a verified profile with their story, cuisine style, and a direct tip and booking link. You can also share their profile page on social media or menus.`,
+      a: `Browse Tip a Chef profiles above. Each chef in ${cityName} has a profile with their story, cuisine style, and a direct tip and booking link. You can also share their profile page on social media or menus.`,
     },
   ];
 
   const services = [
     { icon: "🍽️", title: "Private Dinner Parties", desc: `Unforgettable dining in your ${cityName} home. Your chef handles shopping, cooking, plating, and clean-up.` },
-    { icon: "🥗", title: "Meal Prep Services",     desc: `Weekly chef-cooked meals in ${cityName} tailored to your diet. Portioned and ready in your fridge.` },
-    { icon: "🎂", title: "Special Occasions",      desc: `Birthdays, anniversaries, proposals. A private chef adds a personal touch no restaurant can match.` },
-    { icon: "🍣", title: "Cuisine Specialists",    desc: `Hibachi, Italian, plant-based, omakase. Find a cuisine specialist in ${cityName} for any style.` },
-    { icon: "🏢", title: "Corporate Events",       desc: `Executive lunches and team dinners in ${cityName}. Private chefs bring a premium edge to any corporate occasion.` },
-    { icon: "👨‍🏫", title: "Cooking Classes",       desc: `One-on-one cooking lessons at home with a ${cityName} chef. Learn real techniques in your own kitchen.` },
+    { icon: "🥗", title: "Meal Prep Services",    desc: `Weekly chef-cooked meals in ${cityName} tailored to your diet. Portioned and ready in your fridge.` },
+    { icon: "🎂", title: "Special Occasions",     desc: `Birthdays, anniversaries, proposals. A private chef adds a personal touch no restaurant can match.` },
+    { icon: "🍣", title: "Cuisine Specialists",   desc: `Hibachi, Italian, plant-based, omakase. Find a cuisine specialist in ${cityName} for any style.` },
+    { icon: "🏢", title: "Corporate Events",      desc: `Executive lunches and team dinners in ${cityName}. Private chefs bring a premium edge to any corporate occasion.` },
+    { icon: "👨‍🏫", title: "Cooking Classes",      desc: `One-on-one cooking lessons at home with a ${cityName} chef. Learn real techniques in your own kitchen.` },
   ];
 
   // Editorial author (E-E-A-T) + AI-Overview Direct Answer.
   const author = assignAuthor(citySlug, ac?.continent ?? loc?.continent);
   const directAnswer = {
     question: `How much does a private chef cost in ${cityName}?`,
-    answer: `A private chef in ${cityName} typically costs ${eventCost} for a dinner event covering shopping, cooking, and clean-up. Weekly meal prep runs ${mealPrepCost}, and a full-time private chef earns ${fullTimeCost}. Tipping is customary at 10–20%, and with Tip a Chef that tip goes directly to the chef.`,
+    answer: `A private chef in ${cityName} typically costs ${eventCost} for a dinner event covering shopping, cooking, and clean-up. Weekly meal prep runs ${mealPrepCost}, and a full-time private chef earns ${fullTimeCost}. Tipping is customary at 10 to 20%, and with Tip a Chef that tip goes directly to the chef.`,
   };
 
   // Airbnb-style destination grid: same-country cities first, then major world
@@ -195,8 +196,8 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
       {
         "@type": "BreadcrumbList",
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Home",          item: "https://tipachef.com" },
-          { "@type": "ListItem", position: 2, name: "Private Chef",  item: "https://tipachef.com/private-chef" },
+          { "@type": "ListItem", position: 1, name: "Home",         item: "https://tipachef.com" },
+          { "@type": "ListItem", position: 2, name: "Private Chef", item: "https://tipachef.com/private-chef" },
           { "@type": "ListItem", position: 3, name: `Private Chef in ${cityName}`, item: `https://tipachef.com/private-chef/${citySlug}` },
         ],
       },
@@ -427,10 +428,10 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
               </div>
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))", gap: "24px" }}>
                 {[
-                  { v: eventCost,    l: "Typical private dinner range" },
+                  { v: eventCost,   l: "Typical private dinner range" },
                   { v: mealPrepCost, l: "Typical meal-prep range" },
                   { v: fullTimeCost, l: "Typical full-time range" },
-                  { v: "10–20%",    l: "Common optional tip range" },
+                  { v: "10 to 20%",   l: "Common optional tip range" },
                 ].map((s) => (
                   <div key={s.l}>
                     <p className="gold-text" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.9rem", fontWeight: 500, margin: "0 0 4px" }}>{s.v}</p>
@@ -546,10 +547,10 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(190px, 1fr))", gap: "16px" }}>
               {[
-                { icon: "🍽️", label: "Private Dinner Event",    price: eventCost,    desc: "Full service including shopping, cooking, serving, and clean-up." },
-                { icon: "🥗", label: "Meal Prep Service",       price: mealPrepCost, desc: "Weekly or daily chef-cooked meals tailored to your nutrition goals." },
+                { icon: "🍽️", label: "Private Dinner Event",   price: eventCost,   desc: "Full service including shopping, cooking, serving, and clean-up." },
+                { icon: "🥗", label: "Meal Prep Service",      price: mealPrepCost, desc: "Weekly or daily chef-cooked meals tailored to your nutrition goals." },
                 { icon: "👨‍🍳", label: "Full-Time Private Chef", price: fullTimeCost, desc: "Exclusive household chef. All meals, seven days, entirely tailored to you." },
-                { icon: "💳", label: "Platform Fee",            price: "5% only",    desc: "We charge 5% on tips. Chefs keep 95%. Joining is completely free." },
+                { icon: "💳", label: "Platform Fee",           price: "5% only",   desc: "We charge 5% on tips. Chefs keep 95%. Joining is completely free." },
               ].map((p) => (
                 <div key={p.label} className="pc-card" style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "20px", padding: "24px" }}>
                   <div style={{ fontSize: "1.6rem", marginBottom: "12px" }}>{p.icon}</div>
@@ -573,9 +574,9 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
               <div style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "24px", padding: "32px" }}>
                 <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "20px" }}>For Diners</p>
                 {[
-                  { n: "01", t: "Find your chef",    d: `Browse verified private chefs in ${cityName} by cuisine and availability.` },
-                  { n: "02", t: "View their story",  d: "See their full profile, specialties, menus, and kitchen secrets." },
-                  { n: "03", t: "Tip directly",      d: "Scan their QR code, pay with any card. The tip goes straight to them." },
+                  { n: "01", t: "Find your chef",   d: `Browse private chefs in ${cityName} by cuisine and availability.` },
+                  { n: "02", t: "View their story", d: "See their full profile, specialties, menus, and kitchen secrets." },
+                  { n: "03", t: "Tip directly",     d: "Scan their QR code, pay with any card. The tip goes straight to them." },
                 ].map((s) => (
                   <div key={s.n} style={{ display: "flex", gap: "16px", marginBottom: "20px" }}>
                     <span style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.4rem", color: "#8A6A2E", flexShrink: 0, minWidth: "28px", lineHeight: 1.2 }}>{s.n}</span>
@@ -590,8 +591,8 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
                 <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "20px" }}>For Chefs in {cityName}</p>
                 {[
                   { n: "01", t: "Create your free page", d: "Sign up in 60 seconds. Add your photo, story, and specialties." },
-                  { n: "02", t: "Connect Stripe",         d: "Link your bank in 2 minutes. Tips go directly to your account." },
-                  { n: "03", t: "Share your QR code",     d: "Print it on menus or receipts. Diners scan and tip in seconds." },
+                  { n: "02", t: "Connect Stripe",        d: "Link your bank in 2 minutes. Tips go directly to your account." },
+                  { n: "03", t: "Share your QR code",    d: "Print it on menus or receipts. Diners scan and tip in seconds." },
                 ].map((s) => (
                   <div key={s.n} style={{ display: "flex", gap: "16px", marginBottom: "20px" }}>
                     <span style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.4rem", color: "#8A6A2E", flexShrink: 0, minWidth: "28px", lineHeight: 1.2 }}>{s.n}</span>
@@ -608,6 +609,8 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
             </div>
           </div>
         </section>
+
+        <ChefGuideLinks place={cityName} />
 
         {/* ── FAQ ── */}
         <section style={{ padding: "72px 20px" }}>

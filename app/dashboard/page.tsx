@@ -55,15 +55,15 @@ interface Post {
 const CURRENCY = "£";
 
 const NAV = [
-  { id: "overview",    label: "Overview",        icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
-  { id: "earnings",    label: "Earnings",         icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
-  { id: "messages",    label: "Tips & messages",  icon: "M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" },
-  { id: "posts",       label: "Posts & Recipes",  icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" },
-  { id: "hire",        label: "For Hire",         icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
-  { id: "memberships", label: "Memberships",      icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" },
-  { id: "profile",     label: "My profile",       icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" },
-  { id: "qr",          label: "QR code",          icon: "M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" },
-  { id: "settings",    label: "Settings",         icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" },
+  { id: "overview",   label: "Overview",       icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
+  { id: "earnings",   label: "Earnings",        icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
+  { id: "messages",   label: "Tips & messages", icon: "M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" },
+  { id: "posts",      label: "Posts & Recipes", icon: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" },
+  { id: "hire",       label: "For Hire",        icon: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" },
+  { id: "memberships", label: "Memberships",     icon: "M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" },
+  { id: "profile",    label: "My profile",      icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" },
+  { id: "qr",         label: "QR code",         icon: "M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" },
+  { id: "settings",   label: "Settings",        icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" },
 ];
 
 function timeAgo(dateStr: string) {
@@ -95,63 +95,63 @@ function DashboardInner() {
   const searchParams = useSearchParams();
   const supabase     = createClient();
 
-  const [chef,    setChef]    = useState<Chef | null>(null);
-  const [tips,    setTips]    = useState<Tip[]>([]);
+  const [chef,   setChef]    = useState<Chef | null>(null);
+  const [tips,   setTips]    = useState<Tip[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState("overview");
-  const [copied,    setCopied]    = useState(false);
+  const [copied,   setCopied]    = useState(false);
 
   // Settings / profile form
-  const [sName,       setSName]       = useState("");
-  const [sHook,       setSHook]       = useState("");
+  const [sName,      setSName]       = useState("");
+  const [sHook,      setSHook]       = useState("");
   const [sRestaurant, setSRestaurant] = useState("");
-  const [sRole,       setSRole]       = useState("");
-  const [sInstagram,  setSInstagram]  = useState("");
-  const [sTiktok,     setSTiktok]     = useState("");
-  const [sYoutube,    setSYoutube]    = useState("");
-  const [sReward,     setSReward]     = useState("");
-  const [sGoalLabel,  setSGoalLabel]  = useState("");
+  const [sRole,      setSRole]       = useState("");
+  const [sInstagram, setSInstagram]  = useState("");
+  const [sTiktok,    setSTiktok]     = useState("");
+  const [sYoutube,   setSYoutube]    = useState("");
+  const [sReward,    setSReward]     = useState("");
+  const [sGoalLabel, setSGoalLabel]  = useState("");
   const [sGoalTarget, setSGoalTarget] = useState("");
-  const [saving,      setSaving]      = useState(false);
-  const [saved,       setSaved]       = useState(false);
-  const [saveError,   setSaveError]   = useState("");
+  const [saving,     setSaving]      = useState(false);
+  const [saved,      setSaved]       = useState(false);
+  const [saveError,  setSaveError]   = useState("");
 
   // Change password
-  const [newPassword,     setNewPassword]     = useState("");
+  const [newPassword,    setNewPassword]     = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
-  const [pwSaving,        setPwSaving]        = useState(false);
-  const [pwSaved,         setPwSaved]         = useState(false);
-  const [pwError,         setPwError]         = useState("");
+  const [pwSaving,       setPwSaving]        = useState(false);
+  const [pwSaved,        setPwSaved]         = useState(false);
+  const [pwError,        setPwError]         = useState("");
 
   // Delete account
   const [deleteConfirm, setDeleteConfirm] = useState("");
-  const [deleting,      setDeleting]      = useState(false);
-  const [deleteError,   setDeleteError]   = useState("");
+  const [deleting,     setDeleting]      = useState(false);
+  const [deleteError,  setDeleteError]   = useState("");
   const [avatarUploading, setAvatarUploading] = useState(false);
-  const [coverUploading,  setCoverUploading]  = useState(false);
+  const [coverUploading, setCoverUploading]  = useState(false);
 
   // For Hire tab state
-  const [hireAvailable,  setHireAvailable]  = useState(false);
+  const [hireAvailable, setHireAvailable]  = useState(false);
   const [hireEventTypes, setHireEventTypes] = useState<string[]>([]);
-  const [hireRate,       setHireRate]       = useState("");
-  const [hireBio,        setHireBio]        = useState("");
-  const [hireCity,       setHireCity]       = useState("");
-  const [hireSaving,     setHireSaving]     = useState(false);
-  const [hireSaved,      setHireSaved]      = useState(false);
+  const [hireRate,      setHireRate]       = useState("");
+  const [hireBio,       setHireBio]        = useState("");
+  const [hireCity,      setHireCity]       = useState("");
+  const [hireSaving,    setHireSaving]     = useState(false);
+  const [hireSaved,     setHireSaved]      = useState(false);
 
   // Posts & Recipes
-  const [posts,          setPosts]          = useState<Post[]>([]);
-  const [showPostForm,   setShowPostForm]   = useState(false);
-  const [postType,       setPostType]       = useState<"update" | "recipe">("update");
-  const [postTitle,      setPostTitle]      = useState("");
-  const [postBody,       setPostBody]       = useState("");
+  const [posts,         setPosts]          = useState<Post[]>([]);
+  const [showPostForm,  setShowPostForm]   = useState(false);
+  const [postType,      setPostType]       = useState<"update" | "recipe">("update");
+  const [postTitle,     setPostTitle]      = useState("");
+  const [postBody,      setPostBody]       = useState("");
   const [postIngredients,setPostIngredients]= useState("");
-  const [postPrepTime,   setPostPrepTime]   = useState("");
-  const [postCookTime,   setPostCookTime]   = useState("");
-  const [postServings,   setPostServings]   = useState("");
-  const [postSaving,     setPostSaving]     = useState(false);
-  const [postCreated,    setPostCreated]    = useState(false);
-  const [postError,      setPostError]      = useState("");
+  const [postPrepTime,  setPostPrepTime]   = useState("");
+  const [postCookTime,  setPostCookTime]   = useState("");
+  const [postServings,  setPostServings]   = useState("");
+  const [postSaving,    setPostSaving]     = useState(false);
+  const [postCreated,   setPostCreated]    = useState(false);
+  const [postError,     setPostError]      = useState("");
 
   const HIRE_EVENT_TYPES = [
     "Dinner parties", "Birthday meals", "Meal prep",
@@ -160,7 +160,7 @@ function DashboardInner() {
 
   // Stripe
   const [connectingStripe, setConnectingStripe] = useState(false);
-  const [stripeMessage,    setStripeMessage]    = useState("");
+  const [stripeMessage,   setStripeMessage]    = useState("");
 
   const loadData = useCallback(async () => {
     const { data: { user } } = await supabase.auth.getUser();
@@ -383,9 +383,9 @@ function DashboardInner() {
 
   const OVERVIEW_STATS = [
     { label: "Tonight's service", value: `${CURRENCY}${tonightTotal}`, sub: `${tonightTips.length} tip${tonightTips.length !== 1 ? "s" : ""}` },
-    { label: "This week",         value: `${CURRENCY}${weekTotal}`,    sub: `${weekTips.length} tips`    },
-    { label: "This month",        value: `${CURRENCY}${monthTotal}`,   sub: `${monthTips.length} tips`   },
-    { label: "Total earned",      value: `${CURRENCY}${totalEarned}`,  sub: `${tipCount} all time`       },
+    { label: "This week",        value: `${CURRENCY}${weekTotal}`,   sub: `${weekTips.length} tips`    },
+    { label: "This month",       value: `${CURRENCY}${monthTotal}`,  sub: `${monthTips.length} tips`   },
+    { label: "Total earned",     value: `${CURRENCY}${totalEarned}`, sub: `${tipCount} all time`       },
   ];
 
   if (loading) return (
@@ -472,11 +472,11 @@ function DashboardInner() {
       {/* ── Mobile bottom nav (hidden on md+) ────────────────── */}
       <nav className="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-gray-100 z-30 flex items-stretch safe-b">
         {[
-          { id: "overview",  label: "Home",     icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
-          { id: "earnings",  label: "Earnings", icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
-          { id: "messages",  label: "Tips",     icon: "M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" },
-          { id: "profile",   label: "Profile",  icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" },
-          { id: "settings",  label: "Settings", icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" },
+          { id: "overview", label: "Home",    icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" },
+          { id: "earnings", label: "Earnings", icon: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" },
+          { id: "messages", label: "Tips",    icon: "M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" },
+          { id: "profile",  label: "Profile", icon: "M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" },
+          { id: "settings", label: "Settings", icon: "M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z M15 12a3 3 0 11-6 0 3 3 0 016 0z" },
         ].map(n => (
           <button key={n.id} onClick={() => setActiveTab(n.id)}
             className="flex-1 flex flex-col items-center justify-center gap-1 py-3 transition-colors"
@@ -538,9 +538,9 @@ function DashboardInner() {
               {/* Quick actions */}
               <div className="flex flex-wrap gap-2">
                 {[
-                  { label: "Download QR",    icon: "M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4", action: () => setActiveTab("qr") },
-                  { label: "Share profile",  icon: "M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z", action: copyLink },
-                  { label: "Edit profile",   icon: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z", action: () => setActiveTab("profile") },
+                  { label: "Download QR",   icon: "M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4", action: () => setActiveTab("qr") },
+                  { label: "Share profile", icon: "M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z", action: copyLink },
+                  { label: "Edit profile",  icon: "M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z", action: () => setActiveTab("profile") },
                 ].map(a => (
                   <button key={a.label} onClick={a.action}
                     className="flex items-center gap-2 px-4 py-2.5 rounded-xl border border-gray-200 text-sm font-medium text-gray-600 hover:border-amber-300 hover:text-amber-700 bg-white transition-all"
@@ -672,7 +672,7 @@ function DashboardInner() {
                             <td className="px-5 py-3 text-sm text-gray-700">{t.tipper_name ?? "Anonymous"}</td>
                             <td className="px-5 py-3 text-sm font-semibold" style={{ color: "#C9A96E" }}>{CURRENCY}{(t.amount_cents / 100).toFixed(0)}</td>
                             <td className="px-5 py-3 text-base">{tipEmoji(t.amount_cents)}</td>
-                            <td className="px-5 py-3 text-xs text-gray-400 max-w-xs truncate italic">{t.message || "—"}</td>
+                            <td className="px-5 py-3 text-xs text-gray-400 max-w-xs truncate italic">{t.message || ", "}</td>
                           </tr>
                         ))}
                       </tbody>
@@ -972,7 +972,7 @@ function DashboardInner() {
                 />
               </div>
 
-              {/* Conditional: event types, rate, pitch — only when available */}
+              {/* Conditional: event types, rate, pitch, only when available */}
               {hireAvailable && (
                 <>
                   {/* Event types */}
@@ -1028,7 +1028,7 @@ function DashboardInner() {
                       onChange={e => { if (e.target.value.length <= 200) setHireBio(e.target.value); }}
                       rows={4}
                       className={`${inputCls} resize-none`}
-                      placeholder="I cook for groups of 4–20 in your home. Seasonal French-Italian menu, I bring everything."
+                      placeholder="I cook for groups of 4 to 20 in your home. Seasonal French-Italian menu, I bring everything."
                     />
                     <p className="text-right text-xs text-gray-300 mt-1">{hireBio.length}/200</p>
                   </div>
@@ -1224,7 +1224,7 @@ function DashboardInner() {
                 <p className="text-gray-900 font-semibold text-sm mb-4">Where to use your QR</p>
                 <div className="space-y-3">
                   {[
-                    { e: "🍽️", t: "Table tents — print and fold for every table" },
+                    { e: "🍽️", t: "Table tents, print and fold for every table" },
                     { e: "🧑‍🍳", t: "Pin to your chef whites or station" },
                     { e: "🧾", t: "Ask the restaurant to add it to receipts" },
                     { e: "📱", t: "Screenshot and add to your Instagram bio" },

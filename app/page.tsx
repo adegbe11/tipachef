@@ -72,7 +72,7 @@ export default function Home() {
         <Navbar />
         {/* 2. Hero */}
         <Hero />
-        {/* 3. Get on board — URL claim + live QR (right after hero) */}
+        {/* 3. Get on board, URL claim + live QR (right after hero) */}
         <GetOnBoard />
         {/* 4. Manifesto */}
         <WhyThisExists />

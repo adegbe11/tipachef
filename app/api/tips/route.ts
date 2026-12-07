@@ -4,7 +4,7 @@ import { createServiceClient } from "@/lib/supabase/server";
 
 import { TIP_LIMITS, chefCurrency, platformFee } from "@/lib/currency";
 
-// POST /api/tips — create Stripe Checkout session for a tip
+// POST /api/tips, create Stripe Checkout session for a tip
 export async function POST(request: NextRequest) {
   try {
     const { chefSlug, amountCents, message, tipperName, from } = await request.json();

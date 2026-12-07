@@ -17,7 +17,7 @@ const SECRET_TYPES = [
     id:          "recipe",
     emoji:       "🍝",
     label:       "Secret recipe",
-    placeholder: "My carbonara secret: use 70% pecorino, 30% parmesan, add the pasta water off the heat. The residual starch makes it silky — never cream...",
+    placeholder: "My carbonara secret: use 70% pecorino, 30% parmesan, add the pasta water off the heat. The residual starch makes it silky, never cream...",
   },
   {
     id:          "technique",
@@ -29,7 +29,7 @@ const SECRET_TYPES = [
     id:          "note",
     emoji:       "💌",
     label:       "Personal thank-you",
-    placeholder: "Thank you so much for tipping — it honestly means the world. If you're ever back, ask for me at the pass and I'll make sure you get something special...",
+    placeholder: "Thank you so much for tipping, it honestly means the world. If you're ever back, ask for me at the pass and I'll make sure you get something special...",
   },
   {
     id:          "link",
@@ -149,25 +149,25 @@ export default function Onboarding() {
   const router   = useRouter();
   const supabase = createClient();
 
-  const [chef,    setChef]    = useState<Chef | null>(null);
+  const [chef,   setChef]    = useState<Chef | null>(null);
   const [loading, setLoading] = useState(true);
-  const [step,    setStep]    = useState<Step>(1);
+  const [step,   setStep]    = useState<Step>(1);
 
   /* Step 1 */
-  const [name,       setName]       = useState("");
-  const [role,       setRole]       = useState("");
+  const [name,      setName]       = useState("");
+  const [role,      setRole]       = useState("");
   const [restaurant, setRestaurant] = useState("");
-  const [city,       setCity]       = useState("");
-  const [showRoles,  setShowRoles]  = useState(false);
+  const [city,      setCity]       = useState("");
+  const [showRoles, setShowRoles]  = useState(false);
 
-  /* Step 2 — Cuisine */
+  /* Step 2, Cuisine */
   const [selectedCuisines, setSelectedCuisines] = useState<string[]>([]);
 
-  /* Step 3 — Photo */
-  const [avatarUrl,       setAvatarUrl]       = useState<string | null>(null);
+  /* Step 3, Photo */
+  const [avatarUrl,      setAvatarUrl]       = useState<string | null>(null);
   const [avatarUploading, setAvatarUploading] = useState(false);
 
-  /* Step 4 — Secret: each type has its own content */
+  /* Step 4, Secret: each type has its own content */
   const [secretType, setSecretType] = useState("recipe");
   const [secretContents, setSecretContents] = useState<Record<string, string>>({
     recipe: "", technique: "", note: "", link: "",
@@ -176,20 +176,20 @@ export default function Onboarding() {
   const setSecretContent = (val: string) =>
     setSecretContents(prev => ({ ...prev, [secretType]: val }));
 
-  /* Step 5 — For Hire */
+  /* Step 5, For Hire */
   const [availableForHire, setAvailableForHire] = useState<boolean | null>(null);
-  const [hireEventTypes,   setHireEventTypes]   = useState<string[]>([]);
-  const [hireRate,         setHireRate]         = useState("");
-  const [hireBio,          setHireBio]          = useState("");
+  const [hireEventTypes,  setHireEventTypes]   = useState<string[]>([]);
+  const [hireRate,        setHireRate]         = useState("");
+  const [hireBio,         setHireBio]          = useState("");
 
-  /* Step 6 — QR (reuses chef.slug) */
+  /* Step 6, QR (reuses chef.slug) */
   const [qrCopied, setQrCopied] = useState(false);
 
-  /* Step 7 — Moment */
-  const [notifVisible,    setNotifVisible]    = useState(false);
+  /* Step 7, Moment */
+  const [notifVisible,   setNotifVisible]    = useState(false);
   const [connectingStripe, setConnectingStripe] = useState(false);
 
-  /* Step 8 — Launch */
+  /* Step 8, Launch */
   const [linkCopied, setLinkCopied] = useState(false);
 
   /* ── Load chef ────────────────────────────────────────────────── */
@@ -517,7 +517,7 @@ export default function Onboarding() {
                 <textarea
                   value={hireBio}
                   onChange={e => setHireBio(e.target.value.slice(0, 200))}
-                  placeholder="I cook for groups of 4–20 in your home. French-Italian, seasonal menu, I bring all equipment..."
+                  placeholder="I cook for groups of 4 to 20 in your home. French-Italian, seasonal menu, I bring all equipment..."
                   rows={4}
                   maxLength={200}
                   className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all resize-none leading-relaxed placeholder:text-white/60"
@@ -536,7 +536,7 @@ export default function Onboarding() {
             </div>
           )}
 
-          {/* Continue button — always enabled */}
+          {/* Continue button, always enabled */}
           <button
             onClick={goStep5Hire}
             className="w-full py-4 rounded-2xl font-semibold text-sm transition-all"
@@ -580,7 +580,7 @@ export default function Onboarding() {
             Your QR code<br />is ready.
           </h1>
           <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.62)" }}>
-            Display it on tables, share on social, hand it out at events.<br />Diners tap and tip — no app needed on their side.
+            Display it on tables, share on social, hand it out at events.<br />Diners tap and tip, no app needed on their side.
           </p>
 
           {/* QR card */}
@@ -603,9 +603,9 @@ export default function Onboarding() {
           {/* Stats */}
           <div className="grid grid-cols-3 gap-3 mb-8">
             {[
-              { v: "Free",   l: "To join"        },
-              { v: "2 min",  l: "To set up"      },
-              { v: "95%",    l: "Of every tip" },
+              { v: "Free",  l: "To join"        },
+              { v: "2 min", l: "To set up"      },
+              { v: "95%",   l: "Of every tip" },
             ].map(s => (
               <div key={s.l} className="rounded-2xl p-3 text-center" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)" }}>
                 <p className="font-semibold text-base mb-0.5" style={{ color: "#C9A96E" }}>{s.v}</p>
@@ -734,12 +734,12 @@ export default function Onboarding() {
         <div className="w-full max-w-sm bg-white rounded-3xl border border-gray-100 p-5 mb-6 text-left">
           <p className="text-gray-900 font-semibold text-sm mb-4">Mise en place</p>
           {[
-            { done: true,                           label: "Profile created" },
-            { done: !!avatarUrl,                    label: "Profile photo added" },
-            { done: !!secretContent,                label: "Kitchen secret added" },
-            { done: !!chef.stripe_account_id,       label: "Stripe connected" },
-            { done: false,                          label: "Print your QR table card" },
-            { done: false,                          label: "Receive your first tip" },
+            { done: true,                          label: "Profile created" },
+            { done: !!avatarUrl,                   label: "Profile photo added" },
+            { done: !!secretContent,               label: "Kitchen secret added" },
+            { done: !!chef.stripe_account_id,      label: "Stripe connected" },
+            { done: false,                         label: "Print your QR table card" },
+            { done: false,                         label: "Receive your first tip" },
           ].map((item) => (
             <div key={item.label} className="flex items-center gap-3 py-2.5 border-b border-gray-50 last:border-0">
               <div className="w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 text-xs"

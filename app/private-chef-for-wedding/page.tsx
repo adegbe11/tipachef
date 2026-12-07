@@ -32,7 +32,7 @@ export const metadata: Metadata = {
 const FAQS = [
   {
     q: "How much does a private chef cost for a wedding?",
-    a: "A private chef for a wedding typically costs $75–$250 per guest depending on the menu, course count, and location. Smaller weddings of 20–40 guests often run $100–$200 per head for a multi-course plated dinner, including shopping, prep, on-site cooking, and service. Always confirm whether staffing, rentals, and a service charge are included.",
+    a: "A private chef for a wedding typically costs $75 to $250 per guest depending on the menu, course count, and location. Smaller weddings of 20 to 40 guests often run $100 to $200 per head for a multi-course plated dinner, including shopping, prep, on-site cooking, and service. Always confirm whether staffing, rentals, and a service charge are included.",
   },
   {
     q: "Is a private chef cheaper than wedding catering?",
@@ -44,11 +44,11 @@ const FAQS = [
   },
   {
     q: "How far in advance should I book a wedding chef?",
-    a: "Book a private wedding chef 3–6 months in advance, and longer for peak season (late spring through early autumn). This leaves time for a tasting, menu refinement, and confirming guest numbers and dietary needs.",
+    a: "Book a private wedding chef 3 to 6 months in advance, and longer for peak season (late spring through early autumn). This leaves time for a tasting, menu refinement, and confirming guest numbers and dietary needs.",
   },
   {
     q: "Do you tip the chef at a wedding?",
-    a: "Yes, tipping the wedding chef and kitchen team is customary unless a service charge is already in the contract. A common approach is $50–$200 for the head chef plus a tip for the team, or 10–20% of the catering cost. See our full guide on tipping the chef at a wedding.",
+    a: "Yes, tipping the wedding chef and kitchen team is customary unless a service charge is already in the contract. A common approach is $50 to $200 for the head chef plus a tip for the team, or 10 to 20% of the catering cost. See our full guide on tipping the chef at a wedding.",
   },
   {
     q: "Can a private chef handle dietary restrictions at a wedding?",
@@ -94,7 +94,7 @@ export default function WeddingChefPage() {
   const directAnswer = {
     question: "How much does a private chef cost for a wedding?",
     answer:
-      "A private chef for a wedding typically costs $75–$250 per guest depending on the menu, number of courses, guest count, and location. A multi-course plated dinner for an intimate wedding usually lands around $100–$200 per head, covering menu planning, a tasting, shopping, on-site cooking, and service. Tips go directly to the chef.",
+      "A private chef for a wedding typically costs $75 to $250 per guest depending on the menu, number of courses, guest count, and location. A multi-course plated dinner for an intimate wedding usually lands around $100 to $200 per head, covering menu planning, a tasting, shopping, on-site cooking, and service. Tips go directly to the chef.",
   };
 
   const fullJsonLd = { ...jsonLd, "@graph": [authorJsonLd(author), ...jsonLd["@graph"]] };
@@ -121,7 +121,7 @@ export default function WeddingChefPage() {
             <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
             <Link href="/private-chef" style={{ color: "#6b6b6b", textDecoration: "none" }}>Private Chef</Link>
             <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
-            <span style={{ color: "#C9A96E", fontWeight: 600 }}>Wedding</span>
+            <span style={{ color: "#8A6A2E", fontWeight: 600 }}>Wedding</span>
           </nav>
         </div>
 
@@ -173,7 +173,7 @@ export default function WeddingChefPage() {
         {/* Private chef vs traditional catering */}
         <section style={{ padding: "56px 20px 0" }}>
           <div style={{ maxWidth: "1000px", margin: "0 auto" }}>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>
               Why a private chef
             </p>
             <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: "0 0 32px" }}>
@@ -202,7 +202,7 @@ export default function WeddingChefPage() {
         <section style={{ padding: "72px 20px", marginTop: "56px", background: "#F7F3EA", borderTop: "1px solid #f0f0f0", borderBottom: "1px solid #f0f0f0" }}>
           <div style={{ maxWidth: "860px", margin: "0 auto" }}>
             <div style={{ textAlign: "center", marginBottom: "44px" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>Pricing</p>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>Pricing</p>
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", marginBottom: "12px" }}>
                 What a wedding chef costs
               </h2>
@@ -212,9 +212,9 @@ export default function WeddingChefPage() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))", gap: "16px" }}>
               {[
-                { label: "Intimate (10–30 guests)", price: "$100–$200 / guest", desc: "Multi-course plated dinner, tasting, shopping, on-site cooking, and clean-up." },
-                { label: "Mid-size (30–80 guests)", price: "$85–$175 / guest", desc: "Chef plus a small service team. Plated or family-style, fully bespoke menu." },
-                { label: "Large (80–150 guests)", price: "$75–$150 / guest", desc: "Chef-led kitchen team. Buffet, stations, or plated. Compare against a catering company." },
+                { label: "Intimate (10 to 30 guests)", price: "$100 to $200 / guest", desc: "Multi-course plated dinner, tasting, shopping, on-site cooking, and clean-up." },
+                { label: "Mid-size (30 to 80 guests)", price: "$85 to $175 / guest", desc: "Chef plus a small service team. Plated or family-style, fully bespoke menu." },
+                { label: "Large (80 to 150 guests)", price: "$75 to $150 / guest", desc: "Chef-led kitchen team. Buffet, stations, or plated. Compare against a catering company." },
               ].map((p) => (
                 <div key={p.label} className="wc-card" style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "20px", padding: "24px" }}>
                   <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "#6b6b6b", margin: "0 0 6px" }}>{p.label}</p>
@@ -224,7 +224,7 @@ export default function WeddingChefPage() {
               ))}
             </div>
             <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#6b6b6b", lineHeight: 1.7, margin: "24px auto 0", maxWidth: "620px", textAlign: "center" }}>
-              Tipping the chef and team is customary on top, usually $50–$200 for the head chef or 10–20% of the food cost.{" "}
+              Tipping the chef and team is customary on top, usually $50 to $200 for the head chef or 10 to 20% of the food cost.{" "}
               <Link href="/tipping/do-you-tip-the-chef-at-a-wedding" className="gold-text" style={{ textDecoration: "none", fontWeight: 600 }}>See the wedding tipping guide →</Link>
             </p>
           </div>
@@ -234,14 +234,14 @@ export default function WeddingChefPage() {
         <section style={{ padding: "72px 20px 0" }}>
           <div style={{ maxWidth: "860px", margin: "0 auto" }}>
             <div style={{ textAlign: "center", marginBottom: "44px" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>How it works</p>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>How it works</p>
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: 0 }}>
                 From first message to first dance
               </h2>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               {[
-                { n: "01", t: "Find your chef", d: "Browse chef profiles, see their style and menus, and reach out 3–6 months before the day." },
+                { n: "01", t: "Find your chef", d: "Browse chef profiles, see their style and menus, and reach out 3 to 6 months before the day." },
                 { n: "02", t: "Design the menu", d: "Build a bespoke menu together. Most chefs offer a tasting so you taste the day before you book it." },
                 { n: "03", t: "They cook on-site", d: "The chef shops, preps, and cooks fresh at your venue, with a small team for plating and service." },
                 { n: "04", t: "Tip them directly", d: "Loved it? Tip the chef and team straight from your phone. Every penny reaches them." },
@@ -262,7 +262,7 @@ export default function WeddingChefPage() {
         <section style={{ padding: "72px 20px 0" }}>
           <div style={{ maxWidth: "760px", margin: "0 auto" }}>
             <div style={{ textAlign: "center", marginBottom: "40px" }}>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "12px" }}>FAQ</p>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "12px" }}>FAQ</p>
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", margin: 0 }}>
                 Wedding chef questions
               </h2>

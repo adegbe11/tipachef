@@ -20,7 +20,7 @@ const BENEFITS = [
       </svg>
     ),
     title:  "Build a personal brand",
-    body:   "Your profile travels with you. From restaurant to pop-up to private kitchen — you own it.",
+    body:   "Your profile travels with you. From restaurant to pop-up to private kitchen, you own it.",
   },
   {
     icon: (
@@ -29,7 +29,7 @@ const BENEFITS = [
       </svg>
     ),
     title:  "Live in minutes",
-    body:   "Create your profile, get your QR code, start receiving tips — in under two minutes.",
+    body:   "Create your profile, get your QR code, start receiving tips, in under two minutes.",
   },
 ];
 

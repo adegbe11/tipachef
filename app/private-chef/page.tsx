@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import ChefGuideLinks from "@/components/ChefGuideLinks";
 import Link from "next/link";
 import LightNavbar from "@/components/LightNavbar";
 import Footer from "@/components/Footer";
@@ -11,9 +12,9 @@ import {
 } from "@/lib/locations";
 
 export const metadata: Metadata = {
-  title: "Private Chef | Hire a Personal Chef Near You | Tip a Chef",
+  title: "Private Chef Near You: Hire a Private Chef in Your City | Tip a Chef",
   description:
-    "Find and hire a professional private chef near you. Browse verified private chefs in 200+ cities worldwide. Dinner parties, meal prep, events. Tips go directly to your chef.",
+    "Hire a private chef near you for a dinner party, weekly meal prep or an event. See private chef services and prices in your city and book the chef directly.",
   keywords: [
     "private chef",
     "hire a private chef",
@@ -25,8 +26,8 @@ export const metadata: Metadata = {
     "private chef meal prep",
   ],
   openGraph: {
-    title: "Private Chef | Hire a Personal Chef Near You | Tip a Chef",
-    description: "Find and hire a professional private chef near you. 200+ cities worldwide.",
+    title: "Private Chef Near You: Hire a Private Chef in Your City | Tip a Chef",
+    description: "Hire a private chef near you for a dinner party, meal prep or an event. See prices in your city.",
     url: "https://tipachef.com/private-chef",
     type: "website",
   },
@@ -64,7 +65,7 @@ function LocationCard({ loc }: { loc: Location }) {
           {loc.country}{loc.region ? ` · ${loc.region}` : ""}
         </p>
         <p className="gold-text" style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", margin: 0, fontWeight: 600 }}>
-          From {loc.eventCost.split("–")[0]} / event
+          From {loc.eventCost.split(" to ")[0]} / event
         </p>
       </div>
     </Link>
@@ -97,7 +98,7 @@ const jsonLd = {
           name: "How much does a private chef cost?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Private chef costs vary by location and service. Dinner party events typically range from $300–$1,500 depending on location, menu, and guest count. Weekly meal prep services run $150–$600 per day. Full-time private chefs earn $40,000–$160,000 per year depending on location.",
+            text: "Private chef costs vary by location and service. Dinner party events typically range from $300 to $1,500 depending on location, menu, and guest count. Weekly meal prep services run $150 to $600 per day. Full-time private chefs earn $40,000 to $160,000 per year depending on location.",
           },
         },
         {
@@ -113,7 +114,7 @@ const jsonLd = {
           name: "Do you tip a private chef?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Yes. Tipping a private chef is standard and appreciated. For events, 10–20% of the chef's fee is customary. With Tip a Chef you can tip your chef directly and instantly from your phone — no cash needed, no split with anyone else.",
+            text: "Yes. Tipping a private chef is standard and appreciated. For events, 10 to 20% of the chef's fee is customary. With Tip a Chef you can tip your chef directly and instantly from your phone, no cash needed, no split with anyone else.",
           },
         },
         {
@@ -121,7 +122,7 @@ const jsonLd = {
           name: "How do I hire a private chef?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Browse chef profiles on Tip a Chef, select your city or region, view chef profiles and menus, and contact the chef directly. Most chefs can accommodate booking requests within 1–2 weeks.",
+            text: "Browse chef profiles on Tip a Chef, select your city or region, view chef profiles and menus, and contact the chef directly. Most chefs can accommodate booking requests within 1 to 2 weeks.",
           },
         },
       ],
@@ -152,7 +153,7 @@ export default function PrivateChefHubPage() {
           <div style={{ maxWidth: "780px", margin: "0 auto", padding: "0 20px" }}>
 
             <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "#fff7e8", border: "1px solid #f0e2c2", borderRadius: "100px", padding: "6px 16px", marginBottom: "22px" }}>
-              <span style={{ color: "#C9A96E", fontSize: "12px", letterSpacing: "1px" }}>★★★★★</span>
+              <span style={{ color: "#8A6A2E", fontSize: "12px", letterSpacing: "1px" }}>★★★★★</span>
               <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", fontWeight: 600, color: "#8a6a2f" }}>
                 {LOCATIONS.length}+ cities worldwide
               </span>
@@ -180,7 +181,7 @@ export default function PrivateChefHubPage() {
               maxWidth: "540px",
               margin: "0 auto 36px",
             }}>
-              Browse verified private chefs in hundreds of cities across the world. Dinner parties, weekly meal prep, special occasions, and more. Every tip goes directly to your chef.
+              Browse private chefs in hundreds of cities across the world. Dinner parties, weekly meal prep, special occasions, and more. Every tip goes directly to your chef.
             </p>
 
             <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
@@ -199,7 +200,7 @@ export default function PrivateChefHubPage() {
                 borderRadius: "100px", padding: "14px 30px", textDecoration: "none",
                 fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 600,
               }}>
-                I&apos;m a chef — list my services
+                I&apos;m a chef, list my services
               </Link>
             </div>
           </div>
@@ -211,9 +212,9 @@ export default function PrivateChefHubPage() {
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "16px" }}>
               {[
                 { q: "What is a private chef?", a: "A private chef is a professional cook who prepares meals exclusively for you, in your home, holiday villa, or event venue. They handle shopping, cooking, and clean-up." },
-                { q: "What does a private chef cost?", a: "Dinner party events typically range from $300–$1,500 depending on location and menu. Meal prep services run $150–$600/day. Full-time chefs earn $40k–$160k/year." },
-                { q: "How do I hire a private chef?", a: "Browse Tip a Chef profiles by city, view menus and specialties, and contact your chef directly. Most are available within 1–2 weeks for events." },
-                { q: "Should you tip a private chef?", a: "Yes. Tipping a private chef is standard practice. 10–20% for events. With Tip a Chef, you tip directly, instantly, from your phone, no cash needed." },
+                { q: "What does a private chef cost?", a: "Dinner party events typically range from $300 to $1,500 depending on location and menu. Meal prep services run $150 to $600/day. Full-time chefs earn $40k to $160k/year." },
+                { q: "How do I hire a private chef?", a: "Browse Tip a Chef profiles by city, view menus and specialties, and contact your chef directly. Most are available within 1 to 2 weeks for events." },
+                { q: "Should you tip a private chef?", a: "Yes. Tipping a private chef is standard practice. 10 to 20% for events. With Tip a Chef, you tip directly, instantly, from your phone, no cash needed." },
               ].map((item) => (
                 <div key={item.q} className="pc-card" style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "20px", padding: "24px 26px" }}>
                   <p style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.2rem", fontWeight: 500, color: "#111111", margin: "0 0 8px" }}>
@@ -228,10 +229,12 @@ export default function PrivateChefHubPage() {
           </div>
         </section>
 
+        <ChefGuideLinks />
+
         {/* ── Popular cities ── */}
         <section id="browse" style={{ padding: "72px 20px", background: "#F7F3EA", borderTop: "1px solid #f0f0f0", borderBottom: "1px solid #f0f0f0" }}>
           <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "10px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "10px" }}>
               Popular locations
             </p>
             <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", marginBottom: "36px" }}>
@@ -246,7 +249,7 @@ export default function PrivateChefHubPage() {
         {/* ── Browse by continent ── */}
         <section style={{ padding: "72px 20px 80px" }}>
           <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "10px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "10px" }}>
               Browse by region
             </p>
             <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", marginBottom: "48px" }}>
@@ -295,7 +298,7 @@ export default function PrivateChefHubPage() {
         {/* ── Are you a chef CTA ── */}
         <section style={{ padding: "0 20px 100px", textAlign: "center" }}>
           <div style={{ maxWidth: "620px", margin: "0 auto", background: "linear-gradient(135deg,#fdfaf3 0%,#faf5ea 100%)", border: "1px solid #ecdfc2", borderRadius: "28px", padding: "56px 40px" }}>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#C9A96E", marginBottom: "16px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.12em", textTransform: "uppercase", color: "#8A6A2E", marginBottom: "16px" }}>
               For chefs
             </p>
             <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(2rem, 5vw, 3.2rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", marginBottom: "16px" }}>

@@ -41,7 +41,7 @@ const FAQS = [
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "WebPage",
-  name: "Tip a Chef — For Chefs",
+  name: "Tip a Chef, For Chefs",
   description: "Create a free chef profile and receive direct tips from diners via QR code.",
   url: "https://tipachef.com/for-chefs",
   mainEntity: {
@@ -175,7 +175,7 @@ export default function ForChefsPage() {
           </div>
         </section>
 
-        {/* Final CTA — live URL claim + QR preview */}
+        {/* Final CTA, live URL claim + QR preview */}
         <ClaimPage />
 
       </main>

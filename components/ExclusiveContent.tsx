@@ -6,7 +6,7 @@ const POSTS = [
   {
     chef:     "Marco Esposito",
     emoji:    "🇮🇹",
-    title:    "My 48-hour lamb shoulder — the recipe I've never written down",
+    title:    "My 48-hour lamb shoulder, the recipe I've never written down",
     type:     "Recipe PDF",
     locked:   true,
     tier:     "Recipe Lover",
@@ -17,7 +17,7 @@ const POSTS = [
   {
     chef:     "Nikos Stavridis",
     emoji:    "🇬🇷",
-    title:    "Greek milk bread — the loaf that took me 3 years to perfect",
+    title:    "Greek milk bread, the loaf that took me 3 years to perfect",
     type:     "Cook-along video",
     locked:   true,
     tier:     "Foodie",
@@ -28,7 +28,7 @@ const POSTS = [
   {
     chef:     "Mehmet Yilmaz",
     emoji:    "🇹🇷",
-    title:    "Behind the menu — how we design a seasonal tasting course",
+    title:    "Behind the menu, how we design a seasonal tasting course",
     type:     "Behind the scenes",
     locked:   false,
     tier:     null,
@@ -39,7 +39,7 @@ const POSTS = [
   {
     chef:     "Sofia Ricci",
     emoji:    "🇮🇹",
-    title:    "Cacio e pepe — why yours is wrong and how to fix it",
+    title:    "Cacio e pepe, why yours is wrong and how to fix it",
     type:     "Recipe PDF",
     locked:   true,
     tier:     "Recipe Lover",
@@ -50,7 +50,7 @@ const POSTS = [
   {
     chef:     "Alessandro Ferri",
     emoji:    "🇮🇹",
-    title:    "Mediterranean spice sourcing — my personal supplier list",
+    title:    "Mediterranean spice sourcing, my personal supplier list",
     type:     "Resource",
     locked:   true,
     tier:     "Chef's Patron",
@@ -61,7 +61,7 @@ const POSTS = [
   {
     chef:     "Eleni Papadaki",
     emoji:    "🇬🇷",
-    title:    "Fermentation diary — 30 days building our house kimchi",
+    title:    "Fermentation diary, 30 days building our house kimchi",
     type:     "Video series",
     locked:   false,
     tier:     null,
