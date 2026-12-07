@@ -5,13 +5,27 @@ import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { QRCodeSVG } from "qrcode.react";
 
-const TIP_AMOUNTS = [
+const BASE_TIP_AMOUNTS = [
   { emoji: "🧂", label: "Sea salt",    amount: 3  },
   { emoji: "🌿", label: "Fresh herbs", amount: 5  },
   { emoji: "🍷", label: "Good wine",   amount: 10 },
   { emoji: "🥩", label: "Wagyu cut",   amount: 25 },
 ];
-const CURRENCY = "£";
+
+// Presets are in pounds/euros/dollars; other markets scale them so the
+// smallest preset is a real tip there and above the server's minimum.
+const PRESET_SCALE: Record<string, number> = { NGN: 400, KES: 100, GHS: 10, ZAR: 10, INR: 50 };
+
+function currencySymbol(code: string): string {
+  try {
+    const part = new Intl.NumberFormat("en", { style: "currency", currency: code })
+      .formatToParts(0)
+      .find((p) => p.type === "currency");
+    return part?.value ?? code;
+  } catch {
+    return code;
+  }
+}
 
 export interface Post {
   id: string;
@@ -54,6 +68,8 @@ export interface ChefViewData {
   goalCurrent?: number;
   tipReward?: string | null;
   posts?: Post[];
+  /** chefs.currency. Tips are charged in this, so every figure shows it. */
+  currency?: string;
 }
 
 function CopyButton({ slug }: { slug: string }) {
@@ -74,9 +90,9 @@ function CopyButton({ slug }: { slug: string }) {
         padding: "6px 12px",
         cursor: "pointer",
         fontFamily: "-apple-system, system-ui",
-        fontSize: "11px",
+        fontSize: "12px",
         fontWeight: 500,
-        color: copied ? "#C9A96E" : "rgba(250,248,244,0.45)",
+        color: copied ? "#C9A96E" : "rgba(250,248,244,0.7)",
         transition: "all 0.2s",
       }}
     >
@@ -101,6 +117,10 @@ function CopyButton({ slug }: { slug: string }) {
 }
 
 export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
+  const currencyCode = chef.currency ?? "EUR";
+  const CURRENCY = currencySymbol(currencyCode);
+  const scale = PRESET_SCALE[currencyCode] ?? 1;
+  const TIP_AMOUNTS = BASE_TIP_AMOUNTS.map((t) => ({ ...t, amount: t.amount * scale }));
   const [selectedTip, setSelectedTip] = useState<number | null>(2);
   const [customAmount, setCustomAmount] = useState("");
   const [message, setMessage] = useState("");
@@ -230,7 +250,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
             padding: "6px 12px",
           }}>
             <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4ade80", boxShadow: "0 0 7px rgba(74,222,128,0.9)", animation: "profilePulse 2s infinite" }} />
-            <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "10px", color: "rgba(74,222,128,0.85)", fontWeight: 700, letterSpacing: "0.07em" }}>{chef.isDemo ? "DEMO" : "LIVE"}</span>
+            <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(74,222,128,0.85)", fontWeight: 700, letterSpacing: "0.07em" }}>{chef.isDemo ? "DEMO" : "LIVE"}</span>
           </div>
         </div>
 
@@ -251,7 +271,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
           <p style={{
             fontFamily: "-apple-system, system-ui",
             fontSize: "13px",
-            color: "rgba(250,248,244,0.45)",
+            color: "rgba(250,248,244,0.62)",
             margin: "5px 0 0",
             fontWeight: 500,
             letterSpacing: "0.01em",
@@ -314,7 +334,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               marginBottom: "8px",
             }}>
               <span style={{ fontSize: "13px" }}>{chef.flag}</span>
-              <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "10.5px", color: "rgba(250,248,244,0.45)", fontWeight: 600, letterSpacing: "0.02em" }}>
+              <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", fontWeight: 600, letterSpacing: "0.02em" }}>
                 {chef.location}
               </span>
             </div>
@@ -328,7 +348,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                   </svg>
                 ))}
               </div>
-              <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "10.5px", color: "rgba(250,248,244,0.3)", fontWeight: 500 }}>
+              <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", fontWeight: 500 }}>
                 {chef.supporters}+ supporters
               </span>
             </div>
@@ -365,8 +385,8 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               </p>
               <p style={{
                 fontFamily: "-apple-system, system-ui",
-                fontSize: "9.5px",
-                color: "rgba(250,248,244,0.28)",
+                fontSize: "12px",
+                color: "rgba(250,248,244,0.62)",
                 margin: 0,
                 fontWeight: 500,
                 letterSpacing: "0.04em",
@@ -390,7 +410,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               fontFamily: "Georgia, 'Times New Roman', serif",
               fontStyle: "italic",
               fontSize: "clamp(0.95rem, 2.5vw, 1.05rem)",
-              color: "rgba(250,248,244,0.48)",
+              color: "rgba(250,248,244,0.62)",
               lineHeight: 1.7,
               margin: 0,
             }}>
@@ -404,9 +424,9 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
           {chef.specialties.map((sp) => (
             <span key={sp} style={{
               fontFamily: "-apple-system, system-ui",
-              fontSize: "11px",
+              fontSize: "12px",
               fontWeight: 500,
-              color: "rgba(250,248,244,0.45)",
+              color: "rgba(250,248,244,0.62)",
               background: "rgba(255,255,255,0.04)",
               border: "1px solid rgba(255,255,255,0.07)",
               borderRadius: "100px",
@@ -431,14 +451,14 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", fontWeight: 600, color: "rgba(250,248,244,0.7)", margin: 0 }}>
                 🎯 {chef.goalLabel}
               </p>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", color: "rgba(250,248,244,0.3)", margin: 0 }}>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: 0 }}>
                 {CURRENCY}{chef.goalCurrent} / {CURRENCY}{chef.goalTarget}
               </p>
             </div>
             <div style={{ height: "5px", background: "rgba(255,255,255,0.06)", borderRadius: "100px", overflow: "hidden" }}>
               <div style={{ height: "100%", width: `${goalPct}%`, background: "linear-gradient(90deg,#C9A96E,#D4B878)", borderRadius: "100px", transition: "width 1s cubic-bezier(0.25,0.46,0.45,0.94)" }} />
             </div>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "10px", color: "rgba(250,248,244,0.25)", margin: "6px 0 0" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: "6px 0 0" }}>
               {goalPct}% funded · {CURRENCY}{(chef.goalTarget - (chef.goalCurrent ?? 0)).toLocaleString()} to go
             </p>
           </div>
@@ -468,8 +488,8 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                 Send {firstName} a tip
               </p>
               <div style={{
-                fontFamily: "-apple-system, system-ui", fontSize: "9.5px", fontWeight: 700,
-                color: "rgba(201,169,110,0.55)", letterSpacing: "0.08em", textTransform: "uppercase",
+                fontFamily: "-apple-system, system-ui", fontSize: "12px", fontWeight: 700,
+                color: "rgba(201,169,110,0.9)", letterSpacing: "0.08em", textTransform: "uppercase",
               }}>
                 Via Stripe
               </div>
@@ -499,7 +519,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                       <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 700, color: active ? "#C9A96E" : "rgba(250,248,244,0.75)", margin: 0, letterSpacing: "-0.01em" }}>
                         {CURRENCY}{t.amount}
                       </p>
-                      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "10px", color: "rgba(250,248,244,0.25)", margin: 0 }}>
+                      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: 0 }}>
                         {t.label}
                       </p>
                     </div>
@@ -518,7 +538,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               marginBottom: "10px",
               transition: "border-color 0.15s",
             }}>
-              <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "rgba(250,248,244,0.28)", fontWeight: 600 }}>{CURRENCY}</span>
+              <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "rgba(250,248,244,0.62)", fontWeight: 600 }}>{CURRENCY}</span>
               <input
                 type="number"
                 value={customAmount}
@@ -606,11 +626,11 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
             <p style={{
               textAlign: "center",
               fontFamily: "-apple-system, system-ui",
-              fontSize: "10px",
-              color: "rgba(250,248,244,0.16)",
+              fontSize: "12px",
+              color: "rgba(250,248,244,0.62)",
               margin: "10px 0 0",
             }}>
-              🔒 Powered by Stripe · {firstName} receives 95% before Stripe processing fees
+              🔒 Powered by Stripe · {firstName} receives 95%
             </p>
           </div>
 
@@ -629,7 +649,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 700, color: "#C9A96E", margin: "0 0 4px" }}>
                 This is a showcase chef
               </p>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.4)", margin: "0 0 12px", lineHeight: 1.5 }}>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: "0 0 12px", lineHeight: 1.5 }}>
                 Create a free account to tip real chefs in seconds. No app. No waiting.
               </p>
               <Link href="/signup" style={{
@@ -650,7 +670,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
             </div>
             <button
               onClick={() => setShowNudge(false)}
-              style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(250,248,244,0.25)", padding: "2px", flexShrink: 0, marginTop: "1px" }}
+              style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(250,248,244,0.62)", padding: "2px", flexShrink: 0, marginTop: "1px" }}
             >
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -690,7 +710,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
             <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", fontWeight: 600, color: "rgba(250,248,244,0.65)", margin: "0 0 2px", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               tipachef.com/{chef.slug}
             </p>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "10.5px", color: "rgba(250,248,244,0.22)", margin: "0 0 10px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: "0 0 10px" }}>
               Share this page · scan to tip anywhere
             </p>
             <CopyButton slug={chef.slug} />
@@ -705,7 +725,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                 fontFamily: "var(--font-cormorant), Georgia, serif",
                 fontSize: "1.25rem",
                 fontWeight: 400,
-                color: "rgba(250,248,244,0.55)",
+                color: "rgba(250,248,244,0.62)",
                 margin: 0,
                 letterSpacing: "-0.01em",
               }}>
@@ -713,8 +733,8 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               </p>
               <div style={{
                 fontFamily: "-apple-system, system-ui",
-                fontSize: "10px",
-                color: "rgba(250,248,244,0.25)",
+                fontSize: "12px",
+                color: "rgba(250,248,244,0.62)",
                 background: "rgba(255,255,255,0.04)",
                 border: "1px solid rgba(255,255,255,0.07)",
                 borderRadius: "100px",
@@ -747,7 +767,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                       border: "1px solid rgba(201,169,110,0.22)",
                       overflow: "hidden",
                       display: "flex", alignItems: "center", justifyContent: "center",
-                      fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, color: "#C9A96E",
+                      fontFamily: "-apple-system, system-ui", fontSize: "12px", fontWeight: 700, color: "#C9A96E",
                     }}>
                       {t.avatar ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -762,7 +782,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                     <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", fontWeight: 700, color: "#C9A96E", flexShrink: 0 }}>
                       {CURRENCY}{t.amount}
                     </span>
-                    <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "10px", color: "rgba(250,248,244,0.18)", flexShrink: 0 }}>
+                    <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", flexShrink: 0 }}>
                       {t.time}
                     </span>
                   </div>
@@ -771,7 +791,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                       fontFamily: "Georgia, 'Times New Roman', serif",
                       fontStyle: "italic",
                       fontSize: "13px",
-                      color: "rgba(250,248,244,0.38)",
+                      color: "rgba(250,248,244,0.62)",
                       margin: 0,
                       lineHeight: 1.6,
                     }}>
@@ -792,7 +812,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                 fontFamily: "var(--font-cormorant), Georgia, serif",
                 fontSize: "1.25rem",
                 fontWeight: 400,
-                color: "rgba(250,248,244,0.55)",
+                color: "rgba(250,248,244,0.62)",
                 margin: 0,
                 letterSpacing: "-0.01em",
               }}>
@@ -800,8 +820,8 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               </p>
               <div style={{
                 fontFamily: "-apple-system, system-ui",
-                fontSize: "10px",
-                color: "rgba(250,248,244,0.25)",
+                fontSize: "12px",
+                color: "rgba(250,248,244,0.62)",
                 background: "rgba(255,255,255,0.04)",
                 border: "1px solid rgba(255,255,255,0.07)",
                 borderRadius: "100px",
@@ -835,13 +855,13 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                       </p>
                       {p.post_type === "recipe" && (p.prep_time || p.cook_time || p.servings) && (
                         <div style={{ display: "flex", gap: "12px", flexWrap: "wrap" }}>
-                          {p.prep_time && <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "10.5px", color: "rgba(250,248,244,0.3)" }}>⏱ Prep: {p.prep_time}</span>}
-                          {p.cook_time && <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "10.5px", color: "rgba(250,248,244,0.3)" }}>🔥 Cook: {p.cook_time}</span>}
-                          {p.servings  && <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "10.5px", color: "rgba(250,248,244,0.3)" }}>🍽️ Serves: {p.servings}</span>}
+                          {p.prep_time && <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)" }}>⏱ Prep: {p.prep_time}</span>}
+                          {p.cook_time && <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)" }}>🔥 Cook: {p.cook_time}</span>}
+                          {p.servings  && <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)" }}>🍽️ Serves: {p.servings}</span>}
                         </div>
                       )}
                     </div>
-                    <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "10px", color: "rgba(250,248,244,0.2)", flexShrink: 0 }}>
+                    <span style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", flexShrink: 0 }}>
                       {new Date(p.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "short" })}
                     </span>
                   </div>
@@ -855,10 +875,10 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                       padding: "10px 12px",
                       marginBottom: "10px",
                     }}>
-                      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "10px", fontWeight: 700, color: "rgba(201,169,110,0.6)", textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 5px" }}>
+                      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", fontWeight: 700, color: "rgba(201,169,110,0.9)", textTransform: "uppercase", letterSpacing: "0.06em", margin: "0 0 5px" }}>
                         Ingredients
                       </p>
-                      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.45)", margin: 0, lineHeight: 1.6, whiteSpace: "pre-line" }}>
+                      <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.6, whiteSpace: "pre-line" }}>
                         {p.ingredients}
                       </p>
                     </div>
@@ -870,7 +890,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                       fontFamily: p.post_type === "recipe" ? "-apple-system, system-ui" : "Georgia, serif",
                       fontStyle: p.post_type === "recipe" ? "normal" : "italic",
                       fontSize: "12.5px",
-                      color: "rgba(250,248,244,0.38)",
+                      color: "rgba(250,248,244,0.62)",
                       margin: 0,
                       lineHeight: 1.65,
                       whiteSpace: "pre-line",
@@ -892,7 +912,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
           50%      { opacity:0.45; transform:scale(1.45); }
         }
         input::placeholder, textarea::placeholder {
-          color: rgba(250,248,244,0.2) !important;
+          color: rgba(250,248,244,0.62) !important;
         }
         input[type=number]::-webkit-inner-spin-button,
         input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0; }

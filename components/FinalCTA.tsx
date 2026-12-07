@@ -19,7 +19,7 @@ export default function FinalCTA() {
           <span className="text-ember-gradient italic">Finally rewarded.</span>
         </h2>
 
-        <p className="font-sans text-ivory/45 text-lg mb-12 max-w-sm mx-auto">
+        <p className="font-sans text-ivory/60 text-lg mb-12 max-w-sm mx-auto">
           Join free. Get tipped. Keep cooking.
         </p>
 
@@ -38,7 +38,7 @@ export default function FinalCTA() {
           </svg>
         </a>
 
-        <p className="font-sans text-ivory/20 text-xs mt-6">
+        <p className="font-sans text-ivory/60 text-xs mt-6">
           No credit card required · Free forever · Takes 2 minutes
         </p>
       </div>

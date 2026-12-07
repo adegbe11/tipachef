@@ -77,7 +77,7 @@ export default function Testimonials() {
                 </div>
                 <div>
                   <p className="font-sans text-ivory text-sm font-medium">{t.name}</p>
-                  <p className="font-sans text-ivory/50 text-xs mt-0.5">{t.role}</p>
+                  <p className="font-sans text-ivory/60 text-xs mt-0.5">{t.role}</p>
                 </div>
               </div>
             </div>

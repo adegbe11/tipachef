@@ -83,23 +83,25 @@ export default function Login() {
             Good to see you<br />
             <span className="text-ember-gradient italic">back in the kitchen.</span>
           </h2>
+          {/* How the product works, not marketplace numbers. Nothing here may
+              depend on activity we cannot evidence from the database. */}
           <div className="grid grid-cols-2 gap-4 mt-8">
             {[
-              { value: "$47",    label: "Avg. tip earned"  },
-              { value: "2,400+", label: "Chefs earning"    },
-              { value: "380+",   label: "Partner venues"   },
-              { value: "4.9 ★",  label: "App store rating" },
+              { value: "95%",    label: "Yours, every tip" },
+              { value: "Free",   label: "To create your page"       },
+              { value: "QR",     label: "Scan at the table"         },
+              { value: "Stripe", label: "Payouts and ID checks"     },
             ].map((s) => (
               <div key={s.label} className="glass rounded-xl px-4 py-3">
                 <p className="font-display text-ember text-xl font-light mb-0.5">{s.value}</p>
-                <p className="font-sans text-ivory/40 text-xs">{s.label}</p>
+                <p className="font-sans text-ivory/60 text-xs">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
 
         <div className="relative z-10">
-          <p className="font-sans text-ivory/25 text-xs">© 2026 Tip a Chef Ltd.</p>
+          <p className="font-sans text-ivory/60 text-xs">© 2026 Tip a Chef Ltd.</p>
         </div>
       </div>
 

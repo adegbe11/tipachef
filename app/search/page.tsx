@@ -52,7 +52,7 @@ function ChefCard({ chef }: { chef: Chef }) {
         <p className="font-sans text-ivory font-medium text-sm truncate group-hover:text-ember transition-colors duration-200">
           {chef.name}
         </p>
-        <p className="font-sans text-ivory/40 text-xs truncate">
+        <p className="font-sans text-ivory/60 text-xs truncate">
           {[chef.role, chef.restaurant].filter(Boolean).join(" · ")}
         </p>
       </div>
@@ -210,7 +210,7 @@ export default function SearchPage() {
           Find a chef.<br />
           <span className="text-ember-gradient italic">Send your thanks.</span>
         </h1>
-        <p className="font-sans text-ivory/50 text-sm mb-10 max-w-sm mx-auto leading-relaxed">
+        <p className="font-sans text-ivory/60 text-sm mb-10 max-w-sm mx-auto leading-relaxed">
           Search by restaurant or chef name and tip directly to the kitchen.
         </p>
 
@@ -223,7 +223,7 @@ export default function SearchPage() {
               className={`press px-5 py-2 rounded-full text-sm font-sans font-medium transition-all duration-200 ${
                 mode === m
                   ? "bg-ember text-graphite shadow-md shadow-ember/25"
-                  : "text-ivory/50 hover:text-ivory"
+                  : "text-ivory/60 hover:text-ivory"
               }`}
             >
               {m === "restaurant" ? "By Restaurant" : "By Chef Name"}
@@ -243,7 +243,7 @@ export default function SearchPage() {
                 <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
               </svg>
             ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={showDropdown ? "#C9A96E" : "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`flex-shrink-0 transition-colors ${showDropdown ? "text-ember" : "text-ivory/35"}`}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke={showDropdown ? "#C9A96E" : "currentColor"} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={`flex-shrink-0 transition-colors ${showDropdown ? "text-ember" : "text-ivory/60"}`}>
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
             )}
@@ -255,12 +255,12 @@ export default function SearchPage() {
               onChange={(e) => handleInput(e.target.value)}
               onFocus={() => places.length > 0 && setShowDropdown(true)}
               placeholder={placeholder}
-              className="flex-1 bg-transparent font-sans text-ivory placeholder:text-ivory/30 outline-none text-base"
+              className="flex-1 bg-transparent font-sans text-ivory placeholder:text-ivory/60 outline-none text-base"
             />
             {query && (
               <button
                 onClick={() => { setQuery(""); setPlaces([]); setChefs([]); setSearched(false); inputRef.current?.focus(); }}
-                className="flex-shrink-0 text-ivory/30 hover:text-ivory/70 transition-colors"
+                className="flex-shrink-0 text-ivory/60 hover:text-ivory/70 transition-colors"
               >
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                   <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -286,9 +286,9 @@ export default function SearchPage() {
                       </div>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-sans text-ivory font-medium truncate group-hover:text-ember transition-colors">{p.name}</p>
-                        <p className="text-xs font-sans text-ivory/35 truncate">{p.description}</p>
+                        <p className="text-xs font-sans text-ivory/60 truncate">{p.description}</p>
                       </div>
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ivory/20 group-hover:text-ember/60 flex-shrink-0">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ivory/60 group-hover:text-ember/60 flex-shrink-0">
                         <path d="M5 12h14M12 5l7 7-7 7"/>
                       </svg>
                     </button>
@@ -296,7 +296,7 @@ export default function SearchPage() {
                 ))}
               </ul>
               <div className="border-t border-white/5 px-5 py-2 flex items-center justify-between">
-                <span className="text-xs font-sans text-ivory/25">Powered by Google Places</span>
+                <span className="text-xs font-sans text-ivory/60">Powered by Google Places</span>
               </div>
             </div>
           )}
@@ -317,11 +317,11 @@ export default function SearchPage() {
         {/* Selected restaurant label */}
         {selectedVenue && (
           <div className="flex items-center gap-2 mb-6">
-            <span className="text-sm font-sans text-ivory/50">Chefs at</span>
+            <span className="text-sm font-sans text-ivory/60">Chefs at</span>
             <span className="text-sm font-sans text-ivory font-medium">{selectedVenue.name}</span>
             <button
               onClick={() => { setSelectedVenue(null); setQuery(""); setChefs([]); setSearched(false); inputRef.current?.focus(); }}
-              className="ml-1 text-ivory/30 hover:text-ember transition-colors"
+              className="ml-1 text-ivory/60 hover:text-ember transition-colors"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                 <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -345,8 +345,8 @@ export default function SearchPage() {
                 <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
               </svg>
             </div>
-            <p className="font-sans text-ivory/40 text-sm mb-2">No chefs found</p>
-            <p className="font-sans text-ivory/25 text-xs max-w-xs mx-auto leading-relaxed">
+            <p className="font-sans text-ivory/60 text-sm mb-2">No chefs found</p>
+            <p className="font-sans text-ivory/60 text-xs max-w-xs mx-auto leading-relaxed">
               {mode === "restaurant"
                 ? "No chefs at this restaurant have signed up yet. Share TipAChef with them!"
                 : "No chef with that name found. They may not have signed up yet."}
@@ -363,7 +363,7 @@ export default function SearchPage() {
         {/* Default prompt */}
         {!searched && !loading && (
           <div className="text-center py-16">
-            <p className="font-sans text-ivory/25 text-sm">
+            <p className="font-sans text-ivory/60 text-sm">
               {mode === "restaurant"
                 ? "Start typing a restaurant name above"
                 : "Start typing a chef name above"}

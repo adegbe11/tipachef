@@ -1,3 +1,5 @@
+import YouTubeLite from "./YouTubeLite";
+
 export default function VideoSection() {
   return (
     <section
@@ -32,23 +34,7 @@ export default function VideoSection() {
               "inset 0 1px 0 rgba(255,255,255,0.05)",
           }}
         >
-          {/* Aspect ratio wrapper 16:9 */}
-          <div style={{ position: "relative", paddingBottom: "56.25%", height: 0 }}>
-            <iframe
-              src="https://www.youtube.com/embed/vQq_v6-lKdM?rel=0&modestbranding=1&color=white"
-              title="Tip a Chef | Chefs Are Finally Getting Tipped Directly"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-              style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                width: "100%",
-                height: "100%",
-                border: "none",
-              }}
-            />
-          </div>
+          <YouTubeLite id="vQq_v6-lKdM" title="Tip a Chef | Chefs Are Finally Getting Tipped Directly" />
         </div>
 
       </div>

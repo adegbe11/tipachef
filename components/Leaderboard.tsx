@@ -69,7 +69,7 @@ export default function Leaderboard() {
             {FILTERS.map((f, i) => (
               <button key={f} onClick={() => setFilter(i)}
                 className={`press text-xs font-sans font-medium px-4 py-2 rounded-full transition-all duration-200 ${
-                  filter === i ? "bg-ember text-graphite" : "glass text-ivory/50 hover:text-ivory"
+                  filter === i ? "bg-ember text-graphite" : "glass text-ivory/60 hover:text-ivory"
                 }`}>
                 {f}
               </button>
@@ -102,12 +102,12 @@ export default function Leaderboard() {
                 </div>
                 <div>
                   <p className="font-sans text-ivory font-medium text-sm">{chef.name}</p>
-                  <p className="font-sans text-ivory/40 text-xs">{chef.venue}</p>
+                  <p className="font-sans text-ivory/60 text-xs">{chef.venue}</p>
                 </div>
               </div>
 
               <div className="flex items-center justify-between pt-3 border-t border-white/5">
-                <span className="font-sans text-ivory/40 text-xs">{chef.cuisine}</span>
+                <span className="font-sans text-ivory/60 text-xs">{chef.cuisine}</span>
                 <span className="font-sans text-ember text-xs font-medium">{chef.members} members</span>
               </div>
             </div>
@@ -121,20 +121,20 @@ export default function Leaderboard() {
               className={`flex items-center gap-4 px-6 py-4 hover:bg-white/[0.02] transition-colors cursor-pointer group ${
                 i < CHEFS.slice(3).length - 1 ? "border-b border-white/5" : ""
               }`}>
-              <span className="font-sans text-ivory/25 text-sm w-6 text-center flex-shrink-0">#{chef.rank}</span>
+              <span className="font-sans text-ivory/60 text-sm w-6 text-center flex-shrink-0">#{chef.rank}</span>
               <div className="w-9 h-9 rounded-full bg-white/5 border border-white/8 flex items-center justify-center text-lg flex-shrink-0">
                 {chef.emoji}
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-sans text-ivory text-sm font-medium group-hover:text-ember transition-colors duration-200 truncate">{chef.name}</p>
-                <p className="font-sans text-ivory/35 text-xs truncate">{chef.cuisine} · {chef.venue}</p>
+                <p className="font-sans text-ivory/60 text-xs truncate">{chef.cuisine} · {chef.venue}</p>
               </div>
               <div className="hidden sm:flex items-center gap-6 flex-shrink-0">
-                <span className="font-sans text-ivory/40 text-xs">{chef.members} members</span>
+                <span className="font-sans text-ivory/60 text-xs">{chef.members} members</span>
                 <span className="font-display text-ivory text-lg font-light">{chef.earned}</span>
               </div>
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
-                className="text-ivory/20 group-hover:text-ember transition-colors flex-shrink-0">
+                className="text-ivory/60 group-hover:text-ember transition-colors flex-shrink-0">
                 <path d="M5 12h14M12 5l7 7-7 7"/>
               </svg>
             </div>
@@ -143,7 +143,7 @@ export default function Leaderboard() {
 
         {/* CTA */}
         <div className="text-center">
-          <p className="font-sans text-ivory/40 text-sm mb-4 font-light">
+          <p className="font-sans text-ivory/60 text-sm mb-4 font-light">
             Ready to be on this list?
           </p>
           <a href="/signup"

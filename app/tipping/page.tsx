@@ -100,7 +100,7 @@ export default function TippingHubPage() {
                           <p className="gold-text" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.3rem", fontWeight: 500, margin: "0 0 8px" }}>
                             {g.amount}
                           </p>
-                          <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#888888", margin: 0, lineHeight: 1.5, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" } as React.CSSProperties}>
+                          <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#6b6b6b", margin: 0, lineHeight: 1.5, overflow: "hidden", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical" } as React.CSSProperties}>
                             {g.amountLabel}
                           </p>
                         </div>

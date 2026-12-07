@@ -14,7 +14,7 @@ export default function DownloadCTA() {
             className="neo-glass flex flex-col justify-between rounded-2xl p-10 min-h-[300px]"
           >
             <div>
-              <p className="font-sans text-ivory/35 text-xs font-semibold tracking-widest uppercase mb-5">For supporters</p>
+              <p className="font-sans text-ivory/60 text-xs font-semibold tracking-widest uppercase mb-5">For supporters</p>
               <h3
                 className="font-display text-ivory leading-tight mb-4"
                 style={{ fontSize:"clamp(1.7rem, 2.5vw, 2.3rem)", fontWeight:400 }}
@@ -22,7 +22,7 @@ export default function DownloadCTA() {
                 Start supporting<br />
                 <span className="text-ember-gradient italic">chefs today.</span>
               </h3>
-              <p className="font-sans text-ivory/40 text-sm leading-relaxed font-light max-w-xs">
+              <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light max-w-xs">
                 Find a chef, scan a QR, send a tip. No account needed on your side.
               </p>
             </div>
@@ -57,7 +57,7 @@ export default function DownloadCTA() {
                 Create your chef<br />
                 <span className="text-ember-gradient italic">profile in minutes.</span>
               </h3>
-              <p className="font-sans text-ivory/40 text-sm leading-relaxed font-light max-w-xs">
+              <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light max-w-xs">
                 Set up your page, get your QR code, and start receiving tips today.
               </p>
             </div>
@@ -71,9 +71,9 @@ export default function DownloadCTA() {
                   <path d="M5 12h14M12 5l7 7-7 7"/>
                 </svg>
               </Link>
-              <p className="font-sans text-ivory/25 text-xs">
+              <p className="font-sans text-ivory/60 text-xs">
                 Already have a profile?{" "}
-                <Link href="/login" className="text-ivory/40 hover:text-ember transition-colors underline underline-offset-2">
+                <Link href="/login" className="text-ivory/60 hover:text-ember transition-colors underline underline-offset-2">
                   Sign in
                 </Link>
               </p>

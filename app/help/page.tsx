@@ -144,7 +144,7 @@ export default function HelpPage() {
             </h1>
             <p
               className="font-sans font-light mb-10"
-              style={{ color: "#888888", fontSize: "0.95rem" }}
+              style={{ color: "#6b6b6b", fontSize: "0.95rem" }}
             >
               Search our help articles or browse by topic below.
             </p>
@@ -176,7 +176,7 @@ export default function HelpPage() {
 
             <p
               className="font-sans text-xs font-medium uppercase tracking-widest mb-10"
-              style={{ color: "#999999" }}
+              style={{ color: "#6b6b6b" }}
             >
               Browse by topic
             </p>
@@ -203,7 +203,7 @@ export default function HelpPage() {
                   </h2>
                   <p
                     className="font-sans font-light leading-relaxed mb-3"
-                    style={{ fontSize: "0.82rem", color: "#888888" }}
+                    style={{ fontSize: "0.82rem", color: "#6b6b6b" }}
                   >
                     {cat.desc}
                   </p>
@@ -231,7 +231,7 @@ export default function HelpPage() {
 
             <p
               className="font-sans text-xs font-medium uppercase tracking-widest mb-10"
-              style={{ color: "#999999" }}
+              style={{ color: "#6b6b6b" }}
             >
               Popular questions
             </p>
@@ -270,7 +270,7 @@ export default function HelpPage() {
             </h2>
             <p
               className="font-sans font-light mb-8"
-              style={{ color: "#888888", fontSize: "0.9rem" }}
+              style={{ color: "#6b6b6b", fontSize: "0.9rem" }}
             >
               Our team replies within one business day.
             </p>

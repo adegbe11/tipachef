@@ -6,10 +6,10 @@ import ClaimPage from "@/components/ClaimPage";
 
 export const metadata: Metadata = {
   title: "Chefs: Get Tips Directly From Your Diners | Tip a Chef",
-  description: "Create a free Tip a Chef profile. Diners scan your QR code, send a tip, and leave a message. Keep 95% before Stripe processing fees.",
+  description: "Create a free Tip a Chef profile. Diners scan your QR code, send a tip, and leave a message. Keep 95% of every tip.",
   openGraph: {
     title: "Get Direct Tips From Your Diners | Tip a Chef",
-    description: "Free profile. Personal QR code. Keep 95% of each tip before Stripe processing fees.",
+    description: "Free profile. Personal QR code. Keep 95% of each tip.",
     url: "https://tipachef.com/for-chefs",
     type: "website",
   },
@@ -20,7 +20,7 @@ const STEPS = [
   { n: "01", title: "Create your free profile", body: "Takes five minutes. Add your name, photo, role, and city. We give you a public profile page and a QR code card." },
   { n: "02", title: "Put your QR code where diners see it", body: "On your pass, on the menu, on a card at the table. Anywhere a diner might want to say thank you." },
   { n: "03", title: "Diner scans, picks an amount, leaves a note", body: "No app download. No account needed on their side. Thirty seconds on any phone." },
-  { n: "04", title: "Payments route to your Stripe account", body: "Keep 95% before Stripe processing fees. No restaurant pool or management cut." },
+  { n: "04", title: "Payments route to your Stripe account", body: "Keep 95% of every tip. No restaurant pool or management cut." },
 ];
 
 const EARNINGS = [
@@ -30,7 +30,7 @@ const EARNINGS = [
 ];
 
 const FAQS = [
-  { q: "Is it really free?", a: "Yes. Creating a profile, getting your QR code, and receiving tips costs you nothing. We do not take a cut of tips. Stripe's standard processing fee (around 1.5% + 20p) applies, but that is Stripe's fee, not ours." },
+  { q: "Is it really free?", a: "Yes. Creating a profile and getting your QR code costs nothing, and there is no monthly fee. When a tip or booking is paid, Tip a Chef keeps 5% and you get the other 95%." },
   { q: "Does my restaurant need to approve this?", a: "Your profile is yours. It lives on tipachef.com and belongs to you, not your employer. You can use it at any venue you work at, or for private events." },
   { q: "What if I change jobs or cities?", a: "Update your profile in seconds. Your QR code stays the same. Your tips follow you wherever you cook." },
   { q: "Do my diners need to download an app?", a: "No. They open their phone camera, scan the QR code, and it opens a webpage. Nothing to download, no account to create. That is why it works." },
@@ -71,7 +71,7 @@ export default function ForChefsPage() {
                 to give you
               </em>
             </h1>
-            <p style={{ color: "rgba(250,248,244,0.55)", fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto 2.5rem", lineHeight: 1.8 }}>
+            <p style={{ color: "rgba(250,248,244,0.62)", fontSize: "1.1rem", maxWidth: "600px", margin: "0 auto 2.5rem", lineHeight: 1.8 }}>
               Diners want to tip the chef. The current system makes it impossible. Tip a Chef fixes that with a QR code, a phone, and thirty seconds.
             </p>
             <div style={{ display: "flex", gap: "14px", justifyContent: "center", flexWrap: "wrap" }}>
@@ -92,7 +92,7 @@ export default function ForChefsPage() {
               <p className="font-display text-ivory" style={{ fontSize: "1.2rem", fontWeight: 400, fontStyle: "italic", marginBottom: "1rem", lineHeight: 1.5 }}>
                 The server gets the tip. You cooked the meal.
               </p>
-              <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.5)", margin: 0, lineHeight: 1.8 }}>
+              <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.8 }}>
                 In most restaurants, tips go to front-of-house. If a diner loves their meal and wants to thank the chef directly, they have no way to do it. Tip a Chef is that way. A QR code on your pass, at the table, or on a card. One scan. One direct payment. Yours.
               </p>
             </div>
@@ -106,14 +106,14 @@ export default function ForChefsPage() {
             <div style={{ display: "grid", gap: "14px", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
               {EARNINGS.map((e) => (
                 <div key={e.scenario} style={{ background: "rgba(255,255,255,0.03)", border: "1.5px solid rgba(201,169,110,0.15)", borderRadius: "20px", padding: "1.75rem" }}>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", fontWeight: 700, color: "rgba(250,248,244,0.35)", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 10px" }}>{e.scenario}</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", fontWeight: 700, color: "rgba(250,248,244,0.62)", letterSpacing: "0.08em", textTransform: "uppercase", margin: "0 0 10px" }}>{e.scenario}</p>
                   <p style={{ fontFamily: "Georgia,serif", fontSize: "2.2rem", fontStyle: "italic", color: "#C9A96E", margin: "0 0 6px", fontWeight: 400 }}>{e.total}</p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.4)", margin: "0 0 12px" }}>{e.covers} covers · avg {e.tip}/person</p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.55)", margin: 0, lineHeight: 1.6 }}>{e.note}</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: "0 0 12px" }}>{e.covers} covers · avg {e.tip}/person</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.6 }}>{e.note}</p>
                 </div>
               ))}
             </div>
-            <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.25)", textAlign: "center", marginTop: "1.25rem" }}>Illustrative scenarios. Actual tips vary by venue, cuisine, and diner.</p>
+            <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", textAlign: "center", marginTop: "1.25rem" }}>Illustrative scenarios. Actual tips vary by venue, cuisine, and diner.</p>
           </div>
         </section>
 
@@ -129,7 +129,7 @@ export default function ForChefsPage() {
                   </div>
                   <div>
                     <p style={{ fontFamily: "Georgia,serif", fontSize: "1rem", color: "rgba(250,248,244,0.9)", margin: "0 0 6px", fontWeight: 500 }}>{step.title}</p>
-                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.45)", margin: 0, lineHeight: 1.75 }}>{step.body}</p>
+                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.75 }}>{step.body}</p>
                   </div>
                 </div>
               ))}
@@ -143,7 +143,7 @@ export default function ForChefsPage() {
             <p className="eyebrow mb-8 text-center">Why chefs choose Tip a Chef</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
               {[
-                { icon: "💸", title: "Keep 95%", body: "A transparent 5% platform fee applies, plus Stripe processing fees. There is no restaurant pool." },
+                { icon: "💸", title: "Keep 95%", body: "We keep 5% and cover the card fees. There is no restaurant pool." },
                 { icon: "🆓", title: "Free to join", body: "No monthly fee, no setup fee, no hidden charge. Your profile is yours for life." },
                 { icon: "📱", title: "No app for diners", body: "Diners scan a QR code and pay from the browser. Nothing to download. Higher conversion." },
                 { icon: "🌍", title: "Works anywhere you cook", body: "Restaurant, private event, pop-up, supper club. Your profile moves with you." },
@@ -153,7 +153,7 @@ export default function ForChefsPage() {
                 <div key={item.title} style={{ background: "rgba(255,255,255,0.03)", border: "1.5px solid rgba(255,255,255,0.06)", borderRadius: "18px", padding: "1.5rem" }}>
                   <p style={{ fontSize: "1.6rem", marginBottom: "0.6rem" }}>{item.icon}</p>
                   <p style={{ fontFamily: "Georgia,serif", fontSize: "0.95rem", color: "rgba(250,248,244,0.88)", margin: "0 0 8px", fontWeight: 500 }}>{item.title}</p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.85rem", color: "rgba(250,248,244,0.4)", margin: 0, lineHeight: 1.7 }}>{item.body}</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.85rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.7 }}>{item.body}</p>
                 </div>
               ))}
             </div>
@@ -168,7 +168,7 @@ export default function ForChefsPage() {
               {FAQS.map((faq, i) => (
                 <div key={i} style={{ background: "rgba(255,255,255,0.03)", border: "1.5px solid rgba(255,255,255,0.06)", borderRadius: "16px", padding: "1.5rem" }}>
                   <p style={{ fontFamily: "Georgia,serif", fontSize: "1rem", color: "rgba(250,248,244,0.9)", margin: "0 0 10px", fontWeight: 500 }}>{faq.q}</p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.5)", margin: 0, lineHeight: 1.75 }}>{faq.a}</p>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.9rem", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.75 }}>{faq.a}</p>
                 </div>
               ))}
             </div>

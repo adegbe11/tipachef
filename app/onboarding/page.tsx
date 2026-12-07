@@ -121,7 +121,7 @@ function SecretPreview({ secretType, secretContent, firstName }: {
   const type = SECRET_TYPES.find(t => t.id === secretType);
   return (
     <div className="w-64">
-      <p className="text-white/25 text-xs tracking-widest uppercase mb-4 text-center">What tippers unlock</p>
+      <p className="text-white/60 text-xs tracking-widest uppercase mb-4 text-center">What tippers unlock</p>
       <div className="rounded-3xl p-5 border" style={{ background: "rgba(201,169,110,0.06)", borderColor: "rgba(201,169,110,0.2)" }}>
         <div className="flex items-center gap-3 mb-4">
           <div className="w-9 h-9 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style={{ background: "rgba(201,169,110,0.15)" }}>
@@ -129,16 +129,16 @@ function SecretPreview({ secretType, secretContent, firstName }: {
           </div>
           <div>
             <p className="text-white text-xs font-semibold">Unlocked for you</p>
-            <p className="text-white/40 text-xs">After tipping {firstName}</p>
+            <p className="text-white/60 text-xs">After tipping {firstName}</p>
           </div>
         </div>
         <div className="rounded-2xl p-4 min-h-[64px]" style={{ background: "rgba(255,255,255,0.04)" }}>
           {secretContent.trim()
             ? <p className="text-white/70 text-xs leading-relaxed">{secretContent.slice(0, 140)}{secretContent.length > 140 ? "..." : ""}</p>
-            : <p className="text-white/20 text-xs italic">Your secret appears here...</p>
+            : <p className="text-white/60 text-xs italic">Your secret appears here...</p>
           }
         </div>
-        <p className="text-white/20 text-xs text-center mt-3">🔒 Revealed after payment</p>
+        <p className="text-white/60 text-xs text-center mt-3">🔒 Revealed after payment</p>
       </div>
     </div>
   );
@@ -376,7 +376,7 @@ export default function Onboarding() {
     return (
       <div className="min-h-screen flex items-center justify-center" style={{ background: "#0a0a0a" }}>
         <div className="text-center">
-          <p className="text-white/40 text-sm mb-4">Could not load your profile.</p>
+          <p className="text-white/60 text-sm mb-4">Could not load your profile.</p>
           <button onClick={() => router.replace("/dashboard")} className="text-amber-500 underline text-sm">Go to dashboard</button>
         </div>
       </div>
@@ -397,7 +397,7 @@ export default function Onboarding() {
           <button
             onClick={() => setStep(4)}
             className="flex items-center gap-1 text-sm mb-8 transition-colors"
-            style={{ color: "rgba(255,255,255,0.35)" }}
+            style={{ color: "rgba(255,255,255,0.62)" }}
             onMouseEnter={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}
             onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.35)")}
           >
@@ -411,7 +411,7 @@ export default function Onboarding() {
           <h1 className="text-white font-semibold leading-tight mb-2" style={{ fontSize: "clamp(1.7rem,3vw,2.2rem)", letterSpacing: "-0.03em" }}>
             Are you available<br />for private hire?
           </h1>
-          <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.35)" }}>
+          <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.62)" }}>
             Let diners book you for events. You can update this any time.
           </p>
 
@@ -453,8 +453,8 @@ export default function Onboarding() {
             <div className="space-y-5 mb-6">
               {/* Event types */}
               <div>
-                <label className="text-xs font-medium mb-2 block" style={{ color: "rgba(255,255,255,0.4)" }}>
-                  Event types <span style={{ color: "rgba(255,255,255,0.2)" }}>(pick up to 4)</span>
+                <label className="text-xs font-medium mb-2 block" style={{ color: "rgba(255,255,255,0.62)" }}>
+                  Event types <span style={{ color: "rgba(255,255,255,0.62)" }}>(pick up to 4)</span>
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {HIRE_EVENT_TYPES.map(evt => {
@@ -483,7 +483,7 @@ export default function Onboarding() {
                   })}
                 </div>
                 {hireEventTypes.length > 0 && (
-                  <p className="text-xs mt-2" style={{ color: "rgba(255,255,255,0.2)" }}>
+                  <p className="text-xs mt-2" style={{ color: "rgba(255,255,255,0.62)" }}>
                     {hireEventTypes.length}/4 selected
                   </p>
                 )}
@@ -491,14 +491,14 @@ export default function Onboarding() {
 
               {/* Rate */}
               <div>
-                <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.4)" }}>
+                <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.62)" }}>
                   Your rate
                 </label>
                 <input
                   value={hireRate}
                   onChange={e => setHireRate(e.target.value)}
                   placeholder="£200/event, £400/day, negotiable..."
-                  className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/15"
+                  className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/60"
                   style={{
                     background: "rgba(255,255,255,0.05)",
                     border:     "1.5px solid rgba(255,255,255,0.1)",
@@ -511,7 +511,7 @@ export default function Onboarding() {
 
               {/* Hire pitch */}
               <div>
-                <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.4)" }}>
+                <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.62)" }}>
                   Your hire pitch
                 </label>
                 <textarea
@@ -520,7 +520,7 @@ export default function Onboarding() {
                   placeholder="I cook for groups of 4–20 in your home. French-Italian, seasonal menu, I bring all equipment..."
                   rows={4}
                   maxLength={200}
-                  className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all resize-none leading-relaxed placeholder:text-white/15"
+                  className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all resize-none leading-relaxed placeholder:text-white/60"
                   style={{
                     background: "rgba(255,255,255,0.04)",
                     border:     "1.5px solid rgba(255,255,255,0.1)",
@@ -529,7 +529,7 @@ export default function Onboarding() {
                   onFocus={e => { e.currentTarget.style.borderColor = "#C9A96E"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(201,169,110,0.12)"; }}
                   onBlur={e  => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.boxShadow = "none"; }}
                 />
-                <p className="text-xs mt-1.5 text-right" style={{ color: "rgba(255,255,255,0.2)" }}>
+                <p className="text-xs mt-1.5 text-right" style={{ color: "rgba(255,255,255,0.62)" }}>
                   {hireBio.length}/200
                 </p>
               </div>
@@ -564,7 +564,7 @@ export default function Onboarding() {
             <button
               onClick={() => setStep(5)}
               className="flex items-center gap-1 text-sm transition-colors"
-              style={{ color: "rgba(255,255,255,0.35)" }}
+              style={{ color: "rgba(255,255,255,0.62)" }}
               onMouseEnter={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}
               onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.35)")}
             >
@@ -579,7 +579,7 @@ export default function Onboarding() {
           <h1 className="text-white font-semibold leading-tight mb-2" style={{ fontSize: "clamp(1.7rem,3vw,2.2rem)", letterSpacing: "-0.03em" }}>
             Your QR code<br />is ready.
           </h1>
-          <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.35)" }}>
+          <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.62)" }}>
             Display it on tables, share on social, hand it out at events.<br />Diners tap and tip — no app needed on their side.
           </p>
 
@@ -597,7 +597,7 @@ export default function Onboarding() {
               />
             </div>
             <p className="text-white font-semibold text-sm text-center">{chef.name || chef.slug}</p>
-            <p className="text-xs text-center mt-0.5" style={{ color: "rgba(255,255,255,0.35)" }}>tipachef.com/{chef.slug}</p>
+            <p className="text-xs text-center mt-0.5" style={{ color: "rgba(255,255,255,0.62)" }}>tipachef.com/{chef.slug}</p>
           </div>
 
           {/* Stats */}
@@ -605,11 +605,11 @@ export default function Onboarding() {
             {[
               { v: "Free",   l: "To join"        },
               { v: "2 min",  l: "To set up"      },
-              { v: "95%",    l: "Before Stripe fees" },
+              { v: "95%",    l: "Of every tip" },
             ].map(s => (
               <div key={s.l} className="rounded-2xl p-3 text-center" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)" }}>
                 <p className="font-semibold text-base mb-0.5" style={{ color: "#C9A96E" }}>{s.v}</p>
-                <p className="text-xs" style={{ color: "rgba(255,255,255,0.3)" }}>{s.l}</p>
+                <p className="text-xs" style={{ color: "rgba(255,255,255,0.62)" }}>{s.l}</p>
               </div>
             ))}
           </div>
@@ -657,7 +657,7 @@ export default function Onboarding() {
             <div className="flex-1 min-w-0">
               <p className="text-white/50 text-xs mb-0.5">Tip a Chef · just now</p>
               <p className="text-white text-sm font-semibold">Sarah sent you $25</p>
-              <p className="text-white/45 text-xs truncate">&ldquo;The tasting menu was life-changing. Thank you, Chef {firstName}.&rdquo;</p>
+              <p className="text-white/60 text-xs truncate">&ldquo;The tasting menu was life-changing. Thank you, Chef {firstName}.&rdquo;</p>
             </div>
           </div>
         </div>
@@ -667,7 +667,7 @@ export default function Onboarding() {
           className="text-center transition-all duration-700"
           style={{ opacity: notifVisible ? 1 : 0, transform: notifVisible ? "translateY(0)" : "translateY(20px)", transitionDelay: "200ms" }}
         >
-          <p className="text-white/30 text-xs tracking-widest uppercase mb-4">This is what it feels like.</p>
+          <p className="text-white/60 text-xs tracking-widest uppercase mb-4">This is what it feels like.</p>
           <h1 className="text-white mb-10 leading-tight" style={{ fontFamily: "Georgia,serif", fontSize: "clamp(2rem,5vw,3.2rem)", fontWeight: 300, fontStyle: "italic" }}>
             Now make it real.
           </h1>
@@ -785,7 +785,7 @@ export default function Onboarding() {
             <button
               onClick={() => setStep(s => (s - 1) as Step)}
               className="text-sm flex items-center gap-1 transition-colors"
-              style={{ color: "rgba(255,255,255,0.35)" }}
+              style={{ color: "rgba(255,255,255,0.62)" }}
               onMouseEnter={e => (e.currentTarget.style.color = "rgba(255,255,255,0.7)")}
               onMouseLeave={e => (e.currentTarget.style.color = "rgba(255,255,255,0.35)")}
             >
@@ -807,18 +807,18 @@ export default function Onboarding() {
               <h1 className="text-white font-semibold leading-tight mb-2" style={{ fontSize: "clamp(1.7rem,3vw,2.2rem)", letterSpacing: "-0.03em" }}>
                 Tell us who you are,<br />Chef.
               </h1>
-              <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.35)" }}>This appears on your public tip page. Edit any time.</p>
+              <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.62)" }}>This appears on your public tip page. Edit any time.</p>
 
               <div className="space-y-3">
                 <div>
-                  <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.4)" }}>Your name *</label>
+                  <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.62)" }}>Your name *</label>
                   <input
                     autoFocus
                     value={name}
                     onChange={e => setName(e.target.value)}
                     onKeyDown={e => e.key === "Enter" && goStep1()}
                     placeholder="Marco Rossi"
-                    className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/15"
+                    className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/60"
                     style={{
                       background:   "rgba(255,255,255,0.05)",
                       border:       "1.5px solid rgba(255,255,255,0.1)",
@@ -830,14 +830,14 @@ export default function Onboarding() {
                 </div>
 
                 <div className="relative">
-                  <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.4)" }}>Your role</label>
+                  <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.62)" }}>Your role</label>
                   <input
                     value={role}
                     onChange={e => setRole(e.target.value)}
                     onFocus={e => { setShowRoles(true); e.currentTarget.style.borderColor = "#C9A96E"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(201,169,110,0.12)"; }}
                     onBlur={e => { setTimeout(() => setShowRoles(false), 160); e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.boxShadow = "none"; }}
                     placeholder="Head Chef, Sous Chef..."
-                    className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/15"
+                    className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/60"
                     style={{ background: "rgba(255,255,255,0.05)", border: "1.5px solid rgba(255,255,255,0.1)", color: "white" }}
                   />
                   {showRoles && filteredRoles.length > 0 && (
@@ -855,13 +855,13 @@ export default function Onboarding() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.4)" }}>Restaurant / venue</label>
+                  <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.62)" }}>Restaurant / venue</label>
                   <input
                     value={restaurant}
                     onChange={e => setRestaurant(e.target.value)}
                     onKeyDown={e => e.key === "Enter" && goStep1()}
                     placeholder="Noma, Copenhagen"
-                    className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/15"
+                    className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/60"
                     style={{ background: "rgba(255,255,255,0.05)", border: "1.5px solid rgba(255,255,255,0.1)", color: "white" }}
                     onFocus={e => { e.currentTarget.style.borderColor = "#C9A96E"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(201,169,110,0.12)"; }}
                     onBlur={e  => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.boxShadow = "none"; }}
@@ -869,18 +869,18 @@ export default function Onboarding() {
                 </div>
 
                 <div>
-                  <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.4)" }}>Your city</label>
+                  <label className="text-xs font-medium mb-1.5 block" style={{ color: "rgba(255,255,255,0.62)" }}>Your city</label>
                   <input
                     value={city}
                     onChange={e => setCity(e.target.value)}
                     onKeyDown={e => e.key === "Enter" && goStep1()}
                     placeholder="London, New York, Lagos..."
-                    className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/15"
+                    className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all placeholder:text-white/60"
                     style={{ background: "rgba(255,255,255,0.05)", border: "1.5px solid rgba(255,255,255,0.1)", color: "white" }}
                     onFocus={e => { e.currentTarget.style.borderColor = "#C9A96E"; e.currentTarget.style.boxShadow = "0 0 0 3px rgba(201,169,110,0.12)"; }}
                     onBlur={e  => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.boxShadow = "none"; }}
                   />
-                  <p className="text-xs mt-1.5" style={{ color: "rgba(255,255,255,0.2)" }}>Creates a public page for chefs in your city</p>
+                  <p className="text-xs mt-1.5" style={{ color: "rgba(255,255,255,0.62)" }}>Creates a public page for chefs in your city</p>
                 </div>
               </div>
 
@@ -906,7 +906,7 @@ export default function Onboarding() {
               <h1 className="text-white font-semibold leading-tight mb-2" style={{ fontSize: "clamp(1.7rem,3vw,2.2rem)", letterSpacing: "-0.03em" }}>
                 What&apos;s your<br />cuisine?
               </h1>
-              <p className="text-sm mb-6" style={{ color: "rgba(255,255,255,0.35)" }}>Pick up to 3. Helps diners find you.</p>
+              <p className="text-sm mb-6" style={{ color: "rgba(255,255,255,0.62)" }}>Pick up to 3. Helps diners find you.</p>
 
               <div className="flex flex-wrap gap-2 mb-8">
                 {CUISINES.map(c => {
@@ -928,7 +928,7 @@ export default function Onboarding() {
               </div>
 
               {selectedCuisines.length > 0 && (
-                <p className="text-xs mb-4" style={{ color: "rgba(255,255,255,0.25)" }}>
+                <p className="text-xs mb-4" style={{ color: "rgba(255,255,255,0.62)" }}>
                   {selectedCuisines.length}/3 selected
                 </p>
               )}
@@ -936,7 +936,7 @@ export default function Onboarding() {
               <div className="flex gap-3">
                 <button onClick={() => setStep(3)}
                   className="flex-[0.5] py-3.5 rounded-2xl text-sm font-medium border transition-all"
-                  style={{ borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.3)" }}
+                  style={{ borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.62)" }}
                 >
                   Skip
                 </button>
@@ -961,7 +961,7 @@ export default function Onboarding() {
               <h1 className="text-white font-semibold leading-tight mb-2" style={{ fontSize: "clamp(1.7rem,3vw,2.2rem)", letterSpacing: "-0.03em" }}>
                 Put a face<br />to the food.
               </h1>
-              <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.35)" }}>
+              <p className="text-sm mb-8" style={{ color: "rgba(255,255,255,0.62)" }}>
                 Profiles with a photo get <span className="font-semibold text-white/70">3x more tips</span>. You can skip and add later.
               </p>
 
@@ -984,13 +984,13 @@ export default function Onboarding() {
                   ) : avatarUploading ? (
                     <div className="flex flex-col items-center gap-3">
                       <div className="w-8 h-8 rounded-full border-2 border-amber-400 border-t-transparent animate-spin" />
-                      <p className="text-sm" style={{ color: "rgba(255,255,255,0.4)" }}>Uploading...</p>
+                      <p className="text-sm" style={{ color: "rgba(255,255,255,0.62)" }}>Uploading...</p>
                     </div>
                   ) : (
                     <div className="flex flex-col items-center gap-3 group-hover:scale-105 transition-transform">
                       <div className="w-14 h-14 rounded-2xl flex items-center justify-center text-2xl" style={{ background: "rgba(201,169,110,0.12)" }}>📸</div>
                       <p className="text-white text-sm font-medium">Drop your chef photo here</p>
-                      <p className="text-xs" style={{ color: "rgba(255,255,255,0.2)" }}>or click to browse · JPG, PNG, HEIC</p>
+                      <p className="text-xs" style={{ color: "rgba(255,255,255,0.62)" }}>or click to browse · JPG, PNG, HEIC</p>
                     </div>
                   )}
                 </div>
@@ -1002,7 +1002,7 @@ export default function Onboarding() {
               <div className="flex gap-3 mt-5">
                 <button onClick={() => setStep(4)}
                   className="flex-1 py-3.5 rounded-2xl text-sm font-medium border transition-all"
-                  style={{ borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.4)" }}
+                  style={{ borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.62)" }}
                 >
                   Skip for now
                 </button>
@@ -1030,7 +1030,7 @@ export default function Onboarding() {
               <h1 className="text-white font-semibold leading-tight mb-2" style={{ fontSize: "clamp(1.7rem,3vw,2.2rem)", letterSpacing: "-0.03em" }}>
                 Every great chef<br />has a secret.
               </h1>
-              <p className="text-sm mb-6" style={{ color: "rgba(255,255,255,0.35)" }}>
+              <p className="text-sm mb-6" style={{ color: "rgba(255,255,255,0.62)" }}>
                 Share something exclusive with supporters who tip you. They see it the moment their payment goes through.
               </p>
 
@@ -1055,7 +1055,7 @@ export default function Onboarding() {
                 onChange={e => setSecretContent(e.target.value)}
                 placeholder={SECRET_TYPES.find(t => t.id === secretType)?.placeholder ?? ""}
                 rows={5}
-                className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all resize-none leading-relaxed placeholder:text-white/15"
+                className="w-full px-4 py-3.5 rounded-2xl text-sm outline-none transition-all resize-none leading-relaxed placeholder:text-white/60"
                 style={{
                   background: "rgba(255,255,255,0.04)",
                   border:     "1.5px solid rgba(255,255,255,0.1)",
@@ -1065,12 +1065,12 @@ export default function Onboarding() {
                 onBlur={e  => { e.currentTarget.style.borderColor = "rgba(255,255,255,0.1)"; e.currentTarget.style.boxShadow = "none"; }}
               />
 
-              <p className="text-xs mt-2 mb-5" style={{ color: "rgba(255,255,255,0.2)" }}>Tippers see this after their tip completes. Edit any time in Settings.</p>
+              <p className="text-xs mt-2 mb-5" style={{ color: "rgba(255,255,255,0.62)" }}>Tippers see this after their tip completes. Edit any time in Settings.</p>
 
               <div className="flex gap-3">
                 <button onClick={goStep4Done}
                   className="flex-[0.55] py-3.5 rounded-2xl text-sm font-medium border transition-all"
-                  style={{ borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.3)" }}
+                  style={{ borderColor: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.62)" }}
                 >
                   Skip
                 </button>
@@ -1094,7 +1094,7 @@ export default function Onboarding() {
       >
         <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse at 50% 60%, rgba(201,169,110,0.08), transparent 70%)" }} />
         <div className="relative z-10 flex flex-col items-center">
-          <p className="text-xs tracking-widest uppercase mb-8" style={{ color: "rgba(255,255,255,0.2)" }}>
+          <p className="text-xs tracking-widest uppercase mb-8" style={{ color: "rgba(255,255,255,0.62)" }}>
             {step === 4 ? "What tippers unlock" : "Live preview"}
           </p>
           {step <= 3 && (
@@ -1103,7 +1103,7 @@ export default function Onboarding() {
           {step === 4 && (
             <SecretPreview secretType={secretType} secretContent={secretContent} firstName={firstName} />
           )}
-          <p className="text-xs mt-8" style={{ color: "rgba(255,255,255,0.1)" }}>tipachef.com/{chef.slug}</p>
+          <p className="text-xs mt-8" style={{ color: "rgba(255,255,255,0.62)" }}>tipachef.com/{chef.slug}</p>
         </div>
       </div>
     </div>

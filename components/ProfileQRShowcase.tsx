@@ -87,7 +87,7 @@ export default function ProfileQRShowcase() {
               Your QR code.
             </em>
           </h2>
-          <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.95rem", color: "rgba(250,248,244,0.4)", marginTop: "0.75rem" }}>
+          <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "0.95rem", color: "rgba(250,248,244,0.62)", marginTop: "0.75rem" }}>
             One profile. One code. Diners scan. Tips land directly with you.
           </p>
         </div>
@@ -160,10 +160,10 @@ export default function ProfileQRShowcase() {
                   <p style={{ fontFamily: "Georgia,serif", fontStyle: "italic", fontSize: "22px", fontWeight: 500, color: "#C9A96E", margin: "0 0 4px" }}>
                     {CHEF.name}
                   </p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(255,255,255,0.5)", margin: "0 0 10px" }}>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(255,255,255,0.62)", margin: "0 0 10px" }}>
                     {CHEF.role}
                   </p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "rgba(255,255,255,0.38)", margin: "0 0 14px", lineHeight: 1.6 }}>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "11px", color: "rgba(255,255,255,0.62)", margin: "0 0 14px", lineHeight: 1.6 }}>
                     {CHEF.bio}
                   </p>
 
@@ -264,7 +264,7 @@ export default function ProfileQRShowcase() {
                   <p style={{ fontFamily: "Georgia,serif", fontStyle: "italic", fontSize: "16px", color: "#C9A96E", margin: "0 0 2px", fontWeight: 500 }}>
                     {CHEF.name}
                   </p>
-                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(250,248,244,0.3)", margin: 0, letterSpacing: "0.04em" }}>
+                  <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(250,248,244,0.62)", margin: 0, letterSpacing: "0.04em" }}>
                     tipachef.com/{CHEF.slug}
                   </p>
                 </div>
@@ -282,7 +282,7 @@ export default function ProfileQRShowcase() {
                   }}
                 >
                   <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4ade80", boxShadow: "0 0 6px rgba(74,222,128,0.7)", animation: "pulse 2s infinite" }} />
-                  <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(255,255,255,0.35)", letterSpacing: "0.04em" }}>
+                  <span style={{ fontFamily: "-apple-system,system-ui", fontSize: "10px", color: "rgba(255,255,255,0.7)", letterSpacing: "0.04em" }}>
                     Scan to tip · No app needed
                   </span>
                 </div>
@@ -293,11 +293,11 @@ export default function ProfileQRShowcase() {
                 {[
                   { icon: "⚡", text: "QR ready the moment you sign up" },
                   { icon: "🖨️", text: "Print-ready hi-res PNG included" },
-                  { icon: "💸", text: "Keep 95% before Stripe processing fees" },
+                  { icon: "💸", text: "Keep 95% of every tip" },
                 ].map((b) => (
                   <div key={b.text} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                     <span style={{ fontSize: "14px", flexShrink: 0 }}>{b.icon}</span>
-                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.45)", margin: 0, lineHeight: 1.5 }}>
+                    <p style={{ fontFamily: "-apple-system,system-ui", fontSize: "12px", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.5 }}>
                       {b.text}
                     </p>
                   </div>

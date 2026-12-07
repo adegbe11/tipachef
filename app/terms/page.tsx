@@ -39,7 +39,7 @@ export default function TermsPage() {
         <h1 className="font-sans font-semibold text-graphite mb-2" style={{ fontSize: "2rem", letterSpacing: "-0.02em" }}>
           Terms of Service
         </h1>
-        <p className="font-sans text-sm mb-12" style={{ color: "#999" }}>
+        <p className="font-sans text-sm mb-12" style={{ color: "#6b6b6b" }}>
           Last updated: 1 May 2026
         </p>
 
@@ -83,7 +83,7 @@ export default function TermsPage() {
           <p>
             Creating a chef profile is free. There are no monthly fees. A platform fee of 5% is deducted
             from tips processed through Stripe Connect when a chef has connected their Stripe account.
-            Stripe&apos;s own processing fees also apply and are shown at checkout.
+            Stripe&apos;s card processing fees are paid by Tip a Chef out of its 5% fee.
           </p>
           <p>
             Tips sent to chefs who have not yet connected a Stripe account will be held according to
@@ -148,7 +148,7 @@ export default function TermsPage() {
         </Section>
 
         <div className="pt-8">
-          <p className="font-sans text-sm" style={{ color: "#999" }}>
+          <p className="font-sans text-sm" style={{ color: "#6b6b6b" }}>
             Questions about these terms? Email us at{" "}
             <a href="mailto:hello@tipachef.com" className="underline hover:text-graphite transition-colors">
               hello@tipachef.com

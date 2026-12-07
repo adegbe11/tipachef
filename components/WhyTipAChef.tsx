@@ -80,15 +80,15 @@ export default function WhyTipAChef() {
             <table className="w-full min-w-[520px]">
               <thead>
                 <tr className="border-b border-white/5">
-                  <th className="text-left px-6 py-4 font-sans text-ivory/35 text-xs font-normal tracking-wide w-1/2">Feature</th>
+                  <th className="text-left px-6 py-4 font-sans text-ivory/60 text-xs font-normal tracking-wide w-1/2">Feature</th>
                   <th className="px-4 py-4 text-center">
                     <span className="font-sans text-ember text-xs font-semibold">Tip a Chef</span>
                   </th>
                   <th className="px-4 py-4 text-center">
-                    <span className="font-sans text-ivory/35 text-xs">Buy Me a Coffee</span>
+                    <span className="font-sans text-ivory/60 text-xs">Buy Me a Coffee</span>
                   </th>
                   <th className="px-4 py-4 text-center">
-                    <span className="font-sans text-ivory/35 text-xs">Patreon</span>
+                    <span className="font-sans text-ivory/60 text-xs">Patreon</span>
                   </th>
                 </tr>
               </thead>

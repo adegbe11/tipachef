@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import YouTubeLite from "@/components/YouTubeLite";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -70,7 +71,7 @@ export default function TutorialPage() {
             <p style={{
               fontFamily: "-apple-system, system-ui",
               fontSize: "16px",
-              color: "rgba(250,248,244,0.45)",
+              color: "rgba(250,248,244,0.62)",
               lineHeight: 1.7,
               marginBottom: "36px",
               maxWidth: "520px",
@@ -131,19 +132,7 @@ export default function TutorialPage() {
                 "0 40px 80px rgba(0,0,0,0.7), " +
                 "inset 0 1px 0 rgba(255,255,255,0.05)",
             }}>
-              <div style={{ position: "relative", paddingBottom: "51.54%", height: 0 }}>
-                <iframe
-                  src="https://www.youtube.com/embed/addTwea4JFc?rel=0&modestbranding=1&color=white"
-                  title="Tip a Chef Tutorial | How to Setup & Use Tip a Chef to Get Donations"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  style={{
-                    position: "absolute", top: 0, left: 0,
-                    width: "100%", height: "100%",
-                    border: "none",
-                  }}
-                />
-              </div>
+              <YouTubeLite id="addTwea4JFc" title="Tip a Chef Tutorial | How to Setup & Use Tip a Chef to Get Donations" />
             </div>
           </div>
         </section>
@@ -201,7 +190,7 @@ export default function TutorialPage() {
                     </p>
                     <p style={{
                       fontFamily: "-apple-system, system-ui",
-                      fontSize: "13px", color: "rgba(250,248,244,0.35)",
+                      fontSize: "13px", color: "rgba(250,248,244,0.62)",
                       margin: 0, lineHeight: 1.6,
                     }}>
                       {s.desc}
@@ -247,7 +236,7 @@ export default function TutorialPage() {
                   <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13.5px", fontWeight: 700, color: "rgba(250,248,244,0.85)", margin: "0 0 7px" }}>
                     {f.q}
                   </p>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "rgba(250,248,244,0.35)", margin: 0, lineHeight: 1.6 }}>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.6 }}>
                     {f.a}
                   </p>
                 </div>
@@ -269,7 +258,7 @@ export default function TutorialPage() {
             </h2>
             <p style={{
               fontFamily: "-apple-system, system-ui",
-              fontSize: "15px", color: "rgba(250,248,244,0.4)",
+              fontSize: "15px", color: "rgba(250,248,244,0.62)",
               marginBottom: "32px", lineHeight: 1.6,
             }}>
               Your page is free. Setup takes under 10 minutes. Your first tip could come today.

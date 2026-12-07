@@ -92,7 +92,7 @@ export default function Navbar() {
             <div className="relative w-9 h-9 flex-shrink-0">
               <Image
                 src="/tipchef-logo.png"
-                alt="Tip a Chef"
+                alt=""
                 width={36}
                 height={36}
                 className="rounded-xl group-hover:scale-105 transition-transform duration-300"
@@ -140,7 +140,7 @@ export default function Navbar() {
                 strokeWidth="2"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className={`flex-shrink-0 transition-colors duration-300 ${searchOpen ? "text-ember" : "text-ivory/35"}`}
+                className={`flex-shrink-0 transition-colors duration-300 ${searchOpen ? "text-ember" : "text-ivory/60"}`}
               >
                 <circle cx="11" cy="11" r="8" />
                 <line x1="21" y1="21" x2="16.65" y2="16.65" />
@@ -156,12 +156,12 @@ export default function Navbar() {
                   if (e.key === "Escape") { setSearchOpen(false); setQuery(""); }
                 }}
                 placeholder="Search chefs & restaurants..."
-                className="flex-1 bg-transparent text-sm font-sans text-ivory placeholder:text-ivory/30 outline-none min-w-0"
+                className="flex-1 bg-transparent text-sm font-sans text-ivory placeholder:text-ivory/60 outline-none min-w-0"
               />
               {query && (
                 <button
                   onClick={(e) => { e.stopPropagation(); setQuery(""); inputRef.current?.focus(); }}
-                  className="flex-shrink-0 text-ivory/30 hover:text-ivory/70 transition-colors"
+                  className="flex-shrink-0 text-ivory/60 hover:text-ivory/70 transition-colors"
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
                     <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
@@ -175,7 +175,7 @@ export default function Navbar() {
               <div className="absolute top-full left-0 right-0 mt-2 glass-dark rounded-2xl overflow-hidden shadow-2xl border border-white/8 z-50">
                 {query === "" && (
                   <div className="px-4 pt-3 pb-1">
-                    <span className="eyebrow text-ivory/25" style={{ fontSize: "0.6rem" }}>Suggested</span>
+                    <span className="eyebrow text-ivory/60" style={{ fontSize: "0.6rem" }}>Suggested</span>
                   </div>
                 )}
                 {filtered.length > 0 ? (
@@ -201,9 +201,9 @@ export default function Navbar() {
                           </div>
                           <div className="flex-1 min-w-0">
                             <p className="text-sm font-sans text-ivory font-medium truncate group-hover:text-ember transition-colors duration-200">{s.name}</p>
-                            <p className="text-xs font-sans text-ivory/35 truncate">{s.sub}</p>
+                            <p className="text-xs font-sans text-ivory/60 truncate">{s.sub}</p>
                           </div>
-                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ivory/20 group-hover:text-ember/60 transition-colors flex-shrink-0">
+                          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-ivory/60 group-hover:text-ember/60 transition-colors flex-shrink-0">
                             <path d="M5 12h14M12 5l7 7-7 7"/>
                           </svg>
                         </button>
@@ -212,12 +212,12 @@ export default function Navbar() {
                   </ul>
                 ) : (
                   <div className="px-4 py-6 text-center">
-                    <p className="font-sans text-ivory/40 text-sm">No results for &ldquo;{query}&rdquo;</p>
+                    <p className="font-sans text-ivory/60 text-sm">No results for &ldquo;{query}&rdquo;</p>
                   </div>
                 )}
                 <div className="border-t border-white/5 px-4 py-2.5 flex items-center justify-between">
-                  <span className="text-xs font-sans text-ivory/25">Press Enter to search</span>
-                  <kbd className="text-xs font-sans text-ivory/25 glass px-1.5 py-0.5 rounded">Esc</kbd>
+                  <span className="text-xs font-sans text-ivory/60">Press Enter to search</span>
+                  <kbd className="text-xs font-sans text-ivory/60 glass px-1.5 py-0.5 rounded">Esc</kbd>
                 </div>
               </div>
             )}
@@ -280,7 +280,7 @@ export default function Navbar() {
                   if (e.key === "Enter") goSearch(query);
                 }}
                 placeholder="Search chefs & restaurants..."
-                className="flex-1 bg-transparent text-sm font-sans text-ivory placeholder:text-ivory/30 outline-none"
+                className="flex-1 bg-transparent text-sm font-sans text-ivory placeholder:text-ivory/60 outline-none"
               />
             </div>
           </div>

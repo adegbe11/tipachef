@@ -51,7 +51,7 @@ export default function ComparisonTable() {
           Built for chefs.{" "}
           <span className="text-ember-gradient italic">Not content creators.</span>
         </h2>
-        <p className="font-sans text-ivory/40 text-base mb-14 max-w-md">
+        <p className="font-sans text-ivory/60 text-base mb-14 max-w-md">
           Patreon and Buy Me a Coffee were built for YouTubers. We were built for the pass.
         </p>
 

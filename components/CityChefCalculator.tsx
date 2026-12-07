@@ -65,7 +65,7 @@ export default function CityChefCalculator({ cityName, currencySymbol, perGuest 
   const labelRow: React.CSSProperties = {
     display: "flex", justifyContent: "space-between",
     fontFamily: "-apple-system, system-ui", fontSize: "12px", fontWeight: 700,
-    color: "#888888", marginBottom: "8px", textTransform: "uppercase", letterSpacing: "0.04em",
+    color: "#6b6b6b", marginBottom: "8px", textTransform: "uppercase", letterSpacing: "0.04em",
   };
 
   return (
@@ -79,7 +79,7 @@ export default function CityChefCalculator({ cityName, currencySymbol, perGuest 
       {/* Live estimate header */}
       <div style={{ position: "relative", overflow: "hidden", background: "linear-gradient(135deg,#1a1208 0%,#2a1d0c 100%)", color: "#F4E3C1", padding: "22px 26px" }}>
         <div aria-hidden style={{ position: "absolute", right: "-40px", top: "-40px", width: "150px", height: "150px", borderRadius: "50%", background: "radial-gradient(circle,rgba(201,169,110,0.35),transparent 70%)" }} />
-        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#C9A96E", margin: "0 0 4px" }}>
+        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.14em", textTransform: "uppercase", color: "#8A6A2E", margin: "0 0 4px" }}>
           Estimated cost · {cityName}
         </p>
         <p style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "2.6rem", fontWeight: 600, lineHeight: 1.05, margin: 0 }}>
@@ -93,12 +93,12 @@ export default function CityChefCalculator({ cityName, currencySymbol, perGuest 
       {/* Controls */}
       <div style={{ padding: "22px 26px" }}>
         <div style={{ marginBottom: "18px" }}>
-          <div style={labelRow}><span>Guests</span><span style={{ color: "#B8934A", fontWeight: 700 }}>{guests}</span></div>
-          <input className="cc-range" type="range" min={2} max={20} value={guests} onChange={(e) => setGuests(+e.target.value)} />
+          <div style={labelRow}><span>Guests</span><span style={{ color: "#8A6A2E", fontWeight: 700 }}>{guests}</span></div>
+          <input className="cc-range" type="range" aria-label="Guests" min={2} max={20} value={guests} onChange={(e) => setGuests(+e.target.value)} />
         </div>
         <div style={{ marginBottom: "18px" }}>
-          <div style={labelRow}><span>Courses</span><span style={{ color: "#B8934A", fontWeight: 700 }}>{courses}</span></div>
-          <input className="cc-range" type="range" min={1} max={7} value={courses} onChange={(e) => setCourses(+e.target.value)} />
+          <div style={labelRow}><span>Courses</span><span style={{ color: "#8A6A2E", fontWeight: 700 }}>{courses}</span></div>
+          <input className="cc-range" type="range" aria-label="Courses" min={1} max={7} value={courses} onChange={(e) => setCourses(+e.target.value)} />
         </div>
         <div style={{ marginBottom: "18px" }}>
           <div style={labelRow}><span>Cuisine</span></div>
@@ -121,7 +121,7 @@ export default function CityChefCalculator({ cityName, currencySymbol, perGuest 
 
         {/* Tip sub-calculator */}
         <div style={{ background: "#FBF7EE", borderRadius: "14px", padding: "16px 18px" }}>
-          <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#999", margin: "0 0 10px" }}>
+          <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b6b6b", margin: "0 0 10px" }}>
             Tip calculator
           </p>
           <div style={{ display: "flex", gap: "6px", marginBottom: "12px" }}>
@@ -136,28 +136,28 @@ export default function CityChefCalculator({ cityName, currencySymbol, perGuest 
             <span>Tip ({tipPct}%)</span><span style={{ fontWeight: 600 }}>{fmt(tip)}</span>
           </div>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderTop: "1px dashed #e0d4ba", paddingTop: "10px", marginTop: "4px", fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.25rem" }}>
-            <span>Total</span><span style={{ color: "#B8934A", fontWeight: 600 }}>{fmt(total)}</span>
+            <span>Total</span><span style={{ color: "#8A6A2E", fontWeight: 600 }}>{fmt(total)}</span>
           </div>
         </div>
 
         <a href="#chefs" style={{ display: "block", textAlign: "center", marginTop: "16px", background: "linear-gradient(135deg,#D4B878 0%,#C9A96E 55%,#B8934A 100%)", color: "#1a1208", borderRadius: "100px", padding: "13px", textDecoration: "none", fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 700, boxShadow: "0 8px 24px rgba(201,169,110,0.3)" }}>
           Browse chefs in {cityName} at this price →
         </a>
-        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11.5px", color: "#aaa", textAlign: "center", margin: "10px 0 0" }}>
+        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11.5px", color: "#6b6b6b", textAlign: "center", margin: "10px 0 0" }}>
           Estimate only, based on local market rates. Your chef sets the final price.
         </p>
       </div>
 
       {/* Cost by party size */}
       <div style={{ borderTop: "1px solid #f0ead9", padding: "18px 26px 22px", background: "#FCFBF8" }}>
-        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#999", margin: "0 0 12px" }}>
+        <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 700, letterSpacing: "0.1em", textTransform: "uppercase", color: "#6b6b6b", margin: "0 0 12px" }}>
           {cityName} cost by party size ({courses}-course)
         </p>
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "8px 24px" }}>
           {convRows.map((g) => (
             <div key={g} style={{ display: "flex", justifyContent: "space-between", fontFamily: "-apple-system, system-ui", fontSize: "13px", padding: "5px 0", borderBottom: "1px solid #f3eeDF" }}>
-              <span style={{ color: "#888" }}>{g} guests</span>
-              <span style={{ fontWeight: 600, color: "#B8934A" }}>{fmt(priceOf(perGuest, g, courses, cm, sb))}</span>
+              <span style={{ color: "#6b6b6b" }}>{g} guests</span>
+              <span style={{ fontWeight: 600, color: "#8A6A2E" }}>{fmt(priceOf(perGuest, g, courses, cm, sb))}</span>
             </div>
           ))}
         </div>

@@ -213,7 +213,7 @@ export default function AboutPage() {
               <div className="founder-sig mb-3">Collins Asein</div>
               <p
                 className="font-sans font-light"
-                style={{ fontSize: "0.8rem", color: "#aaaaaa", letterSpacing: "0.02em" }}
+                style={{ fontSize: "0.8rem", color: "#6b6b6b", letterSpacing: "0.02em" }}
               >
                 Founder, Tip a Chef
               </p>
@@ -233,7 +233,7 @@ export default function AboutPage() {
             </p>
             <p
               className="font-sans uppercase tracking-widest"
-              style={{ fontSize: "0.7rem", color: "#999999" }}
+              style={{ fontSize: "0.7rem", color: "#6b6b6b" }}
             >
               Dimitri K. · Head Chef, Athens
             </p>
@@ -259,7 +259,7 @@ export default function AboutPage() {
                 },
                 {
                   title: "Radical transparency.",
-                  body: "You see exactly what you pay and exactly where it goes. We charge a small platform fee to keep the lights on — and we show it to you before every transaction.",
+                  body: "You see exactly what you pay and exactly where it goes. We keep 5% to run the platform and cover card fees, and we show it before you pay.",
                 },
                 {
                   title: "Real humans only.",
@@ -299,7 +299,7 @@ export default function AboutPage() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
               {[
                 { value: "Every", label: "Country" },
-                { value: "95%",   label: "To the chef before Stripe fees" },
+                { value: "95%",   label: "To the chef" },
                 { value: "2 min", label: "To go live" },
                 { value: "Free",  label: "To join" },
               ].map((s) => (
@@ -312,7 +312,7 @@ export default function AboutPage() {
                   </p>
                   <p
                     className="font-sans font-light"
-                    style={{ fontSize: "0.8rem", color: "#999999" }}
+                    style={{ fontSize: "0.8rem", color: "#6b6b6b" }}
                   >
                     {s.label}
                   </p>

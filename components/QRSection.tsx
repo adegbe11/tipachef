@@ -186,7 +186,7 @@ export default function QRSection() {
                     style={{
                       fontFamily: "-apple-system,system-ui",
                       fontSize: "10.5px",
-                      color: "rgba(250,248,244,0.38)",
+                      color: "rgba(250,248,244,0.62)",
                       margin: 0,
                       overflow: "hidden",
                       whiteSpace: "nowrap",
@@ -207,12 +207,12 @@ export default function QRSection() {
                       animation: "pulse 2s infinite",
                     }}
                   />
-                  <span style={{ fontSize: "9px", fontFamily: "-apple-system,system-ui", color: "rgba(255,255,255,0.3)", letterSpacing: "0.03em" }}>DEMO</span>
+                  <span style={{ fontSize: "9px", fontFamily: "-apple-system,system-ui", color: "rgba(255,255,255,0.62)", letterSpacing: "0.03em" }}>DEMO</span>
                 </div>
               </button>
 
               {/* Subtle bottom hint */}
-              <p style={{ textAlign: "center", fontFamily: "-apple-system,system-ui", fontSize: "9px", color: "rgba(255,255,255,0.15)", marginTop: "10px", letterSpacing: "0.04em" }}>
+              <p style={{ textAlign: "center", fontFamily: "-apple-system,system-ui", fontSize: "9px", color: "rgba(255,255,255,0.62)", marginTop: "10px", letterSpacing: "0.04em" }}>
                 🔒 Secured by Stripe · No app needed
               </p>
             </div>
@@ -231,7 +231,7 @@ export default function QRSection() {
             In your bio.<br />
             <span className="text-ember-gradient italic">Everywhere.</span>
           </h2>
-          <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light mb-10 max-w-sm">
+          <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light mb-10 max-w-sm">
             We generate your QR code instantly. Your restaurant prints it on the
             menu. Diners scan and tip in seconds.
           </p>
@@ -257,7 +257,7 @@ export default function QRSection() {
                 </span>
                 <div>
                   <p className="font-sans text-ivory/80 text-sm font-semibold mb-0.5">{f.title}</p>
-                  <p className="font-sans text-ivory/35 text-xs leading-relaxed">{f.desc}</p>
+                  <p className="font-sans text-ivory/60 text-xs leading-relaxed">{f.desc}</p>
                 </div>
               </div>
             ))}

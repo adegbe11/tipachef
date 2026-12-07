@@ -23,10 +23,12 @@ export function cityTier(population: number): CityTier {
 // rank. (GSC confirmed: dumping all 34k pages just produced 34k "Discovered,
 // currently not indexed". Refocusing helps the best pages get indexed faster.)
 // Re-open the full tail by returning true here once the domain has authority.
+// December 2026: Tier A (100K to 1M) moved to noindex. GSC showed 15K pages
+// "Crawled, currently not indexed" and indexed city pages stuck at position
+// 70 to 90; thousands of near-identical pages were diluting the strong ones.
 export function shouldIndexCity(city: AllCity, curated: boolean): boolean {
   if (curated) return true;
-  const t = cityTier(city.population);
-  return t === "S" || t === "A";
+  return cityTier(city.population) === "S";
 }
 
 export function robotsForCity(city: AllCity, curated: boolean): string {

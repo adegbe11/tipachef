@@ -515,7 +515,7 @@ export const BLOG_POSTS_3: BlogPost[] = [
       { q: "Can any chef receive direct fan payments?", a: "Yes. Any chef can create a Tip a Chef profile and share it. There is no requirement to be famous, independent, or at a specific tier of kitchen." },
       { q: "Does the restaurant owner see the tips the chef receives?", a: "Tips received through Tip a Chef go directly to the chef's connected account. They are separate from the restaurant's financial operations." },
       { q: "Is this legal?", a: "Yes. Direct tips to an individual are standard practice in many industries. Platforms like Tip a Chef are built to handle payments in compliance with relevant financial regulations." },
-      { q: "What percentage does Tip a Chef take?", a: "Tip a Chef takes a small processing fee, similar to other payment platforms. The majority of each tip goes directly to the chef." },
+      { q: "What percentage does Tip a Chef take?", a: "Tip a Chef takes 5% and pays the card fees out of it. The chef keeps 95% of every tip." },
     ],
     relatedSlugs: ["creator-economy-comes-to-the-kitchen", "patreon-for-chefs", "buy-me-a-coffee-for-chefs", "how-to-set-up-chef-profile-tip-a-chef"],
   },

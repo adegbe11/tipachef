@@ -65,7 +65,7 @@ export default function TipTiers() {
           Give diners a reason to{" "}
           <span className="text-ember-gradient italic">tip more.</span>
         </h2>
-        <p className="font-sans text-ivory/45 text-base mb-12 max-w-xl">
+        <p className="font-sans text-ivory/60 text-base mb-12 max-w-xl">
           Set custom perks for each tip level. A recipe PDF, a cook-along invite, a personal shoutout — turn a one-time tip into a real relationship.
         </p>
 
@@ -92,7 +92,7 @@ export default function TipTiers() {
 
               <div>
                 <p className="font-display text-ember text-3xl font-light">{t.amount}</p>
-                <p className="font-sans text-ivory/50 text-xs mt-1">{t.label}</p>
+                <p className="font-sans text-ivory/60 text-xs mt-1">{t.label}</p>
               </div>
 
               <ul className="space-y-2 flex-1">
@@ -109,8 +109,8 @@ export default function TipTiers() {
           ))}
         </div>
 
-        <p className="text-center font-sans text-ivory/30 text-sm mt-8">
-          You set the perks. Diners choose what feels right. You keep 95% before Stripe processing fees.
+        <p className="text-center font-sans text-ivory/60 text-sm mt-8">
+          You set the perks. Diners choose what feels right. You keep 95%.
         </p>
       </div>
     </section>

@@ -132,7 +132,7 @@ export default function LiveTipFeed() {
               fontFamily:  "Georgia,'Times New Roman',serif",
               fontStyle:   "italic",
               fontSize:    "11px",
-              color:       "rgba(250,248,244,0.38)",
+              color:       "rgba(250,248,244,0.62)",
               margin:      0,
               overflow:    "hidden",
               whiteSpace:  "nowrap",
@@ -163,7 +163,7 @@ export default function LiveTipFeed() {
                   animation:"pulse 2s infinite",
                 }}
               />
-              <span style={{ fontFamily:"-apple-system,system-ui", fontSize:"9px", color:"rgba(255,255,255,0.3)", letterSpacing:"0.04em" }}>
+              <span style={{ fontFamily:"-apple-system,system-ui", fontSize:"9px", color:"rgba(255,255,255,0.62)", letterSpacing:"0.04em" }}>
                 LIVE · {tip.table}
               </span>
             </div>

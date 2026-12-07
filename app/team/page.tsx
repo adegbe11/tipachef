@@ -26,7 +26,7 @@ const STANDARDS = [
   },
   {
     title: "Honest about our fees",
-    body: "Chefs keep 95% of every tip; Tip a Chef takes a 5% platform fee, and Stripe's processing fees apply. We state this everywhere money is discussed.",
+    body: "Chefs keep 95% of every tip. Tip a Chef takes 5% and pays the card fees out of it. We state this everywhere money is discussed.",
   },
 ];
 
@@ -43,7 +43,7 @@ export default function TeamPage() {
             <h1 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(2.4rem, 6vw, 4rem)", fontWeight: 400, color: "#FAF8F4", letterSpacing: "-0.02em", margin: "0 0 16px" }}>
               How we research our guides
             </h1>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "16px", color: "rgba(250,248,244,0.45)", lineHeight: 1.7, maxWidth: "560px", marginBottom: "48px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "16px", color: "rgba(250,248,244,0.62)", lineHeight: 1.7, maxWidth: "560px", marginBottom: "48px" }}>
               {EDITORIAL_TEAM.bio}
             </p>
 
@@ -51,12 +51,12 @@ export default function TeamPage() {
               {STANDARDS.map((s) => (
                 <div key={s.title} style={{ background: "rgba(255,255,255,0.025)", border: "1px solid rgba(255,255,255,0.06)", borderRadius: "20px", padding: "22px 24px" }}>
                   <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "15px", fontWeight: 700, color: "#FAF8F4", margin: "0 0 8px" }}>{s.title}</p>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13.5px", color: "rgba(250,248,244,0.45)", margin: 0, lineHeight: 1.6 }}>{s.body}</p>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13.5px", color: "rgba(250,248,244,0.62)", margin: 0, lineHeight: 1.6 }}>{s.body}</p>
                 </div>
               ))}
             </div>
 
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "rgba(250,248,244,0.4)", lineHeight: 1.7, marginTop: "40px" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "rgba(250,248,244,0.62)", lineHeight: 1.7, marginTop: "40px" }}>
               Spotted something out of date?{" "}
               <Link href="/contact" style={{ color: "#C9A96E", textDecoration: "none", fontWeight: 600 }}>
                 Tell us

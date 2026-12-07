@@ -64,7 +64,7 @@ export default function LiveDemo() {
             Your story.<br />
             <span className="text-ember-gradient italic">Your link.</span>
           </h2>
-          <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light mb-8 max-w-sm">
+          <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light mb-8 max-w-sm">
             Build your chef profile in 2 minutes. Add your photo, cuisine, and story.
             Share it everywhere. Your page lives at tipachef.com/yourname.
           </p>
@@ -184,7 +184,7 @@ export default function LiveDemo() {
                   {/* Stars top-right */}
                   <div style={{ display:"flex", alignItems:"center", gap:"2px", marginTop:"36px" }}>
                     {[1,2,3,4,5].map(s => <StarFilled key={s}/>)}
-                    <span style={{ fontSize:"9px", fontFamily:"-apple-system,system-ui", color:"rgba(255,255,255,0.35)", marginLeft:"3px" }}>4.9</span>
+                    <span style={{ fontSize:"9px", fontFamily:"-apple-system,system-ui", color:"rgba(255,255,255,0.62)", marginLeft:"3px" }}>4.9</span>
                   </div>
                 </div>
 
@@ -196,7 +196,7 @@ export default function LiveDemo() {
                     </p>
                     <IconVerified/>
                   </div>
-                  <p style={{ fontFamily:"-apple-system,system-ui", fontSize:"10.5px", color:"rgba(250,248,244,0.32)", margin:0, letterSpacing:"0.01em" }}>
+                  <p style={{ fontFamily:"-apple-system,system-ui", fontSize:"10.5px", color:"rgba(250,248,244,0.62)", margin:0, letterSpacing:"0.01em" }}>
                     Italian · Rome · tipachef.com/marco
                   </p>
                 </div>
@@ -252,7 +252,7 @@ export default function LiveDemo() {
                   >
                     Send a tip
                   </button>
-                  <p style={{ textAlign:"center", fontFamily:"-apple-system,system-ui", fontSize:"9px", color:"rgba(255,255,255,0.2)", marginTop:"8px", letterSpacing:"0.02em" }}>
+                  <p style={{ textAlign:"center", fontFamily:"-apple-system,system-ui", fontSize:"9px", color:"rgba(255,255,255,0.62)", marginTop:"8px", letterSpacing:"0.02em" }}>
                     🔒 Secured by Stripe
                   </p>
                 </div>

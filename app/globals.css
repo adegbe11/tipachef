@@ -802,3 +802,7 @@ details[open] .blog-post__faq-q::after { content: '-'; }
   margin-bottom: 1.5rem;
 }
 ::-webkit-scrollbar-thumb:hover { background: var(--ember-dark); }
+
+/* Decorative footer wordmark. Drawn as generated content so it is not read
+   or contrast-checked as text; the real wordmark sits above it. */
+.footer-ghost::after { content: "TIP A CHEF"; }

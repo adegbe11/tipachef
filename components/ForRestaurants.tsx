@@ -55,7 +55,7 @@ export default function ForRestaurants() {
             Your appreciation<br />
             <span className="text-ember-gradient italic">finally has somewhere to go.</span>
           </h2>
-          <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light">
+          <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light">
             You already know when a meal is exceptional. Now you can do something about it.
           </p>
         </div>
@@ -72,7 +72,7 @@ export default function ForRestaurants() {
               </div>
               <div>
                 <p className="font-sans text-ivory font-semibold text-sm mb-2">{b.title}</p>
-                <p className="font-sans text-ivory/45 text-sm leading-relaxed font-light">{b.body}</p>
+                <p className="font-sans text-ivory/60 text-sm leading-relaxed font-light">{b.body}</p>
               </div>
             </div>
           ))}
@@ -89,7 +89,7 @@ export default function ForRestaurants() {
               <path d="M5 12h14M12 5l7 7-7 7"/>
             </svg>
           </Link>
-          <p className="font-sans text-ivory/25 text-xs mt-4">No account needed. Scan and tip in seconds.</p>
+          <p className="font-sans text-ivory/60 text-xs mt-4">No account needed. Scan and tip in seconds.</p>
         </div>
 
       </div>

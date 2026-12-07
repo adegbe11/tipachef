@@ -97,8 +97,8 @@ export const POSTS_11_TO_30: BlogPost[] = [
       {
         h2: "Fee Comparison",
         blocks: [
-          { type: "p", text: "Buy Me a Coffee takes 5 percent of all transactions plus Stripe payment processing fees (approximately 2.9 percent plus a fixed fee per transaction). Tip a Chef charges a small platform fee per transaction — competitive with Buy Me a Coffee and Patreon for the chef-specific context. Both platforms are far cheaper than a restaurant taking a cut of a tip pool and more direct than any employment-based tip sharing scheme." },
-          { type: "ul", items: ["Buy Me a Coffee: 5% platform fee + ~2.9% + fixed payment fee", "Tip a Chef: small platform fee per transaction, transparent at checkout", "Patreon: 5-12% platform fee + payment processing", "Traditional tip pooling: variable — kitchen staff may receive 0-20% of collected tips"] },
+          { type: "p", text: "Buy Me a Coffee takes 5 percent of all transactions plus Stripe payment processing fees (approximately 2.9 percent plus a fixed fee per transaction). Tip a Chef takes 5% and covers the card fees itself, so the chef keeps 95% of every tip. Both platforms are far cheaper than a restaurant taking a cut of a tip pool and more direct than any employment-based tip sharing scheme." },
+          { type: "ul", items: ["Buy Me a Coffee: 5% platform fee + ~2.9% + fixed payment fee", "Tip a Chef: 5% platform fee, card fees included", "Patreon: 5-12% platform fee + payment processing", "Traditional tip pooling: variable — kitchen staff may receive 0-20% of collected tips"] },
         ],
       },
     ],

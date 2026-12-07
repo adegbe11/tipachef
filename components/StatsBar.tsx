@@ -27,7 +27,7 @@ export default function StatsBar() {
                   {p.value}
                 </span>
                 {p.sub && (
-                  <span className="eyebrow text-ivory/40 mt-1">{p.sub}</span>
+                  <span className="eyebrow text-ivory/60 mt-1">{p.sub}</span>
                 )}
               </div>
             );

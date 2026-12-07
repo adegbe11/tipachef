@@ -116,11 +116,11 @@ export default function WeddingChefPage() {
 
         {/* Breadcrumb */}
         <div style={{ padding: "112px 20px 0", maxWidth: "1000px", margin: "0 auto" }}>
-          <nav style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#9a9a9a" }}>
-            <Link href="/" style={{ color: "#9a9a9a", textDecoration: "none" }}>Home</Link>
-            <span style={{ margin: "0 8px", color: "#cccccc" }}>/</span>
-            <Link href="/private-chef" style={{ color: "#9a9a9a", textDecoration: "none" }}>Private Chef</Link>
-            <span style={{ margin: "0 8px", color: "#cccccc" }}>/</span>
+          <nav style={{ fontFamily: "-apple-system, system-ui", fontSize: "12px", color: "#6b6b6b" }}>
+            <Link href="/" style={{ color: "#6b6b6b", textDecoration: "none" }}>Home</Link>
+            <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
+            <Link href="/private-chef" style={{ color: "#6b6b6b", textDecoration: "none" }}>Private Chef</Link>
+            <span style={{ margin: "0 8px", color: "#6b6b6b" }}>/</span>
             <span style={{ color: "#C9A96E", fontWeight: 600 }}>Wedding</span>
           </nav>
         </div>
@@ -191,7 +191,7 @@ export default function WeddingChefPage() {
                 <div key={c.t} className="wc-card" style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "18px", padding: "22px 24px" }}>
                   <div style={{ fontSize: "1.8rem", marginBottom: "12px" }}>{c.icon}</div>
                   <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 700, color: "#222222", margin: "0 0 6px" }}>{c.t}</p>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#777777", margin: 0, lineHeight: 1.6 }}>{c.d}</p>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#6b6b6b", margin: 0, lineHeight: 1.6 }}>{c.d}</p>
                 </div>
               ))}
             </div>
@@ -206,7 +206,7 @@ export default function WeddingChefPage() {
               <h2 style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "clamp(1.8rem, 4vw, 2.8rem)", fontWeight: 400, color: "#111111", letterSpacing: "-0.02em", marginBottom: "12px" }}>
                 What a wedding chef costs
               </h2>
-              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#888888", maxWidth: "480px", margin: "0 auto", lineHeight: 1.7 }}>
+              <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#6b6b6b", maxWidth: "480px", margin: "0 auto", lineHeight: 1.7 }}>
                 A guide. Final cost depends on guest count, menu, courses, staffing, and location.
               </p>
             </div>
@@ -217,13 +217,13 @@ export default function WeddingChefPage() {
                 { label: "Large (80–150 guests)", price: "$75–$150 / guest", desc: "Chef-led kitchen team. Buffet, stations, or plated. Compare against a catering company." },
               ].map((p) => (
                 <div key={p.label} className="wc-card" style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "20px", padding: "24px" }}>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "#aaaaaa", margin: "0 0 6px" }}>{p.label}</p>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "11px", fontWeight: 600, letterSpacing: "0.06em", textTransform: "uppercase", color: "#6b6b6b", margin: "0 0 6px" }}>{p.label}</p>
                   <p className="gold-text" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.5rem", fontWeight: 500, margin: "0 0 10px" }}>{p.price}</p>
-                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#888888", margin: 0, lineHeight: 1.6 }}>{p.desc}</p>
+                  <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "12.5px", color: "#6b6b6b", margin: 0, lineHeight: 1.6 }}>{p.desc}</p>
                 </div>
               ))}
             </div>
-            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#888888", lineHeight: 1.7, margin: "24px auto 0", maxWidth: "620px", textAlign: "center" }}>
+            <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#6b6b6b", lineHeight: 1.7, margin: "24px auto 0", maxWidth: "620px", textAlign: "center" }}>
               Tipping the chef and team is customary on top, usually $50–$200 for the head chef or 10–20% of the food cost.{" "}
               <Link href="/tipping/do-you-tip-the-chef-at-a-wedding" className="gold-text" style={{ textDecoration: "none", fontWeight: 600 }}>See the wedding tipping guide →</Link>
             </p>
@@ -250,7 +250,7 @@ export default function WeddingChefPage() {
                   <span className="gold-text" style={{ fontFamily: "var(--font-cormorant), Georgia, serif", fontSize: "1.6rem", fontWeight: 500, lineHeight: 1, flexShrink: 0, minWidth: "34px" }}>{s.n}</span>
                   <div>
                     <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", fontWeight: 700, color: "#222222", margin: "0 0 4px" }}>{s.t}</p>
-                    <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#777777", margin: 0, lineHeight: 1.6 }}>{s.d}</p>
+                    <p style={{ fontFamily: "-apple-system, system-ui", fontSize: "13px", color: "#6b6b6b", margin: 0, lineHeight: 1.6 }}>{s.d}</p>
                   </div>
                 </div>
               ))}

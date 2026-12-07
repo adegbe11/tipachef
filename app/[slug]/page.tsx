@@ -140,6 +140,7 @@ export async function generateMetadata(
 /* ─── DB interfaces ──────────────────────────────────────────────────────── */
 interface ChefRow {
   id: string;
+  currency?: string | null;
   slug: string;
   name: string | null;
   role: string | null;
@@ -292,6 +293,7 @@ export default async function ChefProfile({ params }: { params: { slug: string }
       goalTarget:  row.goal_target,
       goalCurrent: row.goal_current,
       tipReward:   row.tip_reward,
+      currency:    typeof row.currency === "string" ? row.currency : "EUR",
     };
 
     return (
