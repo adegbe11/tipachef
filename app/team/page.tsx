@@ -26,7 +26,7 @@ const STANDARDS = [
   },
   {
     title: "Honest about our fees",
-    body: "Chefs keep 95% of every tip; Tip a Chef takes a 5% platform fee, and Stripe's processing fees apply. We state this everywhere money is discussed.",
+    body: "Chefs keep 95% of every tip. Tip a Chef takes 5% and pays the card fees out of it. We state this everywhere money is discussed.",
   },
 ];
 

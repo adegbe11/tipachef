@@ -143,7 +143,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
     },
     {
       q: `Do you tip a private chef in ${cityName}?`,
-      a: `Yes. Tipping a private chef is often appreciated. For events, 10–20% is a common reference point when service is not already included. With Tip a Chef, 95% routes to the chef before Stripe processing fees.`,
+      a: `Yes. Tipping a private chef is often appreciated. For events, 10–20% is a common reference point when service is not already included. With Tip a Chef, 95% goes to the chef.`,
     },
     {
       q: `How far in advance should I book a private chef in ${cityName}?`,
@@ -364,7 +364,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
                 Set your guests, courses, and cuisine for a live estimate, then add the tip. When you are ready, browse {cityName} chefs and book one at that price.
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "8px" }}>
-                {["Chef-owned profiles", "Book direct, no agency cut", "Chef keeps 95% before Stripe fees"].map((t) => (
+                {["Chef-owned profiles", "Book direct, no agency cut", "Chef keeps 95%"].map((t) => (
                   <p key={t} style={{ fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#444", margin: 0, display: "flex", gap: "10px", alignItems: "center" }}>
                     <span style={{ color: "#C9A96E", fontWeight: 700 }}>✓</span> {t}
                   </p>
@@ -400,7 +400,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
                     { f: "The menu", a: "Bespoke, built with you", b: "Fixed menu", c: "Set packages" },
                     { f: "How it's cooked", a: "Fresh, on-site, just for you", b: "Line kitchen, many tables", c: "Often off-site, reheated" },
                     { f: "Dietary needs", a: "Handled individually", b: "Limited swaps", c: "Hard at scale" },
-                    { f: "Who gets your tip", a: "95% before Stripe fees", b: "Split with front-of-house", c: "Often pooled" },
+                    { f: "Who gets your tip", a: "95% to the chef", b: "Split with front-of-house", c: "Often pooled" },
                     { f: "Booking", a: "Direct with the chef", b: "Reservation", c: "Via a sales team" },
                   ].map((r, i, arr) => (
                     <tr key={r.f}>

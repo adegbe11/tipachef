@@ -605,7 +605,7 @@ export default function Onboarding() {
             {[
               { v: "Free",   l: "To join"        },
               { v: "2 min",  l: "To set up"      },
-              { v: "95%",    l: "Before Stripe fees" },
+              { v: "95%",    l: "Of every tip" },
             ].map(s => (
               <div key={s.l} className="rounded-2xl p-3 text-center" style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.06)" }}>
                 <p className="font-semibold text-base mb-0.5" style={{ color: "#C9A96E" }}>{s.v}</p>

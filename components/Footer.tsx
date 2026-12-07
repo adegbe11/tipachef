@@ -34,6 +34,17 @@ const LINK_COLUMNS: { heading: string; links: { label: string; href: string }[] 
     ],
   },
   {
+    heading: "Who we serve",
+    links: [
+      { label: "Restaurant chefs",   href: "/for-chefs" },
+      { label: "Private chefs",      href: "/private-chef" },
+      { label: "Pastry chefs",       href: "/cuisine/pastry" },
+      { label: "Caterers",           href: "/for-chefs" },
+      { label: "Food trucks",        href: "/for-chefs" },
+      { label: "Cooking instructors", href: "/for-chefs" },
+    ],
+  },
+  {
     heading: "Company",
     links: [
       { label: "About",        href: "/about" },
@@ -42,14 +53,30 @@ const LINK_COLUMNS: { heading: string; links: { label: string; href: string }[] 
       { label: "Editorial team", href: "/team" },
       { label: "Help",         href: "/help" },
       { label: "Contact",      href: "/contact" },
+      { label: "Sign in",      href: "/login" },
     ],
   },
 ];
 
 const BOTTOM_LINKS = [
-  { label: "Instagram",       href: "https://instagram.com/tipachef" },
-  { label: "X (Twitter)",     href: "https://twitter.com/tipachef"   },
-  { label: "Privacy & Terms", href: "/privacy"                       },
+  { label: "Instagram",   href: "https://instagram.com/tipachef" },
+  { label: "X (Twitter)", href: "https://twitter.com/tipachef"   },
+  { label: "Privacy",     href: "/privacy"                       },
+  { label: "Terms",       href: "/terms"                         },
+];
+
+/**
+ * Trust row.
+ *
+ * Competitors put SOC 2 and PCI DSS badges here. We hold neither, so claiming
+ * them would be a lie. What is true is that Stripe handles every payment and
+ * card details never touch our servers, which is the thing those badges are
+ * standing in for anyway.
+ */
+const TRUST = [
+  { label: "Payments by Stripe", detail: "Card details never touch our servers" },
+  { label: "95% to the chef",    detail: "Of every tip" },
+  { label: "Free to join",       detail: "No subscription, no listing fee" },
 ];
 
 export default function Footer() {
@@ -96,6 +123,55 @@ export default function Footer() {
               </ul>
             </div>
           ))}
+        </div>
+      </div>
+
+      {/* ── Trust row ──
+          Answers the question a person asks before handing over card or bank
+          details. Everything here is true and verifiable. */}
+      <div className="px-5 pb-10" style={{ maxWidth: "1100px", margin: "0 auto" }}>
+        <div
+          style={{
+            borderTop: "1px solid rgba(201,169,110,0.12)",
+            paddingTop: "26px",
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(220px, 100%), 1fr))",
+            gap: "22px",
+            alignItems: "start",
+          }}
+        >
+          {TRUST.map((t) => (
+            <div key={t.label}>
+              <p
+                className="font-sans"
+                style={{ fontSize: "13px", fontWeight: 600, color: "rgba(250,248,244,0.78)", margin: 0 }}
+              >
+                {t.label}
+              </p>
+              <p
+                className="font-sans"
+                style={{ fontSize: "12px", color: "rgba(250,248,244,0.35)", margin: "3px 0 0", lineHeight: 1.5 }}
+              >
+                {t.detail}
+              </p>
+            </div>
+          ))}
+
+          <div>
+            <p
+              className="font-sans"
+              style={{ fontSize: "13px", fontWeight: 600, color: "rgba(250,248,244,0.78)", margin: 0 }}
+            >
+              Talk to a person
+            </p>
+            <a
+              href="mailto:support@tipachef.com"
+              className="font-sans hover:text-ember transition-colors duration-200"
+              style={{ fontSize: "12px", color: "rgba(250,248,244,0.45)", textDecoration: "none", display: "block", marginTop: "3px" }}
+            >
+              support@tipachef.com
+            </a>
+          </div>
         </div>
       </div>
 
@@ -146,7 +222,7 @@ export default function Footer() {
           </Link>
         ))}
         <span className="font-sans text-ivory/20 text-xs whitespace-nowrap">
-          © Tip a Chef
+          © {new Date().getFullYear()} Tip a Chef Ltd. All rights reserved.
         </span>
       </div>
 

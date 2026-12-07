@@ -83,7 +83,7 @@ export default function TermsPage() {
           <p>
             Creating a chef profile is free. There are no monthly fees. A platform fee of 5% is deducted
             from tips processed through Stripe Connect when a chef has connected their Stripe account.
-            Stripe&apos;s own processing fees also apply and are shown at checkout.
+            Stripe&apos;s card processing fees are paid by Tip a Chef out of its 5% fee.
           </p>
           <p>
             Tips sent to chefs who have not yet connected a Stripe account will be held according to

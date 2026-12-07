@@ -17,7 +17,7 @@ const PILLARS = [
       </svg>
     ),
     title: "Fully transparent",
-    body:  "The 5% platform fee is stated clearly. The remaining 95% is routed to the chef's connected Stripe account before Stripe processing fees.",
+    body:  "The 5% platform fee is stated clearly. The remaining 95% goes to the chef's Stripe account, and card fees come out of our 5%.",
   },
   {
     icon: (

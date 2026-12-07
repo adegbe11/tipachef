@@ -12,7 +12,7 @@ const STEPS = [
   {
     n:    "03",
     head: "Get paid. Instantly.",
-    body: "Payments are routed to your connected Stripe account. You keep 95% before Stripe processing fees, with no restaurant pool.",
+    body: "Payments are routed to your connected Stripe account. You keep 95%, with no restaurant pool.",
   },
 ];
 

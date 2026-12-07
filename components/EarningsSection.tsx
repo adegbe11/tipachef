@@ -35,7 +35,7 @@ const STATS = [
   { display: <AnimCounter end={247} prefix="$" />, label: "Tips received" },
   { display: <AnimCounter end={14} />,              label: "Supporters"    },
   { display: <AnimCounter end={1840} prefix="$" />, label: "This month"    },
-  { display: <AnimCounter end={95} suffix="%" />,   label: "Before Stripe fees" },
+  { display: <AnimCounter end={95} suffix="%" />,   label: "Of every tip" },
 ];
 
 const TIPS = [

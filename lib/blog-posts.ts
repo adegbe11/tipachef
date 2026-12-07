@@ -570,7 +570,7 @@ export const ALL_POSTS: BlogPost[] = [
       { q: "Is Tip a Chef like Patreon for chefs?", a: "Yes, in the sense that it creates a direct financial relationship between a creator (the chef) and their fans. The context is specific to food and kitchen work, and tipping is the primary interaction rather than content subscriptions." },
       { q: "Do chefs need to create content to earn from fans?", a: "Not necessarily. The fan relationship starts at the table. But chefs who share behind-the-scenes content on Instagram or TikTok and link to their Tip a Chef profile typically earn more." },
       { q: "How do fans find chefs on Tip a Chef?", a: "Through the search function at tipachef.com, through QR codes in restaurants, and through links shared on social media by the chefs themselves." },
-      { q: "Is it free for chefs to join Tip a Chef?", a: "Yes. Creating a profile on Tip a Chef is completely free. Tip a Chef earns a small platform fee on each transaction." },
+      { q: "Is it free for chefs to join Tip a Chef?", a: "Yes. Creating a profile on Tip a Chef is completely free. Tip a Chef keeps 5% of each tip and covers the card fees." },
     ],
     relatedSlugs: ["patreon-for-chefs", "buy-me-a-coffee-for-chefs", "how-to-get-first-10-supporters", "is-cooking-viable-career-2026"],
   },

@@ -122,7 +122,7 @@ export default function Hero() {
             animationFillMode: "forwards",
           }}
         >
-          A direct way for diners to support the chef behind the meal. Create your page, share your QR code, and keep 95% of every tip before Stripe fees.
+          A direct way for diners to support the chef behind the meal. Create your page, share your QR code, and keep 95% of every tip.
         </p>
 
         <div

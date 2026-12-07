@@ -204,7 +204,7 @@ export default function PrivacyPage() {
                       Stripe's Consumer Terms
                     </a>.
                   </p>
-                  <p>A 5% platform fee is deducted from each tip. The remaining 95% is routed to the chef before Stripe processing fees.</p>
+                  <p>A 5% platform fee is deducted from each tip. The remaining 95% goes to the chef. Card processing fees come out of our 5%.</p>
                 </Section>
 
                 <Section id="terms" title="Terms of service">

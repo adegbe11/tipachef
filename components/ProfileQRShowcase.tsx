@@ -293,7 +293,7 @@ export default function ProfileQRShowcase() {
                 {[
                   { icon: "⚡", text: "QR ready the moment you sign up" },
                   { icon: "🖨️", text: "Print-ready hi-res PNG included" },
-                  { icon: "💸", text: "Keep 95% before Stripe processing fees" },
+                  { icon: "💸", text: "Keep 95% of every tip" },
                 ].map((b) => (
                   <div key={b.text} style={{ display: "flex", alignItems: "center", gap: "10px" }}>
                     <span style={{ fontSize: "14px", flexShrink: 0 }}>{b.icon}</span>

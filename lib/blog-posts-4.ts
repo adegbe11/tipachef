@@ -400,7 +400,7 @@ export const BLOG_POSTS_4: BlogPost[] = [
     faqs: [
       {
         q: "Is Tip a Chef free for chefs to use?",
-        a: "Yes, completely free. Creating a profile, getting your QR code, and receiving tips costs nothing. We do not take a percentage of tips. The only deductions are Stripe's standard payment processing fees, which are handled transparently.",
+        a: "Yes, completely free. Creating a profile, getting your QR code, and receiving tips costs nothing. When a tip is paid, Tip a Chef keeps 5% and covers the card fees. The chef gets the other 95%.",
       },
       {
         q: "How does the money reach the chef?",
