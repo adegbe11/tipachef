@@ -30,7 +30,7 @@ declare
   disposable text[] := array[
     'mailinator.com','guerrillamail.com','10minutemail.com','tempmail.com','temp-mail.org','yopmail.com',
     'trashmail.com','sharklasers.com','getnada.com','dispostable.com','maildrop.cc','fakeinbox.com',
-    'throwawaymail.com','mintemail.com','emailondeck.com','mohmal.com','tempail.com','burnermail.io'
+    'throwawaymail.com','mintemail.com','emailondeck.com','mohmal.com','tempail.com','burnermail.io','euploading.com'
   ];
   reason text;
 begin
