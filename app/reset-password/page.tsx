@@ -2,9 +2,9 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
+import { AuthShell, Heading, Field, Notice, Primary, Badge, authStyles as s } from "@/components/auth/AuthUI";
 
 export default function ResetPassword() {
   const [password,  setPassword]  = useState("");
@@ -39,83 +39,29 @@ export default function ResetPassword() {
   }
 
   return (
-    <div className="min-h-screen bg-white flex flex-col">
-      <div className="px-8 py-5 border-b border-gray-100">
-        <Link href="/" className="flex items-center gap-2 w-fit">
-          <Image src="/tipchef-logo.png" alt="Tip a Chef" width={28} height={28} className="rounded-lg" />
-          <span className="font-display text-gray-900 italic text-lg">Tip a Chef</span>
-        </Link>
-      </div>
-
-      <div className="flex-1 flex items-center justify-center px-6">
-        <div className="w-full max-w-sm">
-
-          {done ? (
-            <div className="text-center">
-              <div className="w-16 h-16 rounded-3xl flex items-center justify-center mx-auto mb-6 text-3xl" style={{ background: "#FEF3E2" }}>
-                ✅
-              </div>
-              <h1 className="text-gray-900 font-semibold mb-2" style={{ fontSize: "1.6rem", letterSpacing: "-0.02em" }}>
-                Password updated!
-              </h1>
-              <p className="text-gray-400 text-sm">Redirecting you to your dashboard...</p>
-            </div>
-          ) : !ready ? (
-            <div className="text-center">
-              <div className="w-8 h-8 rounded-full border-2 border-amber-400 border-t-transparent animate-spin mx-auto mb-4" />
-              <p className="text-gray-400 text-sm">Verifying your reset link...</p>
-              <p className="text-gray-300 text-xs mt-3">
-                If nothing happens, go back and{" "}
-                <Link href="/forgot-password" className="text-amber-600 underline">request a new link</Link>.
-              </p>
-            </div>
-          ) : (
-            <>
-              <h1 className="text-gray-900 font-semibold mb-1.5" style={{ fontSize: "1.75rem", letterSpacing: "-0.02em" }}>
-                Set new password
-              </h1>
-              <p className="text-gray-400 text-sm mb-8">Choose a strong password for your account.</p>
-
-              {error && (
-                <div className="mb-5 px-4 py-3 rounded-xl bg-red-50 border border-red-100 text-red-600 text-sm">
-                  {error}
-                </div>
-              )}
-
-              <div className="space-y-3 mb-5">
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="New password (min. 6 characters)"
-                  autoFocus
-                  className="w-full py-4 px-4 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 transition-all placeholder:text-gray-300"
-                />
-                <input
-                  type="password"
-                  value={confirm}
-                  onChange={(e) => setConfirm(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleUpdate()}
-                  placeholder="Confirm new password"
-                  className="w-full py-4 px-4 rounded-2xl border border-gray-200 bg-gray-50 text-gray-900 text-sm outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/15 transition-all placeholder:text-gray-300"
-                />
-              </div>
-
-              <button
-                onClick={handleUpdate}
-                disabled={loading || !password || !confirm}
-                className="w-full py-3.5 rounded-2xl font-semibold text-sm transition-all duration-200 disabled:opacity-50"
-                style={{
-                  background: password && confirm ? "#C9A96E" : "#E5E7EB",
-                  color:      password && confirm ? "#111111" : "#9CA3AF",
-                }}
-              >
-                {loading ? "Updating..." : "Update password"}
-              </button>
-            </>
-          )}
+    <AuthShell>
+      {done ? (
+        <div className={s.center}>
+          <Badge kind="check" />
+          <Heading title="Password updated" lede="Taking you to your dashboard…" />
         </div>
-      </div>
-    </div>
+      ) : !ready ? (
+        <div className={s.center}>
+          <div className={s.loader} aria-hidden="true" />
+          <Heading title="One moment" lede="Checking your reset link." />
+          <p className={s.alt}>Nothing happening? <Link href="/forgot-password">Request a new link</Link></p>
+        </div>
+      ) : (
+        <>
+          <Heading eyebrow="Password" title="Set a new password" lede="Use at least 6 characters." />
+          {error && <Notice>{error}</Notice>}
+          <div className={s.stack}>
+            <Field label="New password" type="password" autoComplete="new-password" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} />
+            <Field label="Confirm new password" type="password" autoComplete="new-password" value={confirm} onChange={(e) => setConfirm(e.target.value)} onKeyDown={(e) => e.key === "Enter" && handleUpdate()} />
+          </div>
+          <Primary onClick={handleUpdate} disabled={loading || !password || !confirm} busy={loading}>Update password</Primary>
+        </>
+      )}
+    </AuthShell>
   );
 }
