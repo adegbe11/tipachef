@@ -4,7 +4,7 @@ import Footer from "@/components/Footer";
 import CityByline from "@/components/CityByline";
 import DirectAnswer from "@/components/DirectAnswer";
 import { assignAuthor, authorJsonLd } from "@/lib/authors";
-import { jsonLd } from "@/lib/json-ld";
+import { jsonLd as safeJsonLd } from "@/lib/json-ld";
 
 // One template for the evergreen "private chef" guide pages (cost, personal
 // chef, dinner party). Each page passes its copy; this renders the layout,
@@ -82,7 +82,7 @@ export default function GuidePage({ d }: { d: GuideData }) {
   const author = assignAuthor(d.slug);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(guideJsonLd(d)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(guideJsonLd(d)) }} />
       <LightNavbar />
       <main style={{ background: "#FCFBF8", minHeight: "100vh", color: "#111111" }}>
         <div style={{ padding: "112px 20px 0", maxWidth: "820px", margin: "0 auto" }}>

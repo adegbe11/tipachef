@@ -11,7 +11,7 @@ import {
   TIPPING_GUIDE_BY_SLUG,
 } from "@/lib/tipping-guides";
 import { assignAuthor, authorJsonLd } from "@/lib/authors";
-import { jsonLd } from "@/lib/json-ld";
+import { jsonLd as safeJsonLd } from "@/lib/json-ld";
 
 export const dynamicParams = false;
 
@@ -78,7 +78,7 @@ export default function TippingGuidePage({ params }: { params: { slug: string } 
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <style>{`
         .tg-pill { transition: transform .15s ease, filter .15s ease; }
         .tg-pill:hover { transform: translateY(-2px); filter: brightness(1.04); }

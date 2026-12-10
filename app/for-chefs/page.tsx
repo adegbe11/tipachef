@@ -3,7 +3,7 @@ import Link  from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ClaimPage from "@/components/ClaimPage";
-import { jsonLd } from "@/lib/json-ld";
+import { jsonLd as safeJsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "Chefs: Get Tips Directly From Your Diners | Tip a Chef",
@@ -58,7 +58,7 @@ const jsonLd = {
 export default function ForChefsPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <Navbar />
       <main style={{ background: "#0a0908", minHeight: "100vh" }}>
 

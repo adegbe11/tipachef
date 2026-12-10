@@ -14,7 +14,7 @@ import CityByline              from "@/components/CityByline";
 import DirectAnswer            from "@/components/DirectAnswer";
 import CityChefCalculator      from "@/components/CityChefCalculator";
 import ChefGuideLinks          from "@/components/ChefGuideLinks";
-import { jsonLd } from "@/lib/json-ld";
+import { jsonLd as safeJsonLd } from "@/lib/json-ld";
 
 export const dynamicParams = true;
 export const revalidate    = 3600;
@@ -233,7 +233,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }} />
       <style>{`
         .pc-card { box-shadow: 0 1px 2px rgba(168,130,58,0.05); transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
         .pc-card:hover { box-shadow: 0 18px 44px rgba(168,130,58,0.16); transform: translateY(-3px); border-color: #e3d2a8; }

@@ -4,7 +4,7 @@ import Link                    from "next/link";
 import { TIP_GUIDES, CITIES }  from "@/lib/pseo-data";
 import Navbar                  from "@/components/Navbar";
 import Footer                  from "@/components/Footer";
-import { jsonLd } from "@/lib/json-ld";
+import { jsonLd as safeJsonLd } from "@/lib/json-ld";
 
 /* ─── Static params ──────────────────────────────────────────────────────── */
 export function generateStaticParams() {
@@ -56,7 +56,7 @@ export default function TipGuidePage({ params }: { params: { location: string } 
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLd(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: safeJsonLd(jsonLd) }}
       />
       <Navbar />
       <main style={{ background: "#0a0908", minHeight: "100vh" }}>
