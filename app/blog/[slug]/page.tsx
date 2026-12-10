@@ -6,6 +6,7 @@ import { ALL_POSTS, getPostBySlug, getRelatedPosts } from "@/lib/blog-index";
 import { BLOG_AUTHOR } from "@/lib/blog";
 import { BlogPostBody } from "@/components/BlogPostBody";
 import { BlogCard } from "@/components/BlogCard";
+import { jsonLd } from "@/lib/json-ld";
 
 export const revalidate = 86400;
 
@@ -107,11 +108,11 @@ export default function BlogPostPage({
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(articleJsonLd) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(faqJsonLd) }}
       />
 
       <main className="blog-post">

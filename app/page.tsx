@@ -10,6 +10,7 @@ import ChefProfiles       from "@/components/ChefProfiles";
 import DownloadCTA        from "@/components/DownloadCTA";
 import ClaimPage          from "@/components/ClaimPage";
 import Footer             from "@/components/Footer";
+import { jsonLd } from "@/lib/json-ld";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -65,7 +66,7 @@ export default function Home() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(jsonLd) }}
       />
       <main>
         {/* 1. Nav */}

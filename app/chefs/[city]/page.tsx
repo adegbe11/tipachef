@@ -6,6 +6,7 @@ import { CITIES, CHEF_CARDS, CityData }  from "@/lib/pseo-data";
 import { createServerClient }             from "@/lib/supabase-server";
 import Navbar                             from "@/components/Navbar";
 import Footer                             from "@/components/Footer";
+import { jsonLd } from "@/lib/json-ld";
 
 // Any city a chef registers from generates a page automatically
 export const dynamicParams = true;
@@ -126,7 +127,7 @@ export default async function CityPage({ params }: { params: { city: string } })
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd(jsonLd) }}
       />
       <Navbar />
       <main style={{ background: "#0a0908", minHeight: "100vh" }}>

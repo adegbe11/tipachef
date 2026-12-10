@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { createServerClient } from "@/lib/supabase-server";
 import ChefProfileView, { type ChefViewData } from "@/components/ChefProfileView";
 import TipSuccessToast from "@/components/TipSuccessToast";
+import { jsonLd } from "@/lib/json-ld";
 
 /* ─── Static demo chef data ─────────────────────────────────────────────── */
 const DEMO_CHEFS: Record<string, ChefViewData> = {
@@ -300,7 +301,7 @@ export default async function ChefProfile({ params }: { params: { slug: string }
 
     return (
       <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildPersonSchema(viewData)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(buildPersonSchema(viewData)) }} />
         <Suspense fallback={null}><TipSuccessToast reward={row.tip_reward ?? null} /></Suspense>
         <ChefProfileView chef={viewData} />
       </>
@@ -312,7 +313,7 @@ export default async function ChefProfile({ params }: { params: { slug: string }
   if (demo) {
     return (
       <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(buildPersonSchema(demo)) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(buildPersonSchema(demo)) }} />
         <Suspense fallback={null}><TipSuccessToast reward={null} /></Suspense>
         <ChefProfileView chef={demo} />
       </>

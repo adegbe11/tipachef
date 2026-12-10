@@ -7,6 +7,7 @@ import {
   TIPPING_CATEGORIES,
   getTippingGuidesByCategory,
 } from "@/lib/tipping-guides";
+import { jsonLd } from "@/lib/json-ld";
 
 export const metadata: Metadata = {
   title: "Chef Tipping Guides | Do You Tip a Chef & How Much? | Tip a Chef",
@@ -49,7 +50,7 @@ const jsonLd = {
 export default function TippingHubPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(jsonLd) }} />
       <style>{`
         .tg-card { box-shadow: 0 1px 2px rgba(168,130,58,0.05); transition: box-shadow .25s ease, transform .25s ease, border-color .25s ease; }
         .tg-card:hover { box-shadow: 0 16px 40px rgba(168,130,58,0.15); transform: translateY(-3px); border-color: #e3d2a8; }

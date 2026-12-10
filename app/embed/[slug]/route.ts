@@ -24,17 +24,20 @@ export async function GET(
 
   const name    = chef.name || chef.slug;
   const first   = name.split(" ")[0];
-  const url     = `https://tipachef.com/${chef.slug}`;
+  const url     = `https://tipachef.com/${encodeURIComponent(chef.slug)}`;
+  // Both values go into the snippet as JSON string literals and the label is
+  // set as text, so nothing a chef types can run on the host page.
+  const lit = (v: string) => JSON.stringify(v).replace(/</g, "\\u003c").replace(/\u2028|\u2029/g, "");
 
   const js = `
 (function() {
   if (document.getElementById('tac-widget')) return;
   var btn = document.createElement('a');
   btn.id = 'tac-widget';
-  btn.href = '${url}';
+  btn.href = ${lit(url)};
   btn.target = '_blank';
   btn.rel = 'noopener noreferrer';
-  btn.innerHTML = '🍴 Tip ${first}';
+  btn.textContent = ${lit(`🍴 Tip ${first}`)};
   btn.style.cssText = [
     'position:fixed',
     'bottom:24px',
