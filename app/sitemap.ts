@@ -73,6 +73,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { data: chefs } = await supabase
       .from("chefs")
       .select("slug, updated_at")
+      .or("role.is.null,role.neq.deleted")
       .order("created_at", { ascending: false });
 
     if (chefs) {

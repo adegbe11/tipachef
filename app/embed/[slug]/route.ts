@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
+import { isDeletedChef } from "@/lib/chef-live";
 
 export const dynamic = "force-dynamic";
 
@@ -12,11 +13,11 @@ export async function GET(
   const supabase = await createServiceClient();
   const { data: chef } = await supabase
     .from("chefs")
-    .select("name, slug")
+    .select("name, slug, role")
     .eq("slug", params.slug.toLowerCase())
     .single();
 
-  if (!chef) {
+  if (!chef || isDeletedChef(chef)) {
     return new NextResponse("// Chef not found", {
       headers: { "Content-Type": "application/javascript" },
     });

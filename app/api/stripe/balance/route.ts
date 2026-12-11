@@ -48,7 +48,7 @@ export async function GET(request: NextRequest) {
       nextPayout: next ? new Date(next * 1000).toISOString() : null,
     });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("stripe/balance failed", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
 }

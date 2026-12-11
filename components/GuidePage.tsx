@@ -110,8 +110,8 @@ export default function GuidePage({ d }: { d: GuideData }) {
               <Link href={d.cta.href} style={{ display: "inline-flex", alignItems: "center", background: "#1a1208", color: "#F4E3C1", borderRadius: "100px", padding: "14px 30px", textDecoration: "none", fontFamily: sans, fontSize: "15px", fontWeight: 700 }}>
                 {d.cta.label}
               </Link>
-              <Link href="/private-chef" style={{ display: "inline-flex", alignItems: "center", background: "#ffffff", border: "1px solid #dcdcdc", color: "#333333", borderRadius: "100px", padding: "14px 28px", textDecoration: "none", fontFamily: sans, fontSize: "15px", fontWeight: 600 }}>
-                Private chefs by city
+              <Link href="/for-chefs" style={{ display: "inline-flex", alignItems: "center", background: "#ffffff", border: "1px solid #dcdcdc", color: "#333333", borderRadius: "100px", padding: "14px 28px", textDecoration: "none", fontFamily: sans, fontSize: "15px", fontWeight: 600 }}>
+                I&apos;m a chef
               </Link>
             </div>
           </div>

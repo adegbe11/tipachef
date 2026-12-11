@@ -85,6 +85,7 @@ export default async function CityPage({ params }: { params: { city: string } })
       .from("chefs")
       .select("slug, name, role, bio, image_url, goal_current")
       .eq("city", citySlug)
+      .or("role.is.null,role.neq.deleted")
       .limit(24);
     dbChefs = (data ?? []) as DbChef[];
   } catch { /* DB unavailable during build */ }

@@ -33,7 +33,9 @@ export async function GET(request: NextRequest) {
       }
 
       // Login / password-reset flow: go to intended destination
-      return NextResponse.redirect(`${origin}${next}`);
+      // Only paths on this site: "//evil.com" or "@evil.com" would leave it.
+      const safeNext = /^\/(?![\/\\])[^@\s]*$/.test(next) ? next : "/dashboard";
+      return NextResponse.redirect(`${origin}${safeNext}`);
     }
   }
 

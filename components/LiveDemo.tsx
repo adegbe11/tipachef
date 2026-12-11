@@ -35,19 +35,6 @@ const IconBattery = () => (
   </svg>
 );
 
-const IconVerified = () => (
-  <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
-    <circle cx="7.5" cy="7.5" r="7.5" fill="#C9A96E"/>
-    <path d="M4.5 7.5 L6.5 9.5 L10.5 5.5" stroke="#111" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
-  </svg>
-);
-
-const StarFilled = () => (
-  <svg width="9" height="9" viewBox="0 0 10 10" fill="#C9A96E">
-    <path d="M5 1 L6.18 3.82 L9.28 4.09 L7.09 6.01 L7.75 9.04 L5 7.4 L2.25 9.04 L2.91 6.01 L0.72 4.09 L3.82 3.82 Z"/>
-  </svg>
-);
-
 export default function LiveDemo() {
   return (
     <section className="py-14 md:py-20" style={{ background: "#0d0c0a" }}>
@@ -180,12 +167,6 @@ export default function LiveDemo() {
                       unoptimized
                     />
                   </div>
-
-                  {/* Stars top-right */}
-                  <div style={{ display:"flex", alignItems:"center", gap:"2px", marginTop:"36px" }}>
-                    {[1,2,3,4,5].map(s => <StarFilled key={s}/>)}
-                    <span style={{ fontSize:"9px", fontFamily:"-apple-system,system-ui", color:"rgba(255,255,255,0.62)", marginLeft:"3px" }}>4.9</span>
-                  </div>
                 </div>
 
                 {/* Chef info */}
@@ -194,7 +175,7 @@ export default function LiveDemo() {
                     <p style={{ fontFamily:"Georgia,'Times New Roman',serif", fontStyle:"italic", fontSize:"17px", fontWeight:500, color:"#C9A96E", margin:0, letterSpacing:"0.01em" }}>
                       Marco Esposito
                     </p>
-                    <IconVerified/>
+                    
                   </div>
                   <p style={{ fontFamily:"-apple-system,system-ui", fontSize:"10.5px", color:"rgba(250,248,244,0.62)", margin:0, letterSpacing:"0.01em" }}>
                     Italian · Rome · tipachef.com/marco

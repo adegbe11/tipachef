@@ -21,6 +21,28 @@ export const TIP_LIMITS: Record<string, { min: number; max: number }> = {
   INR: { min: 5_000, max: 10_000_000 },
 };
 
+/**
+ * A small fixed fee the diner pays on top of a tip. Card costs have a fixed
+ * part (about 25c a payment) that 5% of a small tip can't cover. The chef
+ * still gets 95% of the tip itself. Roughly fifty US cents in each market.
+ */
+export const TIP_SERVICE_FEE: Record<string, number> = {
+  EUR: 50,
+  USD: 50,
+  GBP: 50,
+  AUD: 80,
+  CAD: 70,
+  NGN: 80_000,
+  KES: 7_000,
+  GHS: 800,
+  ZAR: 1_000,
+  INR: 5_000,
+};
+
+export function tipServiceFee(currency: string): number {
+  return TIP_SERVICE_FEE[currency.toUpperCase()] ?? 50;
+}
+
 /** A booking can be fifty times the largest tip: a wedding is not a coffee. */
 export const BOOKING_MAX_MULTIPLE = 50;
 

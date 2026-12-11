@@ -2,12 +2,19 @@ import { NextRequest, NextResponse } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
 import { notifyChef } from "@/lib/push";
 import { sendEmail, chefEmail, firstName } from "@/lib/email";
+import { allow, clientIp, TOO_MANY } from "@/lib/rate-limit";
+import { isDeletedChef } from "@/lib/chef-live";
 
 export const dynamic = "force-dynamic";
 
 export async function POST(request: NextRequest) {
   try {
-    const { chef_id, name, email, event_type, event_date, guest_count, message } = await request.json();
+    const ip = clientIp(request);
+    if (!allow(`inquiry:${ip}`, 5, 60 * 60 * 1000)) return NextResponse.json(TOO_MANY, { status: 429 });
+
+    const { chef_id, name, email, event_type, event_date, guest_count, message, website } = await request.json();
+    // Hidden field real people leave empty.
+    if (typeof website === "string" && website.trim()) return NextResponse.json({ success: true });
 
     const cleanName = typeof name === "string" ? name.trim().slice(0, 100) : "";
     const cleanEmail = typeof email === "string" ? email.trim().toLowerCase().slice(0, 254) : "";
@@ -23,7 +30,26 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
+    if (event_date && !/^\d{4}-\d{2}-\d{2}$/.test(String(event_date))) {
+      return NextResponse.json({ error: "Invalid date" }, { status: 400 });
+    }
+    if (!allow(`inquiry-to:${cleanEmail}`, 3, 24 * 60 * 60 * 1000) || !allow(`inquiry-chef:${chef_id}:${ip}`, 2, 24 * 60 * 60 * 1000)) {
+      return NextResponse.json(TOO_MANY, { status: 429 });
+    }
+
     const supabase = await createServiceClient();
+
+    const { data: target } = await supabase.from("chefs").select("*").eq("id", chef_id).maybeSingle();
+    if (!target || isDeletedChef(target)) return NextResponse.json({ error: "Chef not found" }, { status: 404 });
+
+    // A diner this chef blocked: accept quietly so they can't tell, send nothing.
+    const { data: blocked } = await supabase
+      .from("chef_blocks")
+      .select("email")
+      .eq("chef_id", chef_id)
+      .eq("email", cleanEmail)
+      .maybeSingle();
+    if (blocked) return NextResponse.json({ success: true });
 
     const { error } = await supabase.from("hire_inquiries").insert({
       chef_id,
@@ -88,7 +114,7 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    console.error("hire-inquiry failed", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
 }

@@ -2,12 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { adminClient } from "@/lib/supabase/user";
 import { platformFee } from "@/lib/currency";
+import { canTakePayments } from "@/lib/stripe-status";
 
 export const dynamic = "force-dynamic";
 
+function esc(t: string) {
+  return t.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+}
+
 function page(message: string, status = 200) {
   return new NextResponse(
-    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Tip a Chef</title><body style="font-family:-apple-system,system-ui,sans-serif;padding:48px 24px;text-align:center;color:#26261F;background:#F4F2EE"><p style="font-size:18px">${message}</p><p><a href="/" style="color:#8A6A2E">tipachef.com</a></p></body>`,
+    `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Tip a Chef</title><body style="font-family:-apple-system,system-ui,sans-serif;padding:48px 24px;text-align:center;color:#26261F;background:#F4F2EE"><p style="font-size:18px">${esc(message)}</p><p><a href="/" style="color:#8A6A2E">tipachef.com</a></p></body>`,
     { status, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } },
   );
 }
@@ -16,23 +21,36 @@ function page(message: string, status = 200) {
  * The payment link a chef sends for a quoted booking. Each visit creates a
  * fresh Stripe Checkout, so the link works for as long as the quote is open.
  */
-export async function GET(_request: NextRequest, { params }: { params: { id: string } }) {
-  const id = params.id;
+export async function GET(request: NextRequest, ctx: { params: { id: string } }) {
+  try {
+    return await handle(request, ctx.params.id);
+  } catch (err) {
+    console.error("pay link failed", err instanceof Error ? err.message : err);
+    return page("Something went wrong. Please try the link again.", 500);
+  }
+}
+
+// Link previews in chat apps fetch the URL too. They get the page without a
+// checkout being made for them.
+const PREVIEW_BOT = /bot|crawler|spider|preview|facebookexternalhit|whatsapp|telegram|slack|discord|skype|linkedin/i;
+
+async function handle(request: NextRequest, id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return page("This payment link is not valid.", 404);
 
   const db = adminClient();
   const { data: inquiry } = await db.from("hire_inquiries").select("*").eq("id", id).maybeSingle();
   if (!inquiry || !inquiry.quote_cents) return page("This payment link is not active.", 404);
+  if (inquiry.blocked || (inquiry.status === "closed" && !inquiry.paid_at)) return page("This request is closed.", 410);
 
   const { data: chef } = await db
     .from("chefs")
     .select("id, name, slug, stripe_account_id")
     .eq("id", inquiry.chef_id)
     .maybeSingle();
-  if (!chef?.stripe_account_id) return page("This chef cannot take payments right now.", 409);
-
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
-  if (inquiry.paid_at) return NextResponse.redirect(`${appUrl}/${chef.slug}?booking=paid`, 303);
+  if (chef && inquiry.paid_at) return NextResponse.redirect(`${appUrl}/${chef.slug}?booking=paid`, 303);
+  if (!chef || !(await canTakePayments(chef.stripe_account_id))) return page("This chef cannot take payments right now.", 409);
+  if (PREVIEW_BOT.test(request.headers.get("user-agent") ?? "")) return page(`Booking with ${chef.name ?? chef.slug}. Open this link to pay.`);
 
   const amount = Number(inquiry.quote_cents);
   const currency = String(inquiry.quote_currency || "EUR").toLowerCase();
@@ -62,6 +80,7 @@ export async function GET(_request: NextRequest, { params }: { params: { id: str
     metadata: { kind: "booking", inquiry_id: inquiry.id, chef_id: chef.id, chef_slug: chef.slug },
     success_url: `${appUrl}/${chef.slug}?booking=paid&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${appUrl}/${chef.slug}`,
+    expires_at: Math.floor(Date.now() / 1000) + 60 * 60,
   });
 
   return NextResponse.redirect(session.url!, 303);

@@ -41,7 +41,7 @@ const LINK_COLUMNS: { heading: string; links: { label: string; href: string }[] 
     links: [
       { label: "Restaurant chefs",   href: "/for-chefs" },
       { label: "Private chefs",      href: "/private-chef" },
-      { label: "Pastry chefs",       href: "/cuisine/pastry" },
+      { label: "Pastry chefs",       href: "/for-chefs" },
       { label: "Caterers",           href: "/for-chefs" },
       { label: "Food trucks",        href: "/for-chefs" },
       { label: "Cooking instructors", href: "/for-chefs" },

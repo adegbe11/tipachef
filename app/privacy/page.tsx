@@ -142,7 +142,6 @@ export default function PrivacyPage() {
                   </ul>
                   <p className="mt-3"><strong style={{ color: "#333333", fontWeight: 600 }}>All visitors</strong></p>
                   <ul className="list-disc pl-5 space-y-1">
-                    <li>Anonymised analytics (pages visited, time on site, device type)</li>
                     <li>Cookies, see the Cookies section below</li>
                   </ul>
                 </Section>
@@ -152,7 +151,6 @@ export default function PrivacyPage() {
                     <li>To operate the platform and process tips</li>
                     <li>To verify chef identities and prevent fraud</li>
                     <li>To send transactional emails (tip confirmations, payout notifications)</li>
-                    <li>To improve the product through anonymised analytics</li>
                     <li>To comply with legal and regulatory obligations</li>
                   </ul>
                   <p>We do not sell your data to third parties. We do not use your data to serve advertising.</p>
@@ -170,7 +168,7 @@ export default function PrivacyPage() {
                 </Section>
 
                 <Section id="retention" title="Data retention">
-                  <p>Chef account data is retained for the life of the account plus 2 years after deletion (for legal and tax compliance). Tip transaction records are retained for 7 years as required by financial regulations. Anonymised analytics data has no deletion schedule.</p>
+                  <p>When you delete your account we remove your profile, photos and posts straight away. We keep records of tips and bookings, with the name on them, for legal and tax reasons. Tip transaction records are retained for 7 years as required by financial regulations.</p>
                 </Section>
 
                 <Section id="rights" title="Your rights">
@@ -193,7 +191,6 @@ export default function PrivacyPage() {
                   <p>We use a minimal set of cookies:</p>
                   <ul className="list-disc pl-5 space-y-1">
                     <li><strong style={{ color: "#333333", fontWeight: 600 }}>Session cookie</strong>, keeps you logged in (essential)</li>
-                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Analytics cookie</strong>, anonymised, first-party only, no cross-site tracking</li>
                   </ul>
                   <p>We do not use third-party advertising cookies. You can disable cookies in your browser settings.</p>
                 </Section>
@@ -204,7 +201,7 @@ export default function PrivacyPage() {
                       Stripe's Consumer Terms
                     </a>.
                   </p>
-                  <p>A 5% platform fee is deducted from each tip. The remaining 95% goes to the chef. Card processing fees come out of our 5%.</p>
+                  <p>A 5% platform fee is deducted from each tip. The remaining 95% goes to the chef. Diners pay a small service fee on top of a tip to cover card costs.</p>
                 </Section>
 
                 <Section id="terms" title="Terms of service">

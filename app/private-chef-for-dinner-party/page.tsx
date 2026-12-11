@@ -85,7 +85,7 @@ const d: GuideData = {
     { href: "/private-chef-for-wedding", label: "Private chef for a wedding" },
     { href: "/tipping/do-you-tip-a-private-chef", label: "Do you tip a private chef?" },
   ],
-  cta: { title: "Plan your dinner party", text: "Find a chef in your city, share your date and guest count, and get a menu and price.", href: "/search", label: "Find a private chef" },
+  cta: { title: "Plan your dinner party", text: "Find a chef in your city, share your date and guest count, and get a menu and price.", href: "/private-chef", label: "Find a private chef" },
 };
 
 export default function DinnerPartyChefPage() {

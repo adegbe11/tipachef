@@ -4,25 +4,41 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 
 interface TipSuccessToastProps {
-  reward?: string | null;
+  slug: string;
 }
 
-export default function TipSuccessToast({ reward }: TipSuccessToastProps) {
+/**
+ * Shown after Stripe sends a diner back. The server checks the checkout was
+ * really paid before anything shows, so the chef's reward can't be opened
+ * by typing ?tip=success into the address bar.
+ */
+export default function TipSuccessToast({ slug }: TipSuccessToastProps) {
   const searchParams = useSearchParams();
   const [visible,       setVisible]       = useState(false);
   const [showSecret,    setShowSecret]    = useState(false);
+  const [reward,        setReward]        = useState<string | null>(null);
+  const [kind,          setKind]          = useState<"tip" | "booking">("tip");
 
   useEffect(() => {
-    const tip   = searchParams.get("tip");
-    if (tip === "success") {
-      setVisible(true);
-      // Clear the params without reload
-      const url = new URL(window.location.href);
-      url.searchParams.delete("tip");
-      url.searchParams.delete("amount");
-      window.history.replaceState({}, "", url.toString());
-    }
-  }, [searchParams]);
+    const done = searchParams.get("tip") === "success" || searchParams.get("booking") === "paid";
+    const sessionId = searchParams.get("session_id");
+    if (!done || !sessionId) return;
+
+    // Clear the params without reload
+    const url = new URL(window.location.href);
+    ["tip", "amount", "booking", "session_id"].forEach((k) => url.searchParams.delete(k));
+    window.history.replaceState({}, "", url.toString());
+
+    fetch(`/api/checkout-result?session_id=${encodeURIComponent(sessionId)}&slug=${encodeURIComponent(slug)}`)
+      .then((r) => r.json())
+      .then((d: { paid?: boolean; kind?: "tip" | "booking"; reward?: string | null }) => {
+        if (!d.paid) return;
+        setKind(d.kind ?? "tip");
+        setReward(d.reward ?? null);
+        setVisible(true);
+      })
+      .catch(() => undefined);
+  }, [searchParams, slug]);
 
   if (!visible) return null;
 
@@ -96,7 +112,7 @@ export default function TipSuccessToast({ reward }: TipSuccessToastProps) {
             </div>
             <div className="flex-1">
               <p className="text-white font-semibold text-sm">
-                Tip sent! 🙏
+                {kind === "booking" ? "Booking paid" : "Tip sent! 🙏"}
               </p>
               {reward && (
                 <button
@@ -108,7 +124,7 @@ export default function TipSuccessToast({ reward }: TipSuccessToastProps) {
                 </button>
               )}
               {!reward && (
-                <p className="text-white/60 text-xs">The chef will be thrilled.</p>
+                <p className="text-white/60 text-xs">{kind === "booking" ? "Your date is booked with the chef." : "The chef will be thrilled."}</p>
               )}
             </div>
             <button

@@ -144,7 +144,7 @@ export default function ForChefsPage() {
             <p className="eyebrow mb-8 text-center">Why chefs choose Tip a Chef</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "14px" }}>
               {[
-                { icon: "💸", title: "Keep 95%", body: "We keep 5% and cover the card fees. There is no restaurant pool." },
+                { icon: "💸", title: "Keep 95%", body: "We keep 5%. Diners pay the card fee. There is no restaurant pool." },
                 { icon: "🆓", title: "Free to join", body: "No monthly fee, no setup fee, no hidden charge. Your profile is yours for life." },
                 { icon: "📱", title: "No app for diners", body: "Diners scan a QR code and pay from the browser. Nothing to download. Higher conversion." },
                 { icon: "🌍", title: "Works anywhere you cook", body: "Restaurant, private event, pop-up, supper club. Your profile moves with you." },

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { adminClient, getRequestUser } from "@/lib/supabase/user";
 import { TIP_LIMITS, BOOKING_MAX_MULTIPLE, chefCurrency, formatMinor } from "@/lib/currency";
 import { sendEmail, firstName } from "@/lib/email";
+import { canTakePayments } from "@/lib/stripe-status";
 
 export const dynamic = "force-dynamic";
 
@@ -33,8 +34,8 @@ export async function POST(request: NextRequest) {
     if (inquiry.paid_at) return NextResponse.json({ error: "Already paid" }, { status: 409 });
 
     const { data: chef } = await db.from("chefs").select("*").eq("id", user.id).single();
-    if (!chef?.stripe_account_id) {
-      return NextResponse.json({ error: "Connect payouts first" }, { status: 409 });
+    if (!chef || !(await canTakePayments(chef.stripe_account_id))) {
+      return NextResponse.json({ error: "Finish your Stripe setup first" }, { status: 409 });
     }
 
     const currency = chefCurrency(chef);
@@ -72,7 +73,7 @@ export async function POST(request: NextRequest) {
     });
     return NextResponse.json({ url, currency, emailed });
   } catch (err) {
-    const msg = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json({ error: msg }, { status: 500 });
+    console.error("quotes failed", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
   }
 }

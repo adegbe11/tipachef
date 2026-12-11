@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServerClient } from "@/lib/supabase-server";
+import { LIVE_CHEFS } from "@/lib/chef-live";
 
 export async function GET(req: NextRequest) {
   const q     = req.nextUrl.searchParams.get("q")     ?? "";
@@ -11,7 +12,8 @@ export async function GET(req: NextRequest) {
   // stored in `bio` (see onboarding, which maps bio <-> restaurant).
   let query = supabase
     .from("chefs")
-    .select("id, name, slug, role, bio, image_url, city, available_for_hire");
+    .select("id, name, slug, role, bio, image_url, city, available_for_hire")
+    .or(LIVE_CHEFS);
 
   if (q.trim())     query = query.ilike("name", `%${q.trim()}%`);
   if (venue.trim()) query = query.ilike("bio", `%${venue.trim()}%`);

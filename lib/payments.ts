@@ -30,7 +30,9 @@ export async function recordTip(
   const existing = await db.from("tips").select("id").eq("stripe_payment_id", paymentId).maybeSingle();
   if (existing.data) return { id: existing.data.id, chefId: md.chef_id };
 
-  const amount = session.amount_total ?? 0;
+  // The tip itself, without the diner's service fee. Older sessions have no
+  // tip_cents and no fee, so the total is the tip.
+  const amount = Number(md.tip_cents) > 0 ? Number(md.tip_cents) : (session.amount_total ?? 0);
   const tipper = md.tipper_name || "Anonymous";
   const { data, error } = await db
     .from("tips")
