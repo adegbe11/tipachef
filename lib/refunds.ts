@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { query } from "./db";
 import { stripe } from "./stripe";
 
 /**
@@ -54,16 +54,15 @@ export async function returnAfterWin(charge: Stripe.Charge): Promise<void> {
 
 /** Marks the tip or booking behind a payment as refunded or disputed. */
 export async function markPayment(
-  db: SupabaseClient,
   paymentIntentId: string | null,
   what: "refunded" | "disputed",
 ): Promise<void> {
   if (!paymentIntentId) return;
-  const now = new Date().toISOString();
-  const col = what === "refunded" ? "refunded_at" : "disputed_at";
-  await db.from("tips").update({ [col]: now }).eq("stripe_payment_id", paymentIntentId);
   if (what === "refunded") {
-    await db.from("hire_inquiries").update({ refunded_at: now, status: "closed" }).eq("stripe_payment_id", paymentIntentId);
+    await query("update tips set refunded_at = now(), updated_at = now() where stripe_payment_id = $1", [paymentIntentId]);
+    await query("update hire_inquiries set refunded_at = now(), status = 'closed' where stripe_payment_id = $1", [paymentIntentId]);
+  } else {
+    await query("update tips set disputed_at = now(), updated_at = now() where stripe_payment_id = $1", [paymentIntentId]);
   }
 }
 

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { adminClient, getRequestUser } from "@/lib/supabase/user";
+import { one, query } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth/server";
+import { LIVE_CHEF_SQL } from "@/lib/chef-live";
 import { connectStatus } from "@/lib/stripe-status";
 import { TIP_LIMITS } from "@/lib/currency";
 
@@ -14,18 +16,17 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(request: NextRequest) {
   try {
-    const user = await getRequestUser(request);
+    const user = await getCurrentUser(request);
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const db = adminClient();
-    const { data: chef } = await db.from("chefs").select("*").eq("id", user.id).maybeSingle();
+    const chef = await one<{ stripe_account_id: string | null; currency: string | null }>(
+      `select stripe_account_id, currency from chefs where id = $1 and ${LIVE_CHEF_SQL}`, [user.id]);
     if (!chef) return NextResponse.json({ error: "Chef not found" }, { status: 404 });
 
-    const status = await connectStatus(chef.stripe_account_id as string | null);
+    const status = await connectStatus(chef.stripe_account_id);
     const cur = status.defaultCurrency;
     if (status.chargesEnabled && cur && TIP_LIMITS[cur] && chef.currency !== cur) {
-      // Fails quietly on a database without the currency column.
-      await db.from("chefs").update({ currency: cur }).eq("id", user.id);
+      await query("update chefs set currency = $2, updated_at = now() where id = $1", [user.id, cur]);
     }
 
     return NextResponse.json({
@@ -47,22 +48,18 @@ export async function GET(request: NextRequest) {
  */
 export async function POST(request: NextRequest) {
   try {
-    const user = await getRequestUser(request);
+    const user = await getCurrentUser(request);
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const body = await request.json().catch(() => ({}));
     const fromApp = body?.from === "app";
 
-    const db = adminClient();
-    const { data: chef } = await db
-      .from("chefs")
-      .select("slug, name, stripe_account_id")
-      .eq("id", user.id)
-      .single();
+    const chef = await one<{ slug: string | null; name: string | null; stripe_account_id: string | null }>(
+      `select slug, name, stripe_account_id from chefs where id = $1 and ${LIVE_CHEF_SQL}`, [user.id]);
 
     if (!chef) return NextResponse.json({ error: "Chef not found" }, { status: 404 });
 
-    let accountId = chef.stripe_account_id as string | null;
+    let accountId = chef.stripe_account_id;
 
     if (!accountId) {
       const account = await stripe.accounts.create({
@@ -72,7 +69,11 @@ export async function POST(request: NextRequest) {
         business_profile: { mcc: "5812", url: `https://tipachef.com/${chef.slug}` },
       });
       accountId = account.id;
-      await db.from("chefs").update({ stripe_account_id: accountId }).eq("id", user.id);
+      // Only the first account sticks: a second click racing this one reuses it.
+      const saved = await one<{ stripe_account_id: string }>(
+        `update chefs set stripe_account_id = coalesce(stripe_account_id, $2), updated_at = now()
+          where id = $1 returning stripe_account_id`, [user.id, accountId]);
+      if (saved?.stripe_account_id) accountId = saved.stripe_account_id;
     }
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";

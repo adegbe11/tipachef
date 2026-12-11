@@ -3,9 +3,9 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { QRCodeSVG } from "qrcode.react";
-import { createClient } from "@/lib/supabase/client";
-import { AuthShell, Heading, Field, Notice, Primary, Providers, Divider, Legal, Badge, authStyles as s } from "@/components/auth/AuthUI";
+import { AuthShell, Heading, Field, Notice, Primary, Providers, Divider, Legal, Badge, googleEnabled, authStyles as s } from "@/components/auth/AuthUI";
 import { checkEmail as validateEmail } from "@/lib/email-check";
+import { api, startGoogle } from "@/lib/api-client";
 
 export default function SignUp() {
   const [slug,       setSlug]       = useState("");
@@ -22,40 +22,22 @@ export default function SignUp() {
   const slugValue  = slug.toLowerCase().replace(/[^a-z0-9-]/g, "");
   const profileUrl = `tipachef.com/${slugValue || "yourname"}`;
   const fullUrl    = `https://tipachef.com/${slugValue}`;
-  const supabase   = createClient();
 
   // Debounce slug availability check
   useEffect(() => {
     if (!slugValue || slugValue.length < 2) { setSlugStatus("idle"); return; }
     setSlugStatus("checking");
     const timer = setTimeout(async () => {
-      const res  = await fetch(`/api/chefs?slug=${slugValue}`);
-      const data = await res.json();
+      const { data } = await api<{ available?: boolean }>(`/api/chefs?slug=${encodeURIComponent(slugValue)}`);
       setSlugStatus(data.available ? "available" : "taken");
     }, 500);
     return () => clearTimeout(timer);
   }, [slugValue]);
 
   async function signUpWithGoogle() {
-    setLoading(true);
-    const { error: oauthError } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: `${window.location.origin}/api/auth/callback?slug=${slugValue}&next=/onboarding`,
-      },
-    });
-    if (oauthError) { setError(oauthError.message); setLoading(false); }
-  }
-
-  async function signUpWithApple() {
-    setLoading(true);
-    const { error: oauthError } = await supabase.auth.signInWithOAuth({
-      provider: "apple",
-      options: {
-        redirectTo: `${window.location.origin}/api/auth/callback?slug=${slugValue}&next=/onboarding`,
-      },
-    });
-    if (oauthError) { setError(oauthError.message); setLoading(false); }
+    setLoading(true); setError("");
+    const problem = await startGoogle(`/onboarding?slug=${slugValue}`);
+    if (problem) { setError(problem); setLoading(false); }
   }
 
   async function signUpWithEmail() {
@@ -65,54 +47,14 @@ export default function SignUp() {
     if (trap) { setCheckEmail(true); return; }
     const checked = validateEmail(email);
     if (!checked.ok) { setError(checked.error); setSuggest(checked.suggestion || ""); return; }
+    if (password.length < 8) { setError("Use 8 or more characters for your password."); return; }
     setLoading(true);
 
-    const { data: signUpData, error: signUpError } = await supabase.auth.signUp({
-      email: checked.email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/api/auth/callback?slug=${slugValue}&next=/onboarding`,
-        data: { slug: slugValue },
-      },
-    });
-
-    if (signUpError) {
-      // Translate cryptic Supabase errors into plain English
-      const msg = signUpError.message.toLowerCase();
-      if (msg.includes("already registered") || msg.includes("already exists") || msg.includes("email already")) {
-        setError("An account with this email already exists. Please sign in instead.");
-      } else if (msg.includes("password")) {
-        setError("Password must be at least 6 characters.");
-      } else {
-        setError(signUpError.message);
-      }
-      setLoading(false);
-      return;
-    }
-
-    const user = signUpData?.user;
-
-    if (user) {
-      // Create chef profile using the user from signUp response
-      await supabase.from("chefs").upsert({
-        id:   user.id,
-        slug: slugValue,
-        name: email.split("@")[0],
-      }, { onConflict: "id" });
-
-      if (signUpData?.session) {
-        // Session created immediately (email confirmation disabled) -- go to onboarding
-        window.location.href = "/onboarding";
-      } else {
-        // Email confirmation required -- show "check your email" screen
-        setLoading(false);
-        setCheckEmail(true);
-      }
-    } else {
-      // Supabase returned no user and no error -- treat as "check your email"
-      setLoading(false);
-      setCheckEmail(true);
-    }
+    const { ok, data } = await api("/api/auth/sign-up", { method: "POST", body: { email: checked.email, password, slug: slugValue } });
+    setLoading(false);
+    if (!ok) { setError(data.error ?? "We couldn't create your account. Please try again."); return; }
+    // Same screen whether the email is new or already has an account.
+    setCheckEmail(true);
   }
 
   const canProceed = slugValue.length >= 2 && slugStatus === "available";
@@ -122,7 +64,7 @@ export default function SignUp() {
       {checkEmail ? (
         <div className={s.center}>
           <Badge kind="mail" />
-          <Heading title="Check your email" lede={<>We sent a link to <strong>{email}</strong>. Open it to activate your account and set up your chef page.</>} />
+          <Heading title="Check your email" lede={<>We sent a link to <strong>{email}</strong>. Open it to activate your account and set up your chef page. Already have an account? Sign in instead.</>} />
           <p className={s.alt}><Link href="/login">Back to sign in</Link></p>
         </div>
       ) : !showAuth ? (
@@ -155,10 +97,14 @@ export default function SignUp() {
         <>
           <Heading eyebrow={profileUrl} title="Create your account" lede="Choose how you’d like to sign up." />
           {error && (
-            <Notice action={<>suggest && <button type="button" onClick={() => { setEmail(suggest); setSuggest(""); setError(""); }}>Use it</button>{error.includes("already exists") && <Link href="/login">Sign in</Link>}</>}>{error}</Notice>
+            <Notice action={suggest ? <button type="button" onClick={() => { setEmail(suggest); setSuggest(""); setError(""); }}>Use it</button> : undefined}>{error}</Notice>
           )}
-          <Providers onGoogle={signUpWithGoogle} onApple={signUpWithApple} disabled={loading} />
-          <Divider>or use your email</Divider>
+          {googleEnabled && (
+            <>
+              <Providers onGoogle={signUpWithGoogle} disabled={loading} />
+              <Divider>or use your email</Divider>
+            </>
+          )}
           <div className={s.stack}>
             <Field label="Email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             <input type="text" name="website" value={trap} onChange={(e) => setTrap(e.target.value)} tabIndex={-1} autoComplete="off" aria-hidden="true" className={s.trap} />

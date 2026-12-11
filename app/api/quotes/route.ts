@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminClient, getRequestUser } from "@/lib/supabase/user";
+import { one, query } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth/server";
+import { LIVE_CHEF_SQL } from "@/lib/chef-live";
 import { TIP_LIMITS, BOOKING_MAX_MULTIPLE, chefCurrency, formatMinor } from "@/lib/currency";
 import { sendEmail, firstName } from "@/lib/email";
 import { canTakePayments } from "@/lib/stripe-status";
@@ -13,27 +15,24 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: NextRequest) {
   try {
-    const user = await getRequestUser(request);
+    const user = await getCurrentUser(request);
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const { inquiryId, amountCents, note } = await request.json();
+    const { inquiryId, amountCents, note } = await request.json().catch(() => ({}));
     const amount = Number(amountCents);
     if (!/^[0-9a-f-]{36}$/i.test(String(inquiryId)) || !Number.isInteger(amount)) {
       return NextResponse.json({ error: "Invalid quote" }, { status: 400 });
     }
 
-    const db = adminClient();
-    const { data: inquiry } = await db
-      .from("hire_inquiries")
-      .select("id, chef_id, status, paid_at, name, email, event_type, event_date")
-      .eq("id", inquiryId)
-      .maybeSingle();
+    const inquiry = await one<{ id: string; chef_id: string; status: string | null; paid_at: Date | null; name: string; email: string; event_type: string | null; event_date: string | null }>(
+      "select id, chef_id, status, paid_at, name, email, event_type, event_date from hire_inquiries where id = $1", [inquiryId]);
     if (!inquiry || inquiry.chef_id !== user.id) {
       return NextResponse.json({ error: "Request not found" }, { status: 404 });
     }
     if (inquiry.paid_at) return NextResponse.json({ error: "Already paid" }, { status: 409 });
 
-    const { data: chef } = await db.from("chefs").select("*").eq("id", user.id).single();
+    const chef = await one<{ name: string | null; slug: string | null; currency: string | null; stripe_account_id: string | null }>(
+      `select name, slug, currency, stripe_account_id from chefs where id = $1 and ${LIVE_CHEF_SQL}`, [user.id]);
     if (!chef || !(await canTakePayments(chef.stripe_account_id))) {
       return NextResponse.json({ error: "Finish your Stripe setup first" }, { status: 409 });
     }
@@ -44,16 +43,16 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid amount" }, { status: 400 });
     }
 
-    const { error } = await db
-      .from("hire_inquiries")
-      .update({
-        quote_cents: amount,
-        quote_currency: currency,
-        quote_note: typeof note === "string" ? note.trim().slice(0, 300) || null : null,
-        status: inquiry.status === "new" ? "contacted" : inquiry.status,
-      })
-      .eq("id", inquiry.id);
-    if (error) throw new Error(error.message);
+    await query(
+      "update hire_inquiries set quote_cents = $2, quote_currency = $3, quote_note = $4, status = $5 where id = $1",
+      [
+        inquiry.id,
+        amount,
+        currency,
+        typeof note === "string" ? note.trim().slice(0, 300) || null : null,
+        inquiry.status === "new" ? "contacted" : inquiry.status,
+      ],
+    );
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
     const url = `${appUrl}/pay/${inquiry.id}`;

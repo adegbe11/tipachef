@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminClient, getRequestUser } from "@/lib/supabase/user";
+import { one, tx } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth/server";
 
 export const dynamic = "force-dynamic";
 
@@ -11,27 +12,21 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
  */
 export async function POST(request: NextRequest) {
   try {
-    const user = await getRequestUser(request);
+    const user = await getCurrentUser(request);
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
     const { inquiryId } = await request.json().catch(() => ({}));
     if (!UUID.test(String(inquiryId ?? ""))) return NextResponse.json({ error: "Invalid request" }, { status: 400 });
 
-    const db = adminClient();
-    const { data: inquiry } = await db
-      .from("hire_inquiries")
-      .select("id, chef_id, email")
-      .eq("id", inquiryId)
-      .maybeSingle();
+    const inquiry = await one<{ id: string; chef_id: string; email: string }>(
+      "select id, chef_id, email from hire_inquiries where id = $1", [inquiryId]);
     if (!inquiry || inquiry.chef_id !== user.id) return NextResponse.json({ error: "Request not found" }, { status: 404 });
 
-    const { error } = await db
-      .from("chef_blocks")
-      .upsert({ chef_id: user.id, email: String(inquiry.email).toLowerCase() }, { onConflict: "chef_id,email" });
-    if (error) throw new Error(error.message);
-
-    await db.from("hire_inquiries").update({ status: "closed" }).eq("id", inquiry.id);
-    await db.from("hire_inquiries").update({ blocked: true }).eq("id", inquiry.id);
+    await tx(async (q) => {
+      await q("insert into chef_blocks (chef_id, email) values ($1, $2) on conflict (chef_id, email) do nothing",
+        [user.id, String(inquiry.email).toLowerCase()]);
+      await q("update hire_inquiries set status = 'closed', blocked = true where id = $1", [inquiry.id]);
+    });
 
     return NextResponse.json({ blocked: true });
   } catch (err) {

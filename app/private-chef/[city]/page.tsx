@@ -7,7 +7,8 @@ import { getLocationBySlug, getNearbyLocations }           from "@/lib/locations
 import { getCity, getNearbyCities, getTopCities, getAllCitySlugs } from "@/lib/all-cities";
 import { robotsForCity } from "@/lib/city-seo";
 import { assignAuthor, authorJsonLd } from "@/lib/authors";
-import { createServerClient }  from "@/lib/supabase-server";
+import { many }                from "@/lib/db";
+import { LIVE_CHEF_SQL }       from "@/lib/chef-live";
 import LightNavbar             from "@/components/LightNavbar";
 import Footer                  from "@/components/Footer";
 import CityByline              from "@/components/CityByline";
@@ -112,14 +113,9 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
 
   let chefs: DbChef[] = [];
   try {
-    const supabase = createServerClient();
-    const { data: rows } = await supabase
-      .from("chefs")
-      .select("slug, name, role, bio, image_url, goal_current")
-      .eq("city", citySlug)
-      .or("role.is.null,role.neq.deleted")
-      .limit(12);
-    chefs = (rows ?? []) as DbChef[];
+    chefs = (await many(
+      `select slug, name, role, bio, image_url, goal_current from chefs
+        where city = $1 and slug is not null and ${LIVE_CHEF_SQL} limit 12`, [citySlug])) as DbChef[];
   } catch { /* build-time fallback */ }
 
   const hasChefs = chefs.length > 0;

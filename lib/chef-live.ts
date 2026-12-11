@@ -5,9 +5,9 @@
  */
 export const DELETED_ROLE = "deleted";
 
-/** Supabase `.or()` filter that leaves deleted accounts out. */
-export const LIVE_CHEFS = `role.is.null,role.neq.${DELETED_ROLE}`;
-
 export function isDeletedChef(chef: { role?: unknown } | null | undefined): boolean {
   return chef?.role === DELETED_ROLE;
 }
+
+/** SQL condition that leaves deleted accounts out (chefs table, no alias). */
+export const LIVE_CHEF_SQL = `(role is null or role <> '${DELETED_ROLE}')`;

@@ -1,8 +1,7 @@
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { createClient } from "@/lib/supabase/server";
-import { createServerClient } from "@/lib/supabase-server";
+import { many, one } from "@/lib/db";
 import ChefProfileView, { type ChefViewData } from "@/components/ChefProfileView";
 import TipSuccessToast from "@/components/TipSuccessToast";
 import { jsonLd as safeJsonLd } from "@/lib/json-ld";
@@ -109,12 +108,8 @@ export async function generateMetadata(
     };
   }
 
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("chefs")
-    .select("name, bio, role, image_url")
-    .eq("slug", params.slug.toLowerCase())
-    .single();
+  const data = await one<{ name: string | null; bio: string | null; role: string | null; image_url: string | null }>(
+    "select name, bio, role, image_url from chefs where slug = $1", [params.slug.toLowerCase()]);
 
   if (!data || isDeletedChef(data)) return { title: "Chef Not Found, Tip a Chef", robots: { index: false } };
 
@@ -158,7 +153,6 @@ interface ChefRow {
   goal_label: string | null;
   goal_target: number;
   goal_current: number;
-  tip_reward: string | null;
   available_for_hire?: boolean | null;
 }
 
@@ -176,7 +170,7 @@ interface TipRow {
   amount_cents: number;
   message: string | null;
   tipper_name: string | null;
-  created_at: string;
+  created_at: string | Date;
 }
 
 interface PostRow {
@@ -188,10 +182,10 @@ interface PostRow {
   prep_time: string | null;
   cook_time: string | null;
   servings: string | null;
-  created_at: string;
+  created_at: string | Date;
 }
 
-function timeAgo(dateStr: string) {
+function timeAgo(dateStr: string | Date) {
   const diff = Date.now() - new Date(dateStr).getTime();
   const mins = Math.floor(diff / 60000);
   if (mins < 60)  return `${mins}m ago`;
@@ -222,41 +216,29 @@ function buildPersonSchema(chef: ChefViewData) {
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 export default async function ChefProfile({ params }: { params: { slug: string } }) {
 
-  /* ── Real chef from Supabase, always checked first so real chefs take
+  /* ── Real chef from the database, always checked first so real chefs take
         precedence over demo slugs. Demo is fallback only. ── */
-  const supabase    = await createClient();
-  const adminClient = createServerClient();
-
-  const { data: raw } = await supabase
-    .from("chefs")
-    .select("*")
-    .eq("slug", params.slug.toLowerCase())
-    .single();
+  const raw = (await one(
+    `select id, currency, verified, slug, name, role, hook, image_url, cover_url, bio, city, cuisines,
+            goal_label, goal_target, goal_current, available_for_hire
+       from chefs where slug = $1`, [params.slug.toLowerCase()])) as ChefRow | null;
 
   if (raw && isDeletedChef(raw)) notFound();
 
   /* ── Real chef found, render them (takes precedence over demo slugs) ── */
   if (raw) {
-    const row = raw as unknown as ChefRow;
+    const row = raw;
 
-    const [{ data: tips }, { data: postsData }] = await Promise.all([
-      adminClient
-        .from("tips")
-        .select("*")
-        .eq("chef_id", row.id)
-        .not("message", "is", null)
-        .order("created_at", { ascending: false })
-        .limit(10),
-      adminClient
-        .from("posts")
-        .select("*")
-        .eq("chef_id", row.id)
-        .eq("is_public", true)
-        .order("created_at", { ascending: false })
-        .limit(20),
+    const [tips, postsData] = await Promise.all([
+      many(
+        `select id, amount_cents, message, tipper_name, created_at from tips
+          where chef_id = $1 and message is not null order by created_at desc limit 10`, [row.id]),
+      many(
+        `select id, title, body, post_type, ingredients, prep_time, cook_time, servings, created_at from posts
+          where chef_id = $1 and is_public = true order by created_at desc limit 20`, [row.id]),
     ]);
 
-    const posts = ((postsData ?? []) as PostRow[]).map((p) => ({
+    const posts = (postsData as PostRow[]).map((p) => ({
       id:          p.id,
       title:       p.title,
       body:        p.body,
@@ -265,10 +247,10 @@ export default async function ChefProfile({ params }: { params: { slug: string }
       prep_time:   p.prep_time,
       cook_time:   p.cook_time,
       servings:    p.servings,
-      created_at:  p.created_at,
+      created_at:  new Date(p.created_at).toISOString(),
     }));
 
-    const wall: ChefViewData["wall"] = ((tips ?? []) as TipRow[]).map((t) => ({
+    const wall: ChefViewData["wall"] = (tips as TipRow[]).map((t) => ({
       name:    t.tipper_name ?? "Anonymous",
       amount:  Math.round(t.amount_cents / 100),
       message: t.message ?? "",

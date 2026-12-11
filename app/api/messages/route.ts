@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminClient, getRequestUser } from "@/lib/supabase/user";
+import { one, query } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth/server";
 import { sendEmail, firstName } from "@/lib/email";
 
 export const dynamic = "force-dynamic";
@@ -11,34 +12,24 @@ export const dynamic = "force-dynamic";
  */
 export async function POST(request: NextRequest) {
   try {
-    const user = await getRequestUser(request);
+    const user = await getCurrentUser(request);
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const { inquiryId, body } = await request.json();
+    const { inquiryId, body } = await request.json().catch(() => ({}));
     const text = typeof body === "string" ? body.trim().slice(0, 4_000) : "";
     if (!/^[0-9a-f-]{36}$/i.test(String(inquiryId)) || !text) {
       return NextResponse.json({ error: "Invalid message" }, { status: 400 });
     }
 
-    const db = adminClient();
-    const { data: inquiry } = await db
-      .from("hire_inquiries")
-      .select("id, chef_id, name, email, event_type")
-      .eq("id", inquiryId)
-      .maybeSingle();
+    const inquiry = await one<{ id: string; chef_id: string; name: string; email: string; event_type: string | null }>(
+      "select id, chef_id, name, email, event_type from hire_inquiries where id = $1", [inquiryId]);
     if (!inquiry || inquiry.chef_id !== user.id) {
       return NextResponse.json({ error: "Request not found" }, { status: 404 });
     }
 
-    const { error } = await db.from("messages").insert({
-      inquiry_id: inquiry.id,
-      chef_id: user.id,
-      sender: "chef",
-      body: text,
-    });
-    if (error) throw new Error(error.message);
+    await query("insert into messages (inquiry_id, chef_id, sender, body) values ($1, $2, 'chef', $3)", [inquiry.id, user.id, text]);
 
-    const { data: chef } = await db.from("chefs").select("name, slug").eq("id", user.id).maybeSingle();
+    const chef = await one<{ name: string | null; slug: string | null }>("select name, slug from chefs where id = $1", [user.id]);
     const chefName = chef?.name ?? chef?.slug ?? "Your chef";
     const emailed = await sendEmail({
       to: inquiry.email,

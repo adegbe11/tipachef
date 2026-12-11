@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { createServiceClient } from "@/lib/supabase/server";
+import { one } from "@/lib/db";
+import { LIVE_CHEF_SQL } from "@/lib/chef-live";
 
 import { TIP_LIMITS, chefCurrency, platformFee, tipServiceFee } from "@/lib/currency";
 import { canTakePayments } from "@/lib/stripe-status";
@@ -30,14 +31,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid tip data" }, { status: 400 });
     }
 
-    const supabase = await createServiceClient();
-    const { data: chef } = await supabase
-      .from("chefs")
-      // "*" rather than a column list, so a database where the currency
-      // column has not been added yet still finds the chef.
-      .select("*")
-      .eq("slug", normalizedSlug)
-      .single();
+    const chef = await one<{ id: string; name: string | null; currency: string | null; stripe_account_id: string | null }>(
+      `select id, name, currency, stripe_account_id from chefs where slug = $1 and ${LIVE_CHEF_SQL}`, [normalizedSlug]);
 
     if (!chef) {
       return NextResponse.json({ error: "Chef not found" }, { status: 404 });
@@ -108,7 +103,7 @@ export async function POST(request: NextRequest) {
     const platformFeeCents = platformFee(normalizedAmount) + serviceFee;
     sessionParams.payment_intent_data = {
       application_fee_amount: platformFeeCents,
-      transfer_data: { destination: chef.stripe_account_id },
+      transfer_data: { destination: chef.stripe_account_id! },
     };
 
     const session = await stripe.checkout.sessions.create(sessionParams);

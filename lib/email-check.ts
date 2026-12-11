@@ -1,5 +1,5 @@
 /**
- * Checks an address before Supabase sends to it. Every confirmation or reset
+ * Checks an address before we send to it. Every confirmation or reset
  * email sent to a mistyped or throwaway address bounces, and too many bounces
  * get the project's email sending restricted.
  */

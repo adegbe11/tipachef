@@ -1,18 +1,16 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
-import { isReservedSlug } from "@/lib/reserved";
+import { cleanSlug, slugAvailable } from "@/lib/chefs";
+
+export const dynamic = "force-dynamic";
 
 // GET /api/chefs?slug=marcus, check slug availability
 export async function GET(request: NextRequest) {
-  const slug = request.nextUrl.searchParams.get("slug");
-  if (!slug || isReservedSlug(slug)) return NextResponse.json({ available: false });
-
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("chefs")
-    .select("slug")
-    .eq("slug", slug)
-    .maybeSingle();
-
-  return NextResponse.json({ available: !data });
+  const raw = request.nextUrl.searchParams.get("slug") ?? "";
+  const slug = cleanSlug(raw);
+  if (!slug || slug !== raw.trim().toLowerCase()) return NextResponse.json({ available: false });
+  try {
+    return NextResponse.json({ available: await slugAvailable(slug) }, { headers: { "Cache-Control": "no-store" } });
+  } catch {
+    return NextResponse.json({ available: false });
+  }
 }

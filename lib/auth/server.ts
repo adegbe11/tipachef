@@ -246,3 +246,23 @@ export async function checkPassword(rawEmail: unknown, rawPassword: unknown): Pr
   if (!row.email_confirmed_at) return { error: "Confirm your email first. The link is in your inbox.", status: 400 };
   return { user: toAuthUser(row) };
 }
+
+/** True when the request carries an app's Bearer token. */
+export function hasBearer(request: Request) {
+  return Boolean(bearer(request.headers.get("authorization")));
+}
+
+/**
+ * For requests that change something: the apps send a Bearer token, which
+ * another site can't attach; a browser request must come from this site.
+ */
+export function writeAllowed(request: Request) {
+  return hasBearer(request) || sameOrigin(request);
+}
+
+/** A path on this site to land on after signing in, or the fallback. */
+export function safeNext(value: unknown, fallback = "/dashboard") {
+  if (typeof value !== "string" || value.length > 500 || !value.startsWith("/") || value.startsWith("//")) return fallback;
+  if (/[\\@\s\u0000-\u001f\u007f]/.test(value)) return fallback;
+  return value;
+}

@@ -160,7 +160,8 @@ export default function PrivacyPage() {
                   <p>We share data only with the following trusted third parties, only to the extent necessary:</p>
                   <ul className="list-disc pl-5 space-y-1">
                     <li><strong style={{ color: "#333333", fontWeight: 600 }}>Stripe</strong>, payment processing and identity verification</li>
-                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Supabase</strong>, secure database hosting</li>
+                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Railway</strong>, secure database hosting</li>
+                    <li><strong style={{ color: "#333333", fontWeight: 600 }}>Cloudflare</strong>, photo storage</li>
                     <li><strong style={{ color: "#333333", fontWeight: 600 }}>Vercel</strong>, website hosting</li>
                     <li><strong style={{ color: "#333333", fontWeight: 600 }}>Resend</strong>, transactional email delivery</li>
                   </ul>

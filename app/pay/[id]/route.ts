@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { adminClient } from "@/lib/supabase/user";
+import { one } from "@/lib/db";
 import { platformFee } from "@/lib/currency";
 import { canTakePayments } from "@/lib/stripe-status";
 
@@ -37,16 +37,17 @@ const PREVIEW_BOT = /bot|crawler|spider|preview|facebookexternalhit|whatsapp|tel
 async function handle(request: NextRequest, id: string) {
   if (!/^[0-9a-f-]{36}$/i.test(id)) return page("This payment link is not valid.", 404);
 
-  const db = adminClient();
-  const { data: inquiry } = await db.from("hire_inquiries").select("*").eq("id", id).maybeSingle();
+  const inquiry = await one<{
+    id: string; chef_id: string; email: string | null; status: string | null; blocked: boolean; paid_at: Date | null;
+    quote_cents: number | null; quote_currency: string | null; quote_note: string | null; event_type: string | null; event_date: string | null;
+  }>(
+    `select id, chef_id, email, status, blocked, paid_at, quote_cents, quote_currency, quote_note, event_type, event_date
+       from hire_inquiries where id = $1`, [id]);
   if (!inquiry || !inquiry.quote_cents) return page("This payment link is not active.", 404);
   if (inquiry.blocked || (inquiry.status === "closed" && !inquiry.paid_at)) return page("This request is closed.", 410);
 
-  const { data: chef } = await db
-    .from("chefs")
-    .select("id, name, slug, stripe_account_id")
-    .eq("id", inquiry.chef_id)
-    .maybeSingle();
+  const chef = await one<{ id: string; name: string | null; slug: string; stripe_account_id: string | null }>(
+    "select id, name, slug, stripe_account_id from chefs where id = $1", [inquiry.chef_id]);
   const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
   if (chef && inquiry.paid_at) return NextResponse.redirect(`${appUrl}/${chef.slug}?booking=paid`, 303);
   if (!chef || !(await canTakePayments(chef.stripe_account_id))) return page("This chef cannot take payments right now.", 409);
@@ -75,7 +76,7 @@ async function handle(request: NextRequest, id: string) {
     ],
     payment_intent_data: {
       application_fee_amount: platformFee(amount),
-      transfer_data: { destination: chef.stripe_account_id },
+      transfer_data: { destination: chef.stripe_account_id! },
     },
     metadata: { kind: "booking", inquiry_id: inquiry.id, chef_id: chef.id, chef_slug: chef.slug },
     success_url: `${appUrl}/${chef.slug}?booking=paid&session_id={CHECKOUT_SESSION_ID}`,

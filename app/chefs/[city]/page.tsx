@@ -3,7 +3,8 @@ import type { Metadata }                  from "next";
 import Image                              from "next/image";
 import Link                               from "next/link";
 import { CITIES, CHEF_CARDS, CityData }  from "@/lib/pseo-data";
-import { createServerClient }             from "@/lib/supabase-server";
+import { many }                           from "@/lib/db";
+import { LIVE_CHEF_SQL }                  from "@/lib/chef-live";
 import Navbar                             from "@/components/Navbar";
 import Footer                             from "@/components/Footer";
 import { jsonLd as safeJsonLd } from "@/lib/json-ld";
@@ -18,13 +19,10 @@ export async function generateStaticParams() {
   const known = Object.keys(CITIES).map((city) => ({ city }));
   // Also pull any cities already in the DB at build time
   try {
-    const supabase = createServerClient();
-    const { data } = await supabase
-      .from("chefs")
-      .select("city")
-      .not("city", "is", null);
-    const dbCities = (data ?? [])
-      .map((r: { city: string }) => r.city)
+    const data = await many<{ city: string }>(
+      `select distinct city from chefs where city is not null and ${LIVE_CHEF_SQL}`);
+    const dbCities = data
+      .map((r) => r.city)
       .filter(Boolean)
       .map((c: string) => ({ city: c }));
     return [...known, ...dbCities];
@@ -77,17 +75,12 @@ export default async function CityPage({ params }: { params: { city: string } })
   const country   = staticDat?.country ?? "";
   const intro     = staticDat?.intro ?? `Discover chefs cooking in ${cityName} and send them a direct tip in thirty seconds.`;
 
-  // ── Pull real chefs from Supabase for this city ──
+  // ── Pull real chefs for this city ──
   let dbChefs: DbChef[] = [];
   try {
-    const supabase = createServerClient();
-    const { data } = await supabase
-      .from("chefs")
-      .select("slug, name, role, bio, image_url, goal_current")
-      .eq("city", citySlug)
-      .or("role.is.null,role.neq.deleted")
-      .limit(24);
-    dbChefs = (data ?? []) as DbChef[];
+    dbChefs = (await many(
+      `select slug, name, role, bio, image_url, goal_current from chefs
+        where city = $1 and slug is not null and ${LIVE_CHEF_SQL} limit 24`, [citySlug])) as DbChef[];
   } catch { /* DB unavailable during build */ }
 
   // ── Merge: demo hardcoded chefs + real DB chefs ──

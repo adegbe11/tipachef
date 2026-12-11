@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { adminClient, getRequestUser } from "@/lib/supabase/user";
+import { query } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth/server";
 import { allow, clientIp, TOO_MANY } from "@/lib/rate-limit";
 
 export const dynamic = "force-dynamic";
@@ -21,16 +22,20 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid report" }, { status: 400 });
     }
 
-    const user = await getRequestUser(request).catch(() => null);
-    const { error } = await adminClient().from("reports").insert({
-      target_type: targetType,
-      target_id: targetId,
-      chef_id: chefId || null,
-      reason,
-      details: typeof details === "string" ? details.trim().slice(0, 1000) || null : null,
-      reporter_id: user?.id ?? null,
-    });
-    if (error) throw new Error(error.message);
+    const user = await getCurrentUser(request);
+    // A chef id that no longer exists still files the report, without the link.
+    await query(
+      `insert into reports (target_type, target_id, chef_id, reason, details, reporter_id)
+       values ($1, $2, (select id from chefs where id = $3), $4, $5, $6)`,
+      [
+        targetType,
+        targetId,
+        chefId || null,
+        reason,
+        typeof details === "string" ? details.trim().slice(0, 1000) || null : null,
+        user?.id ?? null,
+      ],
+    );
 
     return NextResponse.json({ success: true });
   } catch (err) {

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { adminClient, getRequestUser } from "@/lib/supabase/user";
+import { one } from "@/lib/db";
+import { getCurrentUser } from "@/lib/auth/server";
 
 export const dynamic = "force-dynamic";
 
@@ -12,16 +13,12 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(request: NextRequest) {
   try {
-    const user = await getRequestUser(request);
+    const user = await getCurrentUser(request);
     if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-    const { data: chef } = await adminClient()
-      .from("chefs")
-      .select("stripe_account_id")
-      .eq("id", user.id)
-      .single();
+    const chef = await one<{ stripe_account_id: string | null }>("select stripe_account_id from chefs where id = $1", [user.id]);
 
-    const account = chef?.stripe_account_id as string | null | undefined;
+    const account = chef?.stripe_account_id;
     if (!account) return NextResponse.json({ connected: false });
 
     const [balance, payouts] = await Promise.all([

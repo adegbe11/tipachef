@@ -1,4 +1,4 @@
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { one } from "./db";
 
 /**
  * Transactional email through Resend's HTTP API.
@@ -49,11 +49,11 @@ export async function sendEmail(mail: Email): Promise<boolean> {
   }
 }
 
-/** The chef's sign-in email. chefs.id is the auth user id. */
-export async function chefEmail(db: SupabaseClient, chefId: string): Promise<string | null> {
+/** The chef's sign-in email. chefs.id is the account's user id. */
+export async function chefEmail(chefId: string): Promise<string | null> {
   try {
-    const { data } = await db.auth.admin.getUserById(chefId);
-    return data.user?.email ?? null;
+    const row = await one<{ email: string }>("select email from users where id = $1", [chefId]);
+    return row?.email ?? null;
   } catch {
     return null;
   }

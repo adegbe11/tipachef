@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
-import { createServerClient } from "@/lib/supabase-server";
+import { many } from "@/lib/db";
+import { LIVE_CHEF_SQL } from "@/lib/chef-live";
 import { ALL_POSTS } from "@/lib/blog-index";
 import { CITIES, CUISINES, TIP_GUIDES } from "@/lib/pseo-data";
 import { WORLD_CITIES } from "@/lib/world-cities";
@@ -69,12 +70,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic chef profile pages, use real DB updated_at
   let chefPages: MetadataRoute.Sitemap = [];
   try {
-    const supabase = createServerClient();
-    const { data: chefs } = await supabase
-      .from("chefs")
-      .select("slug, updated_at")
-      .or("role.is.null,role.neq.deleted")
-      .order("created_at", { ascending: false });
+    const chefs = await many<{ slug: string; updated_at: Date | null }>(
+      `select slug, updated_at from chefs where slug is not null and ${LIVE_CHEF_SQL} order by created_at desc`);
 
     if (chefs) {
       chefPages = chefs.map((chef) => ({

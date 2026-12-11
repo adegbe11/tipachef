@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { QRCodeSVG, QRCodeCanvas } from "qrcode.react";
-import { createClient } from "@/lib/supabase/client";
+import { api, uploadPhoto as uploadToMedia } from "@/lib/api-client";
 
 interface Chef {
   id: string;
@@ -93,7 +93,6 @@ function greeting() {
 function DashboardInner() {
   const router       = useRouter();
   const searchParams = useSearchParams();
-  const supabase     = createClient();
 
   const [chef,   setChef]    = useState<Chef | null>(null);
   const [tips,   setTips]    = useState<Tip[]>([]);
@@ -166,18 +165,18 @@ function DashboardInner() {
   const [stripeMessage,   setStripeMessage]    = useState("");
 
   const loadData = useCallback(async () => {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) { router.replace("/login"); return; }
-
     const [chefRes, tipsRes, postsRes] = await Promise.all([
-      supabase.from("chefs").select("*").eq("id", user.id).single(),
-      supabase.from("tips").select("*").eq("chef_id", user.id).order("created_at", { ascending: false }).limit(200),
-      supabase.from("posts").select("*").eq("chef_id", user.id).order("created_at", { ascending: false }).limit(50),
+      api<{ chef: Record<string, unknown> | null }>("/api/me/chef"),
+      api<{ tips: Tip[] }>("/api/me/tips"),
+      api<{ posts: Post[] }>("/api/me/posts"),
     ]);
+    if (chefRes.status === 401) { router.replace("/login"); return; }
+    // Signed in but no chef page yet: set one up first.
+    if (chefRes.ok && !chefRes.data.chef) { router.replace("/onboarding"); return; }
 
-    if (chefRes.data) {
+    if (chefRes.data.chef) {
       // Map DB column names: image_url → avatar_url, bio → restaurant
-      const raw = chefRes.data as unknown as Record<string, unknown>;
+      const raw = chefRes.data.chef;
       const mapped: Chef = { ...(raw as object), avatar_url: (raw.image_url as string | null) ?? null, restaurant: (raw.bio as string | null) ?? null } as Chef;
       setChef(mapped);
       setSName(mapped.name ?? "");
@@ -196,10 +195,10 @@ function DashboardInner() {
       setHireBio(String(raw.hire_bio ?? ""));
       setHireCity(String(raw.city ?? ""));
     }
-    setTips(tipsRes.data ?? []);
-    setPosts((postsRes.data ?? []) as Post[]);
+    setTips(tipsRes.data.tips ?? []);
+    setPosts(postsRes.data.posts ?? []);
     setLoading(false);
-  }, [supabase, router]);
+  }, [router]);
 
   useEffect(() => {
     loadData();
@@ -238,7 +237,7 @@ function DashboardInner() {
     if (!chef) return;
     setSaving(true); setSaveError("");
     const goalTarget = parseInt(sGoalTarget, 10);
-    const { error } = await supabase.from("chefs").update({
+    const { ok, data } = await api("/api/me/chef", { method: "PATCH", body: {
       name:          sName.trim(),
       hook:          sHook.trim(),
       bio:           sRestaurant.trim(),
@@ -249,9 +248,9 @@ function DashboardInner() {
       tip_reward:    sReward.trim()     || null,
       goal_label:    sGoalLabel.trim()  || null,
       goal_target:   isNaN(goalTarget) ? 0 : goalTarget,
-    }).eq("id", chef.id);
+    } });
     setSaving(false);
-    if (error) { setSaveError(error.message); }
+    if (!ok) { setSaveError(data.error ?? "Couldn't save. Please try again."); }
     else {
       setChef({
         ...chef,
@@ -273,11 +272,11 @@ function DashboardInner() {
   async function changePassword() {
     if (!newPassword) return;
     if (newPassword !== confirmPassword) { setPwError("Passwords don't match"); return; }
-    if (newPassword.length < 6) { setPwError("Password must be at least 6 characters"); return; }
+    if (newPassword.length < 8) { setPwError("Use 8 or more characters."); return; }
     setPwSaving(true); setPwError("");
-    const { error } = await supabase.auth.updateUser({ password: newPassword });
+    const { ok, data } = await api("/api/auth/password", { method: "POST", body: { password: newPassword } });
     setPwSaving(false);
-    if (error) { setPwError(error.message); }
+    if (!ok) { setPwError(data.error ?? "Couldn't save your password. Please try again."); }
     else {
       setNewPassword(""); setConfirmPassword("");
       setPwSaved(true); setTimeout(() => setPwSaved(false), 3000);
@@ -291,7 +290,6 @@ function DashboardInner() {
       const res = await fetch("/api/account/delete", { method: "DELETE" });
       const data = await res.json();
       if (!res.ok) { setDeleteError(data.error ?? "Failed to delete account"); setDeleting(false); return; }
-      await supabase.auth.signOut();
       window.location.href = "/?deleted=1";
     } catch {
       setDeleteError("Something went wrong. Please try again.");
@@ -306,16 +304,19 @@ function DashboardInner() {
     const localUrl = URL.createObjectURL(file);
     const stateCol = type === "avatar" ? "avatar_url" : "cover_url"; // Chef interface key
     const dbCol    = type === "avatar" ? "image_url"  : "cover_url"; // actual DB column
+    const previous = chef[stateCol];
     setChef({ ...chef, [stateCol]: localUrl });
-    const ext = file.name.split(".").pop() ?? "jpg";
-    const bucket = type === "avatar" ? "avatars" : "covers";
-    const path   = `${chef.id}/${type}.${ext}`;
-    const { error: upErr } = await supabase.storage.from(bucket).upload(path, file, { upsert: true });
-    if (upErr) { setSaveError(`Upload failed: ${upErr.message}. Make sure the "${bucket}" storage bucket exists in Supabase.`); setUploading(false); return; }
-    const { data: { publicUrl } } = supabase.storage.from(bucket).getPublicUrl(path);
-    await supabase.from("chefs").update({ [dbCol]: publicUrl }).eq("id", chef.id);
-    setChef({ ...chef, [stateCol]: publicUrl });
-    setUploading(false);
+    try {
+      const publicUrl = await uploadToMedia(file, type);
+      const { ok, data } = await api("/api/me/chef", { method: "PATCH", body: { [dbCol]: publicUrl } });
+      if (!ok) throw new Error(data.error ?? "Upload failed. Please try again.");
+      setChef({ ...chef, [stateCol]: publicUrl });
+    } catch (e) {
+      setChef({ ...chef, [stateCol]: previous });
+      setSaveError(e instanceof Error ? e.message : "Upload failed. Please try again.");
+    } finally {
+      setUploading(false);
+    }
   }
 
   async function connectStripe() {
@@ -328,15 +329,16 @@ function DashboardInner() {
 
   async function saveHireSettings() {
     if (!chef) return;
-    setHireSaving(true);
-    await supabase.from("chefs").update({
+    setHireSaving(true); setSaveError("");
+    const { ok, data } = await api("/api/me/chef", { method: "PATCH", body: {
       available_for_hire: hireAvailable,
       hire_event_types: hireEventTypes.length > 0 ? hireEventTypes.join(", ") : null,
       hire_rate: hireRate.trim() || null,
       hire_bio: hireBio.trim() || null,
       city: hireCity.trim().toLowerCase().replace(/\s+/g, "-") || null,
-    } as any).eq("id", chef.id);
+    } });
     setHireSaving(false);
+    if (!ok) { setSaveError(data.error ?? "Couldn't save. Please try again."); return; }
     setHireSaved(true);
     setTimeout(() => setHireSaved(false), 2500);
   }
@@ -373,7 +375,7 @@ function DashboardInner() {
   }
 
   async function signOut() {
-    await supabase.auth.signOut();
+    await api("/api/auth/sign-out", { method: "POST" });
     router.replace("/login");
   }
 
@@ -1055,6 +1057,7 @@ function DashboardInner() {
               >
                 {hireSaving ? "Saving..." : hireSaved ? "Saved ✓" : "Save hire settings"}
               </button>
+              {saveError && <p className="text-red-500 text-xs">{saveError}</p>}
 
               {/* Inquiry inbox */}
               <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
@@ -1307,7 +1310,7 @@ function DashboardInner() {
                 {pwError   && <p className="text-red-500 text-xs mb-3">{pwError}</p>}
                 {pwSaved   && <p className="text-green-600 text-xs mb-3">Password updated successfully!</p>}
                 <div className="space-y-3 mb-3">
-                  <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputCls} placeholder="New password (min. 6 characters)" />
+                  <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} className={inputCls} placeholder="New password (8 or more characters)" />
                   <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className={inputCls} placeholder="Confirm new password" />
                 </div>
                 <button onClick={changePassword} disabled={pwSaving || !newPassword || !confirmPassword}
