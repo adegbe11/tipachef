@@ -1,26 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
-const CYCLING_WORDS = ["cooking", "craft", "passion", "art"];
+import { useEffect, useRef } from "react";
 
 export default function Hero() {
   const imgRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [wordIdx, setWordIdx] = useState(0);
-  const [wordVisible, setWordVisible] = useState(true);
-
-  // Cycling headline word
-  useEffect(() => {
-    const id = setInterval(() => {
-      setWordVisible(false);
-      setTimeout(() => {
-        setWordIdx((i) => (i + 1) % CYCLING_WORDS.length);
-        setWordVisible(true);
-      }, 380);
-    }, 2800);
-    return () => clearInterval(id);
-  }, []);
 
   // The video is decoration. Start it only once the page has loaded, and
   // never on data saver or for people who asked for less motion; the poster
@@ -112,27 +96,15 @@ export default function Hero() {
         <h1
           className="font-display leading-none mb-8"
           style={{
-            fontSize: "clamp(2.8rem, 9vw, 7rem)",
+            fontSize: "clamp(2.1rem, 8.6vw, 6.5rem)",
             fontWeight: 300,
           }}
         >
           {/* Visually hidden prefix, gives Google "Tip a Chef" in the H1 */}
           <span className="sr-only">Tip a Chef. </span>
-          Earn what your{" "}
-          <span
-            className="text-ember-gradient italic inline-block"
-            style={{
-              opacity: wordVisible ? 1 : 0,
-              transform: wordVisible ? "translateY(0)" : "translateY(-12px)",
-              transition: "opacity 0.35s ease, transform 0.38s ease",
-              minWidth: "5ch",
-              display: "inline-block",
-            }}
-          >
-            {CYCLING_WORDS[wordIdx]}
-          </span>
+          Hire a private chef.
           <br />
-          <span className="text-ember-gradient italic">deserves.</span>
+          <span className="text-ember-gradient italic">Tip the chef who cooked.</span>
         </h1>
 
         <p
@@ -141,7 +113,7 @@ export default function Hero() {
             fontSize: "clamp(1.05rem, 1.5vw, 1.25rem)",
           }}
         >
-          A direct way for diners to support the chef behind the meal. Create your page, share your QR code, and keep 95% of every tip.
+          Book a private chef for a dinner, party or event. Loved the food? Tip the chef, and they keep 95%.
         </p>
 
         <div
@@ -149,25 +121,25 @@ export default function Hero() {
           style={{ animationDelay: "0.75s", animationFillMode: "forwards" }}
         >
           <a
-            href="/signup"
+            href="/search"
             className="brutal-btn press inline-flex items-center gap-2 px-9 py-4 rounded-full bg-ember text-graphite font-sans font-bold text-sm tracking-wide hover:bg-ember-light transition-colors duration-200"
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
-              <circle cx="12" cy="7" r="4"/>
+              <circle cx="11" cy="11" r="7"/>
+              <path d="m20 20-3.5-3.5"/>
             </svg>
-            Create Your Chef Profile
+            Find a Chef
           </a>
           <a
-            href="/search"
+            href="/signup"
             className="press inline-flex items-center gap-2 px-8 py-4 rounded-full text-ivory font-sans font-medium text-sm tracking-wide transition-all duration-300"
             style={{ background:"rgba(255,255,255,0.06)", backdropFilter:"blur(16px)", border:"1.5px solid rgba(255,255,255,0.18)" }}
           >
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-              <polyline points="9 22 9 12 15 12 15 22"/>
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
             </svg>
-            Tip a Chef
+            I&apos;m a Chef
           </a>
         </div>
       </div>
