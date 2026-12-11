@@ -16,6 +16,9 @@ const PSEO_PUBLISHED  = new Date("2026-04-15"); // programmatic pages went live
 const TERMS_UPDATED   = new Date("2026-05-01"); // last legal update
 const GUIDES_UPDATED  = new Date("2026-12-07"); // cost, personal chef, dinner party guides
 
+// Rendered live so new chefs appear; Cloudflare keeps it for a day.
+export const dynamic = "force-dynamic";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://tipachef.com";
 

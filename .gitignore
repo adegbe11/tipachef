@@ -35,3 +35,8 @@ yarn-error.log*
 
 # Local data-generation scratch (GeoNames CSVs)
 .tmp/
+
+# Cloudflare build output and local secrets
+.open-next
+.wrangler
+.dev.vars

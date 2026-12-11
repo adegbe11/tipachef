@@ -1,0 +1,16 @@
+{
+  "name": "tipachef",
+  "main": "cf-worker.js",
+  "compatibility_date": "2026-10-12",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "tipachef" }],
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "4baeb12d04dd4b5ca9485c42d3421543" }],
+  "upload_source_maps": false,
+  "version_metadata": { "binding": "CF_VERSION_METADATA" },
+  "vars": {
+    "NEXT_PUBLIC_APP_URL": "https://tipachef.com",
+    "NEXT_PUBLIC_MEDIA_URL": "https://media.tipachef.com",
+    "EMAIL_FROM": "Tip a Chef <hello@tipachef.com>"
+  }
+}

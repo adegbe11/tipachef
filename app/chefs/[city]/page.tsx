@@ -11,8 +11,8 @@ import { jsonLd as safeJsonLd } from "@/lib/json-ld";
 
 // Any city a chef registers from generates a page automatically
 export const dynamicParams = true;
-// Revalidate every hour so new chefs appear without a full redeploy
-export const revalidate = 3600;
+// Rendered live; Cloudflare keeps each city for an hour (CDN-Cache-Control in next.config).
+export const dynamic = "force-dynamic";
 
 /* ─── Static params: pre-build the 15 known cities ──────────────────────── */
 export async function generateStaticParams() {

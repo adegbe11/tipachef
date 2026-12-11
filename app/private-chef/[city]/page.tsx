@@ -18,7 +18,7 @@ import ChefGuideLinks          from "@/components/ChefGuideLinks";
 import { jsonLd as safeJsonLd } from "@/lib/json-ld";
 
 export const dynamicParams = true;
-export const revalidate    = 3600;
+export const dynamic       = "force-dynamic";
 
 // Pre-render the top cities at build time for speed; the remaining ~33,000
 // of the 33,747-city dataset render on-demand via ISR (dynamicParams=true)

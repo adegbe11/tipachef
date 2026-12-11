@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import type Stripe from "stripe";
+import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
 import { one } from "@/lib/db";
 import { recordTip, recordBookingPayment } from "@/lib/payments";
@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
 
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(body, signature, secret);
+    event = await stripe.webhooks.constructEventAsync(body, signature, secret, undefined, Stripe.createSubtleCryptoProvider());
   } catch {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }

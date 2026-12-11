@@ -7,6 +7,9 @@ import TipSuccessToast from "@/components/TipSuccessToast";
 import { jsonLd as safeJsonLd } from "@/lib/json-ld";
 import { isDeletedChef } from "@/lib/chef-live";
 
+// Always fresh: a chef's edits and new tips show at once.
+export const dynamic = "force-dynamic";
+
 /* ─── Static demo chef data ─────────────────────────────────────────────── */
 const DEMO_CHEFS: Record<string, ChefViewData> = {
   "marco-esposito": {
@@ -119,7 +122,7 @@ export async function generateMetadata(
   const venue      = restaurant ? ` at ${restaurant}` : "";
   const title      = `Tip ${name}, ${role}${venue} | Tip a Chef`;
   const description = `Send a direct tip to ${name}, ${role}${venue}. No app needed, tip in seconds and leave a personal note on Tip a Chef.`;
-  const image      = data.image_url || "/og";
+  const image      = data.image_url || "/og.png";
 
   return {
     title,
