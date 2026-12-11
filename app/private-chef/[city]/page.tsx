@@ -81,7 +81,6 @@ interface DbChef {
   role: string | null;
   bio: string | null;
   image_url: string | null;
-  photo_url: string | null;
   goal_current: number;
 }
 
@@ -116,8 +115,9 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
     const supabase = createServerClient();
     const { data: rows } = await supabase
       .from("chefs")
-      .select("slug, name, role, bio, image_url, photo_url, goal_current")
+      .select("slug, name, role, bio, image_url, goal_current")
       .eq("city", citySlug)
+      .or("role.is.null,role.neq.deleted")
       .limit(12);
     chefs = (rows ?? []) as DbChef[];
   } catch { /* build-time fallback */ }
@@ -467,7 +467,7 @@ export default async function PrivateChefCityPage({ params }: { params: { city: 
             {hasChefs ? (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "20px" }}>
                 {chefs.map((chef) => {
-                  const photo = chef.photo_url ?? chef.image_url;
+                  const photo = chef.image_url;
                   return (
                     <Link key={chef.slug} href={`/${chef.slug}`} style={{ textDecoration: "none" }}>
                       <div className="pc-card" style={{ background: "#ffffff", border: "1px solid #ececec", borderRadius: "20px", overflow: "hidden", cursor: "pointer" }}>

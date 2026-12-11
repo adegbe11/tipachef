@@ -111,7 +111,7 @@ const d: GuideData = {
     { href: "/private-chef-for-wedding", label: "Private chef for a wedding" },
     { href: "/tipping/how-much-to-tip-a-private-chef", label: "How much to tip a private chef" },
   ],
-  cta: { title: "Get a price from a chef", text: "Find a private chef, tell them the date and guest count, and they will send you a price.", href: "/search", label: "Find a private chef" },
+  cta: { title: "Get a price from a chef", text: "Find a private chef, tell them the date and guest count, and they will send you a price.", href: "/private-chef", label: "Find a private chef" },
 };
 
 export default function PrivateChefCostPage() {

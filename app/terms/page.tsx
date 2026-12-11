@@ -54,7 +54,7 @@ export default function TermsPage() {
         <Section id="service" title="2. What We Provide">
           <p>
             Tip a Chef provides a platform that allows diners to send direct tips to chefs via a public
-            profile page and QR code. We facilitate payments through Stripe Connect. We are not a payment
+            profile page and QR code, and to request and pay for private chef bookings. We facilitate payments through Stripe Connect. We are not a payment
             institution, Stripe processes and holds funds.
           </p>
           <p>
@@ -83,15 +83,35 @@ export default function TermsPage() {
           <p>
             Creating a chef profile is free. There are no monthly fees. A platform fee of 5% is deducted
             from tips processed through Stripe Connect when a chef has connected their Stripe account.
-            Stripe&apos;s card processing fees are paid by Tip a Chef out of its 5% fee.
+            Diners pay a small service fee on each tip, shown before they pay, which covers card costs.
+            The chef still receives 95% of the tip.
           </p>
           <p>
-            Tips sent to chefs who have not yet connected a Stripe account will be held according to
-            Stripe&apos;s policies and released when the chef completes onboarding.
+            Tips and bookings can only be paid to chefs who have finished setting up their Stripe account.
+            Until then the chef&apos;s page does not take payments.
+          </p>
+          <p>
+            If a payment is refunded or disputed, the chef&apos;s share is taken back from their Stripe balance.
           </p>
         </Section>
 
-        <Section id="conduct" title="5. Acceptable Use">
+        <Section id="bookings" title="5. Private Chef Bookings">
+          <p>
+            A booking is an agreement between the diner and the chef. The chef sets the price, the menu and
+            what is included. Tip a Chef takes the payment through Stripe and keeps a 5% fee. The chef receives 95%.
+          </p>
+          <p>
+            Diner and chef agree any changes or cancellations with each other. If the chef cancels, the diner gets
+            a full refund. If the diner cancels, any refund is up to the chef, unless the law where the event takes
+            place says otherwise. To ask for a refund, reply to your booking email or contact us.
+          </p>
+          <p>
+            Chefs are independent. They are not employed by Tip a Chef, and they are responsible for food safety,
+            any licences they need, and the taxes on what they earn.
+          </p>
+        </Section>
+
+        <Section id="conduct" title="6. Acceptable Use">
           <p>You must not use Tip a Chef to:</p>
           <ul className="list-disc pl-5 space-y-1">
             <li>Submit false, misleading, or fraudulent tips or profile information</li>
@@ -102,7 +122,7 @@ export default function TermsPage() {
           </ul>
         </Section>
 
-        <Section id="ip" title="6. Intellectual Property">
+        <Section id="ip" title="7. Intellectual Property">
           <p>
             The Tip a Chef brand, logo, design, and written content are owned by Tip a Chef Ltd. Chef
             profile content (photos, bios) remains owned by the chef who submitted it. By uploading content
@@ -110,7 +130,7 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section id="liability" title="7. Limitation of Liability">
+        <Section id="liability" title="8. Limitation of Liability">
           <p>
             Tip a Chef is provided &quot;as is&quot;. We do not guarantee uninterrupted service or that tips will
             always be processed without delay. To the maximum extent permitted by law, we are not liable
@@ -122,25 +142,26 @@ export default function TermsPage() {
           </p>
         </Section>
 
-        <Section id="termination" title="8. Account Termination">
+        <Section id="termination" title="9. Account Termination">
           <p>
             You may delete your account at any time from your dashboard. We may suspend or terminate
             accounts that violate these terms, with or without notice depending on the severity of the breach.
           </p>
           <p>
-            On termination, your public profile is removed. Any pending payouts will be handled according
-            to Stripe&apos;s standard policies.
+            On termination, your public profile is removed and your handle is not given to anyone else. We keep
+            records of tips and bookings as the law requires. Any pending payouts are handled according to
+            Stripe&apos;s standard policies.
           </p>
         </Section>
 
-        <Section id="changes" title="9. Changes to These Terms">
+        <Section id="changes" title="10. Changes to These Terms">
           <p>
             We may update these terms from time to time. We will notify registered chefs of material
             changes by email. Continued use of the platform after changes constitutes acceptance.
           </p>
         </Section>
 
-        <Section id="law" title="10. Governing Law">
+        <Section id="law" title="11. Governing Law">
           <p>
             These terms are governed by the laws of England and Wales. Any disputes will be subject to
             the exclusive jurisdiction of the courts of England and Wales.

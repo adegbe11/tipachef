@@ -6,6 +6,7 @@ import { createServerClient } from "@/lib/supabase-server";
 import ChefProfileView, { type ChefViewData } from "@/components/ChefProfileView";
 import TipSuccessToast from "@/components/TipSuccessToast";
 import { jsonLd as safeJsonLd } from "@/lib/json-ld";
+import { isDeletedChef } from "@/lib/chef-live";
 
 /* ─── Static demo chef data ─────────────────────────────────────────────── */
 const DEMO_CHEFS: Record<string, ChefViewData> = {
@@ -103,6 +104,8 @@ export async function generateMetadata(
         images: demo.photo ? [demo.photo] : [],
       },
       alternates: { canonical: `https://tipachef.com/${demo.slug}` },
+      // Example pages for the site's own screenshots, not real chefs.
+      robots: { index: false, follow: true },
     };
   }
 
@@ -113,7 +116,7 @@ export async function generateMetadata(
     .eq("slug", params.slug.toLowerCase())
     .single();
 
-  if (!data) return { title: "Chef Not Found, Tip a Chef" };
+  if (!data || isDeletedChef(data)) return { title: "Chef Not Found, Tip a Chef", robots: { index: false } };
 
   const name       = data.name || params.slug;
   const role       = data.role || "Chef";
@@ -156,6 +159,7 @@ interface ChefRow {
   goal_target: number;
   goal_current: number;
   tip_reward: string | null;
+  available_for_hire?: boolean | null;
 }
 
 /** Convert a city slug "new-york" → "New York" */
@@ -229,6 +233,8 @@ export default async function ChefProfile({ params }: { params: { slug: string }
     .eq("slug", params.slug.toLowerCase())
     .single();
 
+  if (raw && isDeletedChef(raw)) notFound();
+
   /* ── Real chef found, render them (takes precedence over demo slugs) ── */
   if (raw) {
     const row = raw as unknown as ChefRow;
@@ -294,15 +300,16 @@ export default async function ChefProfile({ params }: { params: { slug: string }
       goalLabel:   row.goal_label,
       goalTarget:  row.goal_target,
       goalCurrent: row.goal_current,
-      tipReward:   row.tip_reward,
       currency:    typeof row.currency === "string" ? row.currency : "EUR",
       verified:    row.verified === true,
+      id:          row.id,
+      hireOpen:    row.available_for_hire === true,
     };
 
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildPersonSchema(viewData)) }} />
-        <Suspense fallback={null}><TipSuccessToast reward={row.tip_reward ?? null} /></Suspense>
+        <Suspense fallback={null}><TipSuccessToast slug={row.slug} /></Suspense>
         <ChefProfileView chef={viewData} />
       </>
     );
@@ -314,7 +321,7 @@ export default async function ChefProfile({ params }: { params: { slug: string }
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJsonLd(buildPersonSchema(demo)) }} />
-        <Suspense fallback={null}><TipSuccessToast reward={null} /></Suspense>
+        <Suspense fallback={null}><TipSuccessToast slug={params.slug.toLowerCase()} /></Suspense>
         <ChefProfileView chef={demo} />
       </>
     );

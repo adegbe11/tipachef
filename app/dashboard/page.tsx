@@ -160,6 +160,9 @@ function DashboardInner() {
 
   // Stripe
   const [connectingStripe, setConnectingStripe] = useState(false);
+  // What Stripe says, not just whether an account id was saved: a chef who
+  // left onboarding halfway has an id but cannot be paid yet.
+  const [stripeReady, setStripeReady] = useState<boolean | null>(null);
   const [stripeMessage,   setStripeMessage]    = useState("");
 
   const loadData = useCallback(async () => {
@@ -201,8 +204,16 @@ function DashboardInner() {
   useEffect(() => {
     loadData();
     const s = searchParams.get("stripe");
-    if (s === "connected") setStripeMessage("Stripe connected! You can now receive payouts.");
-    if (s === "refresh")   setStripeMessage("Stripe onboarding needs to be completed.");
+    fetch("/api/stripe/connect")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((st: { chargesEnabled?: boolean } | null) => {
+        const ready = Boolean(st?.chargesEnabled);
+        setStripeReady(ready);
+        if (s === "connected" || s === "refresh") {
+          setStripeMessage(ready ? "Stripe connected! You can now receive payouts." : "Stripe still needs a few details from you. Tap Finish setup.");
+        }
+      })
+      .catch(() => setStripeReady(false));
   }, [loadData, searchParams]);
 
   const profileUrl = chef ? `https://tipachef.com/${chef.slug}` : "";
@@ -595,7 +606,7 @@ function DashboardInner() {
               </div>
 
               {/* Stripe connect prompt if not connected */}
-              {!chef.stripe_account_id && (
+              {stripeReady === false && (
                 <div className="bg-white rounded-2xl border border-amber-100 shadow-sm p-5 flex items-center gap-4">
                   <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: "#635BFF20" }}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="#635BFF">
@@ -603,14 +614,14 @@ function DashboardInner() {
                     </svg>
                   </div>
                   <div className="flex-1">
-                    <p className="text-gray-900 text-sm font-semibold">Connect Stripe to get paid</p>
-                    <p className="text-gray-400 text-xs mt-0.5">Tips are held until you connect. Takes 2 minutes.</p>
+                    <p className="text-gray-900 text-sm font-semibold">{chef.stripe_account_id ? "Finish your Stripe setup" : "Connect Stripe to get paid"}</p>
+                    <p className="text-gray-400 text-xs mt-0.5">Diners can tip and book you once this is done.</p>
                   </div>
                   <button onClick={connectStripe} disabled={connectingStripe}
                     className="px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all disabled:opacity-60 flex-shrink-0"
                     style={{ background: "#635BFF" }}
                   >
-                    {connectingStripe ? "Redirecting..." : "Connect"}
+                    {connectingStripe ? "Redirecting..." : chef.stripe_account_id ? "Finish setup" : "Connect"}
                   </button>
                 </div>
               )}
@@ -631,7 +642,7 @@ function DashboardInner() {
                 <p className="text-gray-400 text-xs mb-2">Payout balance</p>
                 <p className="text-gray-900 font-bold mb-4" style={{ fontSize: "2.5rem", letterSpacing: "-0.04em" }}>{CURRENCY}{totalEarned}</p>
                 <div className="flex items-center gap-3">
-                  {chef.stripe_account_id ? (
+                  {stripeReady ? (
                     <div className="flex items-center gap-2">
                       <span className="w-2 h-2 rounded-full bg-green-400 inline-block" />
                       <span className="text-sm text-gray-600">Stripe connected · Payout schedule managed by Stripe</span>
@@ -641,7 +652,7 @@ function DashboardInner() {
                       className="flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white transition-all disabled:opacity-60"
                       style={{ background: "#635BFF" }}
                     >
-                      {connectingStripe ? "Redirecting..." : "Connect Stripe to cash out"}
+                      {connectingStripe ? "Redirecting..." : chef.stripe_account_id ? "Finish Stripe setup" : "Connect Stripe to cash out"}
                     </button>
                   )}
                 </div>
@@ -1260,7 +1271,7 @@ function DashboardInner() {
               <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5">
                 <p className="text-gray-900 font-semibold text-sm mb-1">Payouts</p>
                 <p className="text-gray-400 text-xs mb-4">Connect Stripe to receive tips directly to your bank account.</p>
-                {chef.stripe_account_id ? (
+                {stripeReady ? (
                   <div className="flex items-center gap-3 p-4 bg-gray-50 rounded-xl border border-gray-100">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C9A96E" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
                     <div>
@@ -1274,7 +1285,7 @@ function DashboardInner() {
                     className="w-full py-3.5 rounded-2xl text-sm font-semibold text-white transition-all disabled:opacity-60 flex items-center justify-center gap-2"
                     style={{ background: "#635BFF" }}
                   >
-                    {connectingStripe ? "Redirecting to Stripe..." : "Connect Stripe"}
+                    {connectingStripe ? "Redirecting to Stripe..." : chef.stripe_account_id ? "Finish Stripe setup" : "Connect Stripe"}
                   </button>
                 )}
               </div>

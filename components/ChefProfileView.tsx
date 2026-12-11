@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import HireRequestForm from "./HireRequestForm";
+import { formatMinor, tipServiceFee } from "@/lib/currency";
 import Link from "next/link";
 import { useState, useEffect, useRef } from "react";
 import { QRCodeSVG } from "qrcode.react";
@@ -72,6 +74,10 @@ export interface ChefViewData {
   currency?: string;
   /** chefs.verified. Only set by hand after a real check, so the badge means something. */
   verified?: boolean;
+  /** chefs.id, for booking requests. */
+  id?: string;
+  /** chefs.available_for_hire. Shows the booking request form. */
+  hireOpen?: boolean;
 }
 
 function CopyButton({ slug }: { slug: string }) {
@@ -128,6 +134,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
   const [message, setMessage] = useState("");
   const [tipperName, setTipperName] = useState("");
   const [loading, setLoading] = useState(false);
+  const [tipError, setTipError] = useState<string | null>(null);
   const [showNudge, setShowNudge] = useState(false);
   const coverRef = useRef<HTMLDivElement>(null);
 
@@ -162,6 +169,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
       return;
     }
     setLoading(true);
+    setTipError(null);
     try {
       const res = await fetch("/api/tips", {
         method: "POST",
@@ -173,10 +181,14 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
           tipperName: tipperName || "Anonymous",
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
       if (data.url) window.location.href = data.url;
-      else setLoading(false);
+      else {
+        setTipError(typeof data.error === "string" ? data.error : "Could not start the payment. Please try again.");
+        setLoading(false);
+      }
     } catch {
+      setTipError("Could not start the payment. Check your connection and try again.");
       setLoading(false);
     }
   }
@@ -626,6 +638,12 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
                 : "Choose an amount above"}
             </button>
 
+            {tipError && (
+              <p role="alert" style={{ textAlign: "center", fontFamily: "-apple-system, system-ui", fontSize: "14px", color: "#F2B8A8", margin: "12px 0 0" }}>
+                {tipError}
+              </p>
+            )}
+
             <p style={{
               textAlign: "center",
               fontFamily: "-apple-system, system-ui",
@@ -633,7 +651,7 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               color: "rgba(250,248,244,0.62)",
               margin: "10px 0 0",
             }}>
-              🔒 Powered by Stripe · {firstName} receives 95%
+              🔒 Powered by Stripe · {firstName} receives 95% · {formatMinor(tipServiceFee(currencyCode), currencyCode)} service fee
             </p>
           </div>
 
@@ -680,6 +698,10 @@ export default function ChefProfileView({ chef }: { chef: ChefViewData }) {
               </svg>
             </button>
           </div>
+        )}
+
+        {chef.hireOpen && chef.id && !chef.isDemo && (
+          <HireRequestForm chefId={chef.id} firstName={firstName} />
         )}
 
         {/* ── Share row ────────────────────────────── */}

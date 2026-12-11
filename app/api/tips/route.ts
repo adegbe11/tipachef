@@ -2,11 +2,15 @@ import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
 import { createServiceClient } from "@/lib/supabase/server";
 
-import { TIP_LIMITS, chefCurrency, platformFee } from "@/lib/currency";
+import { TIP_LIMITS, chefCurrency, platformFee, tipServiceFee } from "@/lib/currency";
+import { canTakePayments } from "@/lib/stripe-status";
+import { allow, clientIp, TOO_MANY } from "@/lib/rate-limit";
 
 // POST /api/tips, create Stripe Checkout session for a tip
 export async function POST(request: NextRequest) {
   try {
+    // Slows card testing: nobody tips more than a few times in ten minutes.
+    if (!allow(`tip:${clientIp(request)}`, 6, 10 * 60 * 1000)) return NextResponse.json(TOO_MANY, { status: 429 });
     const { chefSlug, amountCents, message, tipperName, from } = await request.json();
     // The app gets sent back to itself; the website to the chef's page.
     const fromApp = from === "app";
@@ -45,7 +49,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid tip amount" }, { status: 400 });
     }
 
-    if (!chef.stripe_account_id) {
+    if (!(await canTakePayments(chef.stripe_account_id))) {
       return NextResponse.json(
         { error: "This chef is not ready to receive tips yet" },
         { status: 409 }
@@ -53,6 +57,8 @@ export async function POST(request: NextRequest) {
     }
 
     const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+
+    const serviceFee = tipServiceFee(currency);
 
     const sessionParams: Parameters<typeof stripe.checkout.sessions.create>[0] = {
       payment_method_types: ["card"],
@@ -70,6 +76,14 @@ export async function POST(request: NextRequest) {
           },
           quantity: 1,
         },
+        {
+          price_data: {
+            currency: currency.toLowerCase(),
+            product_data: { name: "Service fee" },
+            unit_amount: serviceFee,
+          },
+          quantity: 1,
+        },
       ],
       mode: "payment",
       success_url: fromApp
@@ -83,14 +97,15 @@ export async function POST(request: NextRequest) {
         chef_id:     chef.id,
         chef_slug:   normalizedSlug,
         currency,
+        tip_cents:   String(normalizedAmount),
         message:     normalizedMessage,
         tipper_name: normalizedTipperName || "Anonymous",
       },
     };
 
-    // The chef receives 95%. Stripe's fee comes out of the platform's 5%. This is disclosed
-    // throughout the product and in the checkout copy.
-    const platformFeeCents = platformFee(normalizedAmount);
+    // The chef receives 95% of the tip. We keep 5% of the tip plus the
+    // diner's service fee, which covers the card costs.
+    const platformFeeCents = platformFee(normalizedAmount) + serviceFee;
     sessionParams.payment_intent_data = {
       application_fee_amount: platformFeeCents,
       transfer_data: { destination: chef.stripe_account_id },
@@ -99,7 +114,7 @@ export async function POST(request: NextRequest) {
     const session = await stripe.checkout.sessions.create(sessionParams);
     return NextResponse.json({ url: session.url });
   } catch (err: unknown) {
-    const message = err instanceof Error ? err.message : "Unknown error";
-    return NextResponse.json({ error: message }, { status: 500 });
+    console.error("Tip checkout failed", err instanceof Error ? err.message : err);
+    return NextResponse.json({ error: "Could not start the payment. Please try again." }, { status: 500 });
   }
 }
