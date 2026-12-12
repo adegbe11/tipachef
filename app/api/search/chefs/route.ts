@@ -1,34 +1,33 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServerClient } from "@/lib/supabase-server";
-import { LIVE_CHEFS } from "@/lib/chef-live";
+import { many } from "@/lib/db";
+import { LIVE_CHEF_SQL } from "@/lib/chef-live";
+
+export const dynamic = "force-dynamic";
+
+/** A plain "contains" pattern: % and _ in the search are matched as text. */
+const like = (value: string) => `%${value.replace(/[\\%_]/g, (c) => "\\" + c)}%`;
 
 export async function GET(req: NextRequest) {
-  const q     = req.nextUrl.searchParams.get("q")     ?? "";
-  const venue = req.nextUrl.searchParams.get("venue") ?? "";
+  const q     = (req.nextUrl.searchParams.get("q")     ?? "").trim().slice(0, 100);
+  const venue = (req.nextUrl.searchParams.get("venue") ?? "").trim().slice(0, 100);
 
-  const supabase = createServerClient();
+  // NB: there is no `restaurant` column, the restaurant name is stored in
+  // `bio` (see onboarding, which maps bio <-> restaurant).
+  const where = [LIVE_CHEF_SQL, "slug is not null"];
+  const params: unknown[] = [];
+  if (q)     { params.push(like(q));     where.push(`name ilike $${params.length}`); }
+  if (venue) { params.push(like(venue)); where.push(`bio ilike $${params.length}`); }
 
-  // NB: production schema has no `restaurant` column, the restaurant name is
-  // stored in `bio` (see onboarding, which maps bio <-> restaurant).
-  let query = supabase
-    .from("chefs")
-    .select("id, name, slug, role, bio, image_url, city, available_for_hire")
-    .or(LIVE_CHEFS);
-
-  if (q.trim())     query = query.ilike("name", `%${q.trim()}%`);
-  if (venue.trim()) query = query.ilike("bio", `%${venue.trim()}%`);
-
-  const { data, error } = await query.limit(24);
-
-  if (error) {
-    console.error("Chef search error:", error.message);
+  try {
+    const data = await many<{ id: string; name: string; slug: string; role: string | null; bio: string | null; image_url: string | null; city: string | null; available_for_hire: boolean | null }>(
+      `select id, name, slug, role, bio, image_url, city, available_for_hire from chefs where ${where.join(" and ")} limit 24`,
+      params,
+    );
+    // Remap DB columns to match client-side expectations
+    const chefs = data.map((c) => ({ ...c, avatar_url: c.image_url ?? null, restaurant: c.bio ?? null }));
+    return NextResponse.json({ chefs });
+  } catch (error) {
+    console.error("Chef search error:", error instanceof Error ? error.message : error);
     return NextResponse.json({ chefs: [] });
   }
-
-  // Remap DB columns to match client-side expectations
-  const chefs = (data ?? []).map(c => {
-    const r = c as unknown as Record<string, unknown>;
-    return { ...c, avatar_url: r.image_url ?? null, restaurant: r.bio ?? null };
-  });
-  return NextResponse.json({ chefs });
 }

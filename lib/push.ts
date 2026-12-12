@@ -1,4 +1,4 @@
-import { adminClient } from "./supabase/user";
+import { many, query } from "./db";
 
 /**
  * Push notifications to a chef's phones through Expo's push service.
@@ -19,13 +19,10 @@ export async function notifyChef(
   data: Record<string, string> = {},
 ): Promise<void> {
   try {
-    const db = adminClient();
-    const { data: rows } = await db
-      .from("device_tokens")
-      .select("token, tips, bookings")
-      .eq("user_id", chefId);
+    const rows = await many<{ token: string; tips: boolean; bookings: boolean }>(
+      "select token, tips, bookings from device_tokens where user_id = $1", [chefId]);
 
-    const tokens = (rows ?? [])
+    const tokens = rows
       .filter((r) => r[kind] !== false && EXPO_TOKEN.test(String(r.token)))
       .map((r) => String(r.token));
     if (tokens.length === 0) return;
@@ -47,7 +44,7 @@ export async function notifyChef(
     const dead = (json?.data ?? [])
       .map((t, i) => (t?.details?.error === "DeviceNotRegistered" ? tokens[i] : null))
       .filter((t): t is string => Boolean(t));
-    if (dead.length) await db.from("device_tokens").delete().in("token", dead);
+    if (dead.length) await query("delete from device_tokens where token = any($1::text[])", [dead]);
   } catch (err) {
     console.error("Push failed", err instanceof Error ? err.message : err);
   }

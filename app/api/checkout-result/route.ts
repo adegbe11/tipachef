@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { adminClient } from "@/lib/supabase/user";
+import { one } from "@/lib/db";
 
 export const dynamic = "force-dynamic";
 
@@ -24,8 +24,8 @@ export async function GET(request: NextRequest) {
     const kind = session.metadata?.kind === "booking" ? "booking" : "tip";
     let reward: string | null = null;
     if (kind === "tip") {
-      const { data } = await adminClient().from("chefs").select("tip_reward").eq("slug", slug).maybeSingle();
-      reward = (data?.tip_reward as string | null) ?? null;
+      const data = await one<{ tip_reward: string | null }>("select tip_reward from chefs where slug = $1", [slug]);
+      reward = data?.tip_reward ?? null;
     }
     return NextResponse.json({ paid: true, kind, reward }, { headers: { "Cache-Control": "no-store" } });
   } catch {

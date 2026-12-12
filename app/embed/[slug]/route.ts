@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { one } from "@/lib/db";
 import { isDeletedChef } from "@/lib/chef-live";
 
 export const dynamic = "force-dynamic";
@@ -10,12 +10,8 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: { slug: string } }
 ) {
-  const supabase = await createServiceClient();
-  const { data: chef } = await supabase
-    .from("chefs")
-    .select("name, slug, role")
-    .eq("slug", params.slug.toLowerCase())
-    .single();
+  const chef = await one<{ name: string | null; slug: string; role: string | null }>(
+    "select name, slug, role from chefs where slug = $1", [params.slug.toLowerCase()]).catch(() => null);
 
   if (!chef || isDeletedChef(chef)) {
     return new NextResponse("// Chef not found", {

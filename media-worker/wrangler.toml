@@ -1,0 +1,9 @@
+name = "tipachef-media"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+routes = [{ pattern = "media.tipachef.com", custom_domain = true }]
+
+[[r2_buckets]]
+binding = "MEDIA"
+bucket_name = "tipachef-media"

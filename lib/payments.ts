@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import type { SupabaseClient } from "@supabase/supabase-js";
+import { one, query } from "./db";
 import { notifyChef } from "./push";
 import { formatMinor } from "./currency";
 import { sendEmail, chefEmail, firstName } from "./email";
@@ -19,40 +19,29 @@ function paymentIntentId(session: Stripe.Checkout.Session): string | null {
 
 export type RecordedTip = { id: string; chefId: string };
 
-export async function recordTip(
-  db: SupabaseClient,
-  session: Stripe.Checkout.Session,
-): Promise<RecordedTip | null> {
+export async function recordTip(session: Stripe.Checkout.Session): Promise<RecordedTip | null> {
   const md = session.metadata ?? {};
   const paymentId = paymentIntentId(session);
   if (!md.chef_id || !paymentId || session.payment_status !== "paid") return null;
 
-  const existing = await db.from("tips").select("id").eq("stripe_payment_id", paymentId).maybeSingle();
-  if (existing.data) return { id: existing.data.id, chefId: md.chef_id };
+  const existing = await one<{ id: string }>("select id from tips where stripe_payment_id = $1", [paymentId]);
+  if (existing) return { id: existing.id, chefId: md.chef_id };
 
   // The tip itself, without the diner's service fee. Older sessions have no
   // tip_cents and no fee, so the total is the tip.
   const amount = Number(md.tip_cents) > 0 ? Number(md.tip_cents) : (session.amount_total ?? 0);
   const tipper = md.tipper_name || "Anonymous";
-  const { data, error } = await db
-    .from("tips")
-    .insert({
-      chef_id: md.chef_id,
-      amount_cents: amount,
-      message: md.message || null,
-      tipper_name: tipper,
-      stripe_payment_id: paymentId,
-    })
-    .select("id")
-    .single();
-
-  if (error) {
-    // Lost the race to the other caller: the row is there now.
-    if (error.code === "23505") {
-      const again = await db.from("tips").select("id").eq("stripe_payment_id", paymentId).maybeSingle();
-      return again.data ? { id: again.data.id, chefId: md.chef_id } : null;
-    }
-    throw new Error(error.message);
+  // "on conflict do nothing": when the other caller won the race, the row is there now.
+  const data = await one<{ id: string }>(
+    `insert into tips (chef_id, amount_cents, message, tipper_name, stripe_payment_id)
+     values ($1, $2, $3, $4, $5)
+     on conflict (stripe_payment_id) do nothing
+     returning id`,
+    [md.chef_id, amount, md.message || null, tipper, paymentId],
+  );
+  if (!data) {
+    const again = await one<{ id: string }>("select id from tips where stripe_payment_id = $1", [paymentId]);
+    return again ? { id: again.id, chefId: md.chef_id } : null;
   }
 
   await notifyChef(
@@ -66,35 +55,26 @@ export async function recordTip(
 }
 
 /** Marks a quoted booking paid. Returns false when there was nothing to mark. */
-export async function recordBookingPayment(
-  db: SupabaseClient,
-  session: Stripe.Checkout.Session,
-): Promise<boolean> {
+export async function recordBookingPayment(session: Stripe.Checkout.Session): Promise<boolean> {
   const md = session.metadata ?? {};
   const paymentId = paymentIntentId(session);
-  if (!md.inquiry_id || !paymentId || session.payment_status !== "paid") return false;
+  if (!md.inquiry_id || !/^[0-9a-f-]{36}$/i.test(md.inquiry_id) || !paymentId || session.payment_status !== "paid") return false;
 
-  const { data, error } = await db
-    .from("hire_inquiries")
-    .update({
-      paid_cents: session.amount_total ?? 0,
-      paid_at: new Date().toISOString(),
-      stripe_payment_id: paymentId,
-      status: "booked",
-    })
-    .eq("id", md.inquiry_id)
-    .is("paid_at", null)
-    .select("id, chef_id, name, email, event_type, event_date")
-    .maybeSingle();
-  if (error) throw new Error(error.message);
+  const data = await one<{ id: string; chef_id: string; name: string; email: string; event_type: string | null; event_date: string | null }>(
+    `update hire_inquiries set paid_cents = $2, paid_at = now(), stripe_payment_id = $3, status = 'booked'
+      where id = $1 and paid_at is null
+      returning id, chef_id, name, email, event_type, event_date`,
+    [md.inquiry_id, session.amount_total ?? 0, paymentId],
+  );
   if (!data) return false;
 
   // Block the day so the public calendar stops offering it.
-  if (data.event_date) {
-    await db
-      .from("chef_availability")
-      .upsert({ chef_id: data.chef_id, day: data.event_date, reason: "booked" }, { onConflict: "chef_id,day" })
-      .then(({ error: e }) => e && console.error("Availability block failed", e.message));
+  if (data.event_date && /^\d{4}-\d{2}-\d{2}$/.test(data.event_date)) {
+    await query(
+      `insert into chef_availability (chef_id, day, reason) values ($1, $2, 'booked')
+       on conflict (chef_id, day) do update set reason = excluded.reason`,
+      [data.chef_id, data.event_date],
+    ).catch((e) => console.error("Availability block failed", e instanceof Error ? e.message : e));
   }
 
   await notifyChef(
@@ -106,10 +86,10 @@ export async function recordBookingPayment(
   );
 
   const paid = formatMinor(session.amount_total ?? 0, session.currency ?? "eur");
-  const { data: chef } = await db.from("chefs").select("name, slug").eq("id", data.chef_id).maybeSingle();
+  const chef = await one<{ name: string | null; slug: string | null }>("select name, slug from chefs where id = $1", [data.chef_id]);
   const chefName = chef?.name ?? chef?.slug ?? "your chef";
   const what = `${data.event_type || "booking"}${data.event_date ? ` on ${data.event_date}` : ""}`;
-  const to = await chefEmail(db, data.chef_id);
+  const to = await chefEmail(data.chef_id);
   await Promise.all([
     sendEmail({
       to: data.email,

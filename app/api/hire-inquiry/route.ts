@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { one, query } from "@/lib/db";
 import { notifyChef } from "@/lib/push";
 import { sendEmail, chefEmail, firstName } from "@/lib/email";
 import { allow, clientIp, TOO_MANY } from "@/lib/rate-limit";
@@ -12,7 +12,7 @@ export async function POST(request: NextRequest) {
     const ip = clientIp(request);
     if (!allow(`inquiry:${ip}`, 5, 60 * 60 * 1000)) return NextResponse.json(TOO_MANY, { status: 429 });
 
-    const { chef_id, name, email, event_type, event_date, guest_count, message, website } = await request.json();
+    const { chef_id, name, email, event_type, event_date, guest_count, message, website } = await request.json().catch(() => ({}));
     // Hidden field real people leave empty.
     if (typeof website === "string" && website.trim()) return NextResponse.json({ success: true });
 
@@ -37,33 +37,29 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(TOO_MANY, { status: 429 });
     }
 
-    const supabase = await createServiceClient();
-
-    const { data: target } = await supabase.from("chefs").select("*").eq("id", chef_id).maybeSingle();
+    const target = await one<{ id: string; role: string | null }>("select id, role from chefs where id = $1", [chef_id]);
     if (!target || isDeletedChef(target)) return NextResponse.json({ error: "Chef not found" }, { status: 404 });
 
     // A diner this chef blocked: accept quietly so they can't tell, send nothing.
-    const { data: blocked } = await supabase
-      .from("chef_blocks")
-      .select("email")
-      .eq("chef_id", chef_id)
-      .eq("email", cleanEmail)
-      .maybeSingle();
+    const blocked = await one("select email from chef_blocks where chef_id = $1 and email = $2", [chef_id, cleanEmail]);
     if (blocked) return NextResponse.json({ success: true });
 
-    const { error } = await supabase.from("hire_inquiries").insert({
-      chef_id,
-      name: cleanName,
-      email: cleanEmail,
-      event_type: typeof event_type === "string" ? event_type.trim().slice(0, 80) || null : null,
-      event_date: event_date || null,
-      guest_count: cleanGuestCount,
-      message: cleanMessage || null,
-      status: "new",
-    });
-
-    if (error) {
-      console.error("Hire inquiry insert:", error.message);
+    try {
+      await query(
+        `insert into hire_inquiries (chef_id, name, email, event_type, event_date, guest_count, message, status)
+         values ($1, $2, $3, $4, $5, $6, $7, 'new')`,
+        [
+          chef_id,
+          cleanName,
+          cleanEmail,
+          typeof event_type === "string" ? event_type.trim().slice(0, 80) || null : null,
+          event_date || null,
+          cleanGuestCount === null ? null : String(cleanGuestCount),
+          cleanMessage || null,
+        ],
+      );
+    } catch (error) {
+      console.error("Hire inquiry insert:", error instanceof Error ? error.message : error);
       return NextResponse.json({ error: "Failed to save inquiry" }, { status: 500 });
     }
 
@@ -77,14 +73,14 @@ export async function POST(request: NextRequest) {
     );
 
     // Email both sides. The chef's reply goes straight to the diner.
-    const { data: chef } = await supabase.from("chefs").select("name, slug").eq("id", chef_id).maybeSingle();
+    const chef = await one<{ name: string | null; slug: string | null }>("select name, slug from chefs where id = $1", [chef_id]);
     const chefName = chef?.name ?? chef?.slug ?? "the chef";
     const details = [
       cleanEvent && `Event: ${cleanEvent}`,
       event_date && `Date: ${event_date}`,
       cleanGuestCount && `Guests: ${cleanGuestCount}`,
     ].filter(Boolean).join("\n");
-    const to = await chefEmail(supabase, chef_id);
+    const to = await chefEmail(chef_id);
     await Promise.all([
       to
         ? sendEmail({

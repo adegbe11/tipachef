@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { QRCodeSVG } from "qrcode.react";
-import { createClient } from "@/lib/supabase/client";
+import { api, uploadPhoto } from "@/lib/api-client";
 
 const ROLES = [
   "Head Chef", "Executive Chef", "Sous Chef", "Chef de Partie",
@@ -147,7 +147,6 @@ function SecretPreview({ secretType, secretContent, firstName }: {
 /* ══════════════════════════════════════════════════════════════════ */
 export default function Onboarding() {
   const router   = useRouter();
-  const supabase = createClient();
 
   const [chef,   setChef]    = useState<Chef | null>(null);
   const [loading, setLoading] = useState(true);
@@ -196,44 +195,14 @@ export default function Onboarding() {
   useEffect(() => {
     (async () => {
       try {
-        const { data: { user } } = await supabase.auth.getUser();
-        if (!user) { router.replace("/login"); return; }
-
-        const getResult = await supabase
-          .from("chefs")
-          .select("*")
-          .eq("id", user.id)
-          .single();
-
-        // If no profile exists yet, create one from the user's auth metadata
-        const chefRow = await (async () => {
-          if (!getResult.error && getResult.data) return getResult.data;
-
-          const rawSlug = (user.user_metadata?.slug as string | undefined)
-            ?? user.email?.split("@")[0]
-            ?? user.id.slice(0, 8);
-          const slug = rawSlug.toLowerCase().replace(/[^a-z0-9-]/g, "");
-          const name = (user.user_metadata?.full_name as string | undefined)
-            ?? user.email?.split("@")[0]
-            ?? "";
-
-          const createResult = await supabase
-            .from("chefs")
-            .upsert({ id: user.id, slug, name }, { onConflict: "id" })
-            .select("*")
-            .single();
-
-          if (createResult.error || !createResult.data) {
-            console.error("Failed to create chef profile:", createResult.error?.message);
-            return null;
-          }
-          return createResult.data;
-        })();
-
-        if (!chefRow) { router.replace("/login"); return; }
+        // Makes the chef page on first visit, with the handle picked at sign-up when it's free.
+        const wanted = new URLSearchParams(window.location.search).get("slug") ?? undefined;
+        const res = await api<{ chef: Record<string, unknown> }>("/api/me/chef", { method: "POST", body: { slug: wanted } });
+        if (res.status === 401) { router.replace("/login"); return; }
+        if (!res.ok || !res.data.chef) { console.error("Onboarding load:", res.data.error); return; }
 
         // Map production DB columns (image_url -> avatar_url, bio -> restaurant)
-        const raw = chefRow as unknown as Record<string, unknown>;
+        const raw = res.data.chef;
         const mapped: Chef = {
           ...(raw as object),
           avatar_url:        (raw.image_url         as string | null) ?? null,
@@ -261,19 +230,17 @@ export default function Onboarding() {
     const citySlug = city.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "") || null;
     setChef({ ...chef, name: name.trim(), role: role.trim(), restaurant: restaurant.trim() });
     setStep(2);
-    supabase.from("chefs").update({
+    void api("/api/me/chef", { method: "PATCH", body: {
       name:       name.trim(),
       role:       role.trim() || null,
       bio:        restaurant.trim() || null,
       city:       citySlug,
-    } as any).eq("id", chef.id).then(({ error }) => {
-      if (error) console.error("Step1 save:", error.message);
+    } }).then(({ ok, data }) => {
+      if (!ok) console.error("Step1 save:", data.error);
     });
   }
 
   /* ── Step 2: cuisine ──────────────────────────────────────────── */
-  // DB migration required (run once in Supabase SQL editor):
-  // ALTER TABLE chefs ADD COLUMN IF NOT EXISTS cuisines TEXT;
   function toggleCuisine(c: string) {
     setSelectedCuisines(prev =>
       prev.includes(c) ? prev.filter(x => x !== c) : prev.length < 3 ? [...prev, c] : prev
@@ -282,10 +249,8 @@ export default function Onboarding() {
   function goStep2() {
     setStep(3);
     if (chef && selectedCuisines.length > 0) {
-      supabase.from("chefs")
-        .update({ cuisines: selectedCuisines.join(", ") } as any)
-        .eq("id", chef.id)
-        .then(({ error }) => { if (error) console.error("Cuisine save:", error.message); });
+      void api("/api/me/chef", { method: "PATCH", body: { cuisines: selectedCuisines.join(", ") } })
+        .then(({ ok, data }) => { if (!ok) console.error("Cuisine save:", data.error); });
     }
   }
 
@@ -296,19 +261,14 @@ export default function Onboarding() {
     setAvatarUrl(local);
     setAvatarUploading(true);
     try {
-      const ext  = file.name.split(".").pop() ?? "jpg";
-      const path = `${chef.id}/avatar.${ext}`;
-      const { error: upErr } = await supabase.storage.from("avatars").upload(path, file, { upsert: true });
-      if (!upErr) {
-        const { data: { publicUrl } } = supabase.storage.from("avatars").getPublicUrl(path);
-        await supabase.from("chefs").update({ image_url: publicUrl }).eq("id", chef.id);
-        setAvatarUrl(publicUrl);
-        setChef(c => c ? { ...c, avatar_url: publicUrl } : c);
-      } else {
-        console.error("Avatar upload:", upErr.message);
-      }
+      const publicUrl = await uploadPhoto(file, "avatar");
+      const { ok, data } = await api("/api/me/chef", { method: "PATCH", body: { image_url: publicUrl } });
+      if (!ok) throw new Error(data.error);
+      setAvatarUrl(publicUrl);
+      setChef(c => c ? { ...c, avatar_url: publicUrl } : c);
     } catch (e) {
-      console.error("Avatar upload exception:", e);
+      setAvatarUrl(chef.avatar_url);
+      console.error("Avatar upload:", e instanceof Error ? e.message : e);
     } finally {
       setAvatarUploading(false);
     }
@@ -318,10 +278,8 @@ export default function Onboarding() {
   function goStep4Done() {
     setStep(5); // -> For Hire step
     if (secretContent.trim() && chef) {
-      supabase.from("chefs")
-        .update({ tip_reward: secretContent.trim() } as never)
-        .eq("id", chef.id)
-        .then(({ error }) => { if (error) console.error("Secret save:", error.message); });
+      void api("/api/me/chef", { method: "PATCH", body: { tip_reward: secretContent.trim() } })
+        .then(({ ok, data }) => { if (!ok) console.error("Secret save:", data.error); });
     }
   }
 
@@ -329,13 +287,13 @@ export default function Onboarding() {
   function goStep5Hire() {
     setStep(6);
     if (chef) {
-      supabase.from("chefs").update({
+      void api("/api/me/chef", { method: "PATCH", body: {
         available_for_hire: availableForHire === true,
         hire_event_types: hireEventTypes.length > 0 ? hireEventTypes.join(", ") : null,
         hire_rate: hireRate.trim() || null,
         hire_bio: hireBio.trim() || null,
-      } as any).eq("id", chef.id).then(({ error }) => {
-        if (error) console.error("Hire save:", error.message);
+      } }).then(({ ok, data }) => {
+        if (!ok) console.error("Hire save:", data.error);
       });
     }
   }

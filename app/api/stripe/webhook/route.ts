@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
-import type Stripe from "stripe";
+import Stripe from "stripe";
 import { stripe } from "@/lib/stripe";
-import { adminClient } from "@/lib/supabase/user";
+import { one } from "@/lib/db";
 import { recordTip, recordBookingPayment } from "@/lib/payments";
 import { clawBack, markPayment, refundDuplicate, returnAfterWin } from "@/lib/refunds";
 
@@ -29,12 +29,10 @@ export async function POST(request: NextRequest) {
 
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(body, signature, secret);
+    event = await stripe.webhooks.constructEventAsync(body, signature, secret, undefined, Stripe.createSubtleCryptoProvider());
   } catch {
     return NextResponse.json({ error: "Invalid signature" }, { status: 400 });
   }
-
-  const db = adminClient();
 
   try {
     switch (event.type) {
@@ -43,19 +41,18 @@ export async function POST(request: NextRequest) {
         // A booking payment is not a tip. Before `kind` existed every session
         // was a tip, so a missing kind still means tip.
         if (session.metadata?.kind === "booking") {
-          const recorded = await recordBookingPayment(db, session);
+          const recorded = await recordBookingPayment(session);
           const pi = piOf(session.payment_intent as string | Stripe.PaymentIntent | null);
           if (!recorded && pi && session.payment_status === "paid" && session.metadata?.inquiry_id) {
             // Paid twice (two tabs, or an old link): give the second one back.
-            const { data: inq } = await db
-              .from("hire_inquiries")
-              .select("paid_at, stripe_payment_id")
-              .eq("id", session.metadata.inquiry_id)
-              .maybeSingle();
+            const inq = /^[0-9a-f-]{36}$/i.test(session.metadata.inquiry_id)
+              ? await one<{ paid_at: Date | null; stripe_payment_id: string | null }>(
+                  "select paid_at, stripe_payment_id from hire_inquiries where id = $1", [session.metadata.inquiry_id])
+              : null;
             if (inq?.paid_at && inq.stripe_payment_id && inq.stripe_payment_id !== pi) await refundDuplicate(pi);
           }
         } else {
-          await recordTip(db, session);
+          await recordTip(session);
         }
         break;
       }
@@ -63,7 +60,7 @@ export async function POST(request: NextRequest) {
       case "charge.refunded": {
         const charge = event.data.object as Stripe.Charge;
         if (charge.amount > 0) await clawBack(charge, charge.amount_refunded / charge.amount);
-        await markPayment(db, piOf(charge.payment_intent as string | Stripe.PaymentIntent | null), "refunded");
+        await markPayment(piOf(charge.payment_intent as string | Stripe.PaymentIntent | null), "refunded");
         break;
       }
 
@@ -71,7 +68,7 @@ export async function POST(request: NextRequest) {
         const dispute = event.data.object as Stripe.Dispute;
         const charge = await stripe.charges.retrieve(piOf(dispute.charge as string | Stripe.Charge)!);
         if (charge.amount > 0) await clawBack(charge, dispute.amount / charge.amount);
-        await markPayment(db, piOf(charge.payment_intent as string | Stripe.PaymentIntent | null), "disputed");
+        await markPayment(piOf(charge.payment_intent as string | Stripe.PaymentIntent | null), "disputed");
         break;
       }
 

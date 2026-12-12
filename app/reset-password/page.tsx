@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { createClient } from "@/lib/supabase/client";
+import { api } from "@/lib/api-client";
 import { AuthShell, Heading, Field, Notice, Primary, Badge, authStyles as s } from "@/components/auth/AuthUI";
 
 export default function ResetPassword() {
@@ -12,28 +12,27 @@ export default function ResetPassword() {
   const [loading,   setLoading]   = useState(false);
   const [error,     setError]     = useState("");
   const [ready,     setReady]     = useState(false);
+  const [invalid,   setInvalid]   = useState(false);
   const [done,      setDone]      = useState(false);
   const router  = useRouter();
-  const supabase = createClient();
 
   useEffect(() => {
-    // Supabase fires PASSWORD_RECOVERY when user clicks the reset link
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
-      if (event === "PASSWORD_RECOVERY") setReady(true);
+    // The emailed reset link signs this browser in, then lands here.
+    api<{ user: { id: string } | null }>("/api/auth/me").then(({ data }) => {
+      if (data.user) setReady(true);
+      else setInvalid(true);
     });
-    return () => subscription.unsubscribe();
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   async function handleUpdate() {
     if (!password) return;
     if (password !== confirm) { setError("Passwords don't match"); return; }
-    if (password.length < 6)  { setError("Password must be at least 6 characters"); return; }
+    if (password.length < 8)  { setError("Use 8 or more characters."); return; }
     setLoading(true);
     setError("");
-    const { error: updateErr } = await supabase.auth.updateUser({ password });
+    const { ok, data } = await api("/api/auth/password", { method: "POST", body: { password } });
     setLoading(false);
-    if (updateErr) { setError(updateErr.message); return; }
+    if (!ok) { setError(data.error ?? "Couldn't save your password. Please try again."); return; }
     setDone(true);
     setTimeout(() => router.replace("/dashboard"), 2000);
   }
@@ -47,13 +46,13 @@ export default function ResetPassword() {
         </div>
       ) : !ready ? (
         <div className={s.center}>
-          <div className={s.loader} aria-hidden="true" />
-          <Heading title="One moment" lede="Checking your reset link." />
-          <p className={s.alt}>Nothing happening? <Link href="/forgot-password">Request a new link</Link></p>
+          {!invalid && <div className={s.loader} aria-hidden="true" />}
+          <Heading title={invalid ? "Link expired" : "One moment"} lede={invalid ? "Ask for a new reset link." : "Checking your reset link."} />
+          <p className={s.alt}><Link href="/forgot-password">Request a new link</Link></p>
         </div>
       ) : (
         <>
-          <Heading eyebrow="Password" title="Set a new password" lede="Use at least 6 characters." />
+          <Heading eyebrow="Password" title="Set a new password" lede="Use at least 8 characters." />
           {error && <Notice>{error}</Notice>}
           <div className={s.stack}>
             <Field label="New password" type="password" autoComplete="new-password" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} />

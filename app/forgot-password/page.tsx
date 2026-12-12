@@ -2,9 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { createClient } from "@/lib/supabase/client";
 import { AuthShell, Heading, Field, Notice, Primary, Badge, authStyles as s } from "@/components/auth/AuthUI";
 import { checkEmail as validateEmail } from "@/lib/email-check";
+import { api } from "@/lib/api-client";
 
 export default function ForgotPassword() {
   const [email,   setEmail]   = useState("");
@@ -12,7 +12,6 @@ export default function ForgotPassword() {
   const [sent,    setSent]    = useState(false);
   const [error,   setError]   = useState("");
   const [suggest, setSuggest] = useState("");
-  const supabase = createClient();
 
   async function handleReset() {
     if (!email) return;
@@ -20,11 +19,9 @@ export default function ForgotPassword() {
     const checked = validateEmail(email);
     if (!checked.ok) { setError(checked.error); setSuggest(checked.suggestion || ""); return; }
     setLoading(true);
-    const { error: resetErr } = await supabase.auth.resetPasswordForEmail(checked.email, {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
+    const { ok, data } = await api("/api/auth/link", { method: "POST", body: { email: checked.email, purpose: "reset" } });
     setLoading(false);
-    if (resetErr) { setError(resetErr.message); return; }
+    if (!ok) { setError(data.error ?? "We couldn't send the email. Please try again."); return; }
     setSent(true);
   }
 

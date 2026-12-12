@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { stripe } from "@/lib/stripe";
-import { adminClient } from "@/lib/supabase/user";
+import { one } from "@/lib/db";
 import { recordTip } from "@/lib/payments";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +29,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Payment not found" }, { status: 400 });
     }
 
-    const db = adminClient();
     const md = session.metadata;
     let source: { source_tip_id?: string; source_inquiry_id?: string };
 
@@ -38,26 +37,28 @@ export async function POST(request: NextRequest) {
       source = { source_inquiry_id: md.inquiry_id };
     } else {
       // The webhook may not have landed yet; recording here is idempotent.
-      const tip = await recordTip(db, session);
+      const tip = await recordTip(session);
       if (!tip) return NextResponse.json({ error: "Payment not found" }, { status: 400 });
       source = { source_tip_id: tip.id };
     }
 
-    const key = source.source_tip_id ? "source_tip_id" : "source_inquiry_id";
-    const already = await db.from("reviews").select("id").eq(key, Object.values(source)[0]).maybeSingle();
-    if (already.data) return NextResponse.json({ error: "Already reviewed" }, { status: 409 });
+    const tipId = source.source_tip_id ?? null;
+    const inquiryId = source.source_inquiry_id ?? null;
+    if (inquiryId && !/^[0-9a-f-]{36}$/i.test(inquiryId)) return NextResponse.json({ error: "Payment not found" }, { status: 400 });
+    const already = tipId
+      ? await one("select id from reviews where source_tip_id = $1", [tipId])
+      : await one("select id from reviews where source_inquiry_id = $1", [inquiryId]);
+    if (already) return NextResponse.json({ error: "Already reviewed" }, { status: 409 });
 
-    const { error } = await db.from("reviews").insert({
-      chef_id: md.chef_id,
-      author_name: author,
-      rating: r,
-      body: text || null,
-      is_published: true,
-      ...source,
-    });
-    if (error) {
-      if (error.code === "23505") return NextResponse.json({ error: "Already reviewed" }, { status: 409 });
-      throw new Error(error.message);
+    try {
+      await one(
+        `insert into reviews (chef_id, author_name, rating, body, is_published, source_tip_id, source_inquiry_id)
+         values ($1, $2, $3, $4, true, $5, $6)`,
+        [md.chef_id, author, r, text || null, tipId, inquiryId],
+      );
+    } catch (error) {
+      if ((error as { code?: string }).code === "23505") return NextResponse.json({ error: "Already reviewed" }, { status: 409 });
+      throw error;
     }
 
     return NextResponse.json({ success: true });

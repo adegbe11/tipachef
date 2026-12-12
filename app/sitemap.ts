@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
-import { createServerClient } from "@/lib/supabase-server";
+import { many } from "@/lib/db";
+import { LIVE_CHEF_SQL } from "@/lib/chef-live";
 import { ALL_POSTS } from "@/lib/blog-index";
 import { CITIES, CUISINES, TIP_GUIDES } from "@/lib/pseo-data";
 import { WORLD_CITIES } from "@/lib/world-cities";
@@ -14,6 +15,9 @@ const LAUNCH          = new Date("2026-04-01"); // site launched
 const PSEO_PUBLISHED  = new Date("2026-04-15"); // programmatic pages went live
 const TERMS_UPDATED   = new Date("2026-05-01"); // last legal update
 const GUIDES_UPDATED  = new Date("2026-12-07"); // cost, personal chef, dinner party guides
+
+// Rendered live so new chefs appear; Cloudflare keeps it for a day.
+export const dynamic = "force-dynamic";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = "https://tipachef.com";
@@ -69,12 +73,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Dynamic chef profile pages, use real DB updated_at
   let chefPages: MetadataRoute.Sitemap = [];
   try {
-    const supabase = createServerClient();
-    const { data: chefs } = await supabase
-      .from("chefs")
-      .select("slug, updated_at")
-      .or("role.is.null,role.neq.deleted")
-      .order("created_at", { ascending: false });
+    const chefs = await many<{ slug: string; updated_at: Date | null }>(
+      `select slug, updated_at from chefs where slug is not null and ${LIVE_CHEF_SQL} order by created_at desc`);
 
     if (chefs) {
       chefPages = chefs.map((chef) => ({
